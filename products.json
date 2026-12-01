@@ -1,114 +1,2762 @@
 [
   {
     "id": 1,
-    "name": "維他港式奶茶 250ml x 6包",
+    "code": "P000000124",
+    "name": "鮮牛奶 236毫升",
     "category": "drinks",
-    "brand": "維他",
-    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000124/Hi-PNS-120648-FRONT-20220103141819-thumb.webp",
     "prices": {
-      "wellcome": 19.5,
-      "parknshop": 18.0,
-      "marketplace": 19.5,
-      "aeon": 17.5
+      "wellcome": 12.0,
+      "parknshop": 8.5,
+      "marketplace": null,
+      "aeon": 7.5
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 2,
-    "name": "出前一丁麻油味即食麵 5包裝",
-    "category": "food",
-    "brand": "日清",
-    "image": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80",
+    "code": "P000001615",
+    "name": "鮮牛奶 1.5公升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001615/Hi-PNS-134940-FRONT-20231110214007-thumb.webp",
     "prices": {
-      "wellcome": 22.0,
-      "parknshop": 22.0,
-      "marketplace": 23.5,
-      "aeon": 20.9
+      "wellcome": 37.0,
+      "parknshop": 37.0,
+      "marketplace": null,
+      "aeon": null
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 3,
-    "name": "十字牌純鮮奶 946ml 屋仔裝",
+    "code": "P000000891",
+    "name": "鮮牛奶 946毫升",
     "category": "drinks",
-    "brand": "十字牌",
-    "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000891/Hi-PNS-120646-FRONT-20220103155926-thumb.webp",
     "prices": {
-      "wellcome": 24.9,
-      "parknshop": 23.5,
-      "marketplace": 25.0,
-      "aeon": 23.9
+      "wellcome": 32.0,
+      "parknshop": 29.0,
+      "marketplace": null,
+      "aeon": 30.5
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 4,
-    "name": "本地有機菜心 (約1斤裝)",
-    "category": "fresh",
-    "brand": "蔬菜統營處",
-    "image": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=80",
+    "code": "P000000121",
+    "name": "特濃朱古力低脂牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000121/Hi-PNS-111445-FRONT-20220103115006-thumb.webp",
     "prices": {
-      "wellcome": 16.0,
-      "parknshop": 15.5,
-      "marketplace": 18.0,
-      "aeon": 14.9
+      "wellcome": 9.0,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 5,
-    "name": "Tempo 皇冠裝三層衛生紙 10卷裝",
-    "category": "daily",
-    "brand": "Tempo",
-    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "code": "P000002528",
+    "name": "高鈣朱古力低脂牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002528/Hi-PNS-125706-FRONT-20220103161915-thumb.webp",
     "prices": {
-      "wellcome": 36.9,
-      "parknshop": 34.0,
-      "marketplace": 38.0,
-      "aeon": 35.0
+      "wellcome": null,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 5.9
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 6,
-    "name": "金象牌頂上茉莉香米 8公斤",
-    "category": "food",
-    "brand": "金象牌",
-    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "code": "P000000123",
+    "name": "高纖木瓜低脂牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000123/Hi-PNS-191182-FRONT-20220103155718-thumb.webp",
     "prices": {
-      "wellcome": 98.0,
-      "parknshop": 95.0,
-      "marketplace": 102.0,
-      "aeon": 96.5
+      "wellcome": null,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 5.9
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 7,
-    "name": "可口可樂汽水 330ml x 8罐裝",
+    "code": "P000005254",
+    "name": "脫脂高鈣牛奶飲品 946毫升",
     "category": "drinks",
-    "brand": "可口可樂",
-    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005254/Hi-PNS-187876-FRONT-20220103160511-1785751105-thumb.webp",
     "prices": {
-      "wellcome": 32.0,
-      "parknshop": 29.9,
-      "marketplace": 33.5,
-      "aeon": 28.9
+      "wellcome": 31.0,
+      "parknshop": 22.0,
+      "marketplace": null,
+      "aeon": 23.9
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
   },
   {
     "id": 8,
-    "name": "獅王潔白物語超濃縮洗衣液 2公斤",
+    "code": "P000005253",
+    "name": "無乳糖鮮牛奶 946毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005253/Hi-PNS-312867-FRONT-20241028221005-1785751108-thumb.webp",
+    "prices": {
+      "wellcome": 26.0,
+      "parknshop": 28.0,
+      "marketplace": null,
+      "aeon": 27.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 9,
+    "code": "P000002531",
+    "name": "脫脂高鈣牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80",
+    "prices": {
+      "wellcome": 10.0,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 10,
+    "code": "P000000122",
+    "name": "高鈣低脂牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80",
+    "prices": {
+      "wellcome": 10.0,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 11,
+    "code": "P000000895",
+    "name": "高鈣低脂牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000895/Hi-PNS-190978-FRONT-20220103115412-thumb.webp",
+    "prices": {
+      "wellcome": 32.0,
+      "parknshop": 22.0,
+      "marketplace": null,
+      "aeon": 23.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 12,
+    "code": "P000001616",
+    "name": "高鈣低脂牛奶飲品 1.5公升",
+    "category": "drinks",
+    "brand": "維記 Kowloon Dairy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001616/Hi-PNS-134941-FRONT-20231110214014-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 33.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 13,
+    "code": "P000003695",
+    "name": "全脂鮮牛奶 1公升",
+    "category": "drinks",
+    "brand": "Meadows",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003695/575357-1785751347-thumb.webp",
+    "prices": {
+      "wellcome": 38.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 14,
+    "code": "P000003882",
+    "name": "高鈣低脂鮮牛奶飲品 1公升",
+    "category": "drinks",
+    "brand": "Meadows",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003882/575498-1785751355-thumb.webp",
+    "prices": {
+      "wellcome": 38.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 15,
+    "code": "P000005258",
+    "name": "100%鮮牛奶 946毫升",
+    "category": "drinks",
+    "brand": "明治 Meiji (CP-Meiji)",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005258/Hi-PNS-395664-FRONT-20241209221047-1785751112-thumb.webp",
+    "prices": {
+      "wellcome": 26.0,
+      "parknshop": 26.0,
+      "marketplace": null,
+      "aeon": 25.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 16,
+    "code": "P000003564",
+    "name": "新鮮牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "明治 Meiji (CP-Meiji)",
+    "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80",
+    "prices": {
+      "wellcome": 10.5,
+      "parknshop": 8.5,
+      "marketplace": null,
+      "aeon": 11.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 17,
+    "code": "P000001926",
+    "name": "4.3特濃牛奶 946毫升",
+    "category": "drinks",
+    "brand": "明治 Meiji (CP-Meiji)",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001926/Hi-PNS-364783-FRONT-20220103114718-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 28.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 18,
+    "code": "P000005255",
+    "name": "高鈣脫脂牛奶 236毫升",
+    "category": "drinks",
+    "brand": "明治 Meiji (CP-Meiji)",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005255/Hi-PNS-110342-FRONT-20241209221015-1785751095-thumb.webp",
+    "prices": {
+      "wellcome": 10.0,
+      "parknshop": 8.0,
+      "marketplace": null,
+      "aeon": 10.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 19,
+    "code": "P000005257",
+    "name": "無乳糖牛奶飲品 200毫升",
+    "category": "drinks",
+    "brand": "明治 Meiji (CP-Meiji)",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005257/Hi-PNS-393660-FRONT-20250403221026-1785751112-thumb.webp",
+    "prices": {
+      "wellcome": 11.0,
+      "parknshop": 10.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 20,
+    "code": "P000005260",
+    "name": "無乳糖牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "明治 Meiji (CP-Meiji)",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005260/Hi-PNS-324868-FRONT-20221207221050-1785751108-thumb.webp",
+    "prices": {
+      "wellcome": 30.0,
+      "parknshop": 30.0,
+      "marketplace": null,
+      "aeon": 29.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 21,
+    "code": "P000000927",
+    "name": "全麥營養早餐 430克",
+    "category": "drinks",
+    "brand": "維他麥 Weetabix",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000927/Hi-PNS-108781-FRONT-20220103151446-thumb.webp",
+    "prices": {
+      "wellcome": 45.0,
+      "parknshop": 47.5,
+      "marketplace": null,
+      "aeon": 58.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 22,
+    "code": "P000000913",
+    "name": "朱古力牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80",
+    "prices": {
+      "wellcome": 8.5,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 23,
+    "code": "P000005267",
+    "name": "朱古力牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005267/Hi-PNS-192165-FRONT-20260226014045-1785751105-thumb.webp",
+    "prices": {
+      "wellcome": 22.5,
+      "parknshop": 22.5,
+      "marketplace": null,
+      "aeon": 20.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 24,
+    "code": "P000000130",
+    "name": "高鈣低脂牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000130/Hi-PNS-135702-FRONT-20220103171053-thumb.webp",
+    "prices": {
+      "wellcome": 9.0,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 25,
+    "code": "P000000900",
+    "name": "高鈣低脂牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000900/Hi-PNS-130634-FRONT-20220103122823-thumb.webp",
+    "prices": {
+      "wellcome": 23.5,
+      "parknshop": 20.5,
+      "marketplace": null,
+      "aeon": 20.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 26,
+    "code": "P000005265",
+    "name": "高鈣脫脂牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005265/Hi-PNS-405950-FRONT-20260226014024-1785751113-thumb.webp",
+    "prices": {
+      "wellcome": 8.5,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 27,
+    "code": "P000005266",
+    "name": "高鈣脫脂牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005266/Hi-PNS-405949-FRONT-20260226014006-1785751113-thumb.webp",
+    "prices": {
+      "wellcome": 23.5,
+      "parknshop": 22.5,
+      "marketplace": null,
+      "aeon": 20.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 28,
+    "code": "P000005268",
+    "name": "高鈣低脂朱古力牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005268/Hi-PNS-148953-FRONT-20260226014050-1785751102-thumb.webp",
+    "prices": {
+      "wellcome": 8.5,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 29,
+    "code": "P000005269",
+    "name": "高鈣低脂朱古力牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005269/Hi-PNS-405948-FRONT-20260226014037-1785751113-thumb.webp",
+    "prices": {
+      "wellcome": 22.5,
+      "parknshop": 22.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 30,
+    "code": "P000000902",
+    "name": "高鈣牛奶飲品 236毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80",
+    "prices": {
+      "wellcome": 9.0,
+      "parknshop": 7.5,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 31,
+    "code": "P000005270",
+    "name": "高鈣牛奶飲品 946毫升",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005270/Hi-PNS-380825-FRONT-20260226014028-1785751110-thumb.webp",
+    "prices": {
+      "wellcome": 23.5,
+      "parknshop": 20.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 32,
+    "code": "P000000448",
+    "name": "朱古力牛奶飲品 250毫升 x 6",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000448/Hi-PNS-118210-FRONT-20220103120233-thumb.webp",
+    "prices": {
+      "wellcome": 47.0,
+      "parknshop": 42.9,
+      "marketplace": null,
+      "aeon": 25.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 33,
+    "code": "P000000459",
+    "name": "高鈣低脂牛奶飲品 250毫升 x 6",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000459/Hi-PNS-140900-FRONT-20220103113035-thumb.webp",
+    "prices": {
+      "wellcome": 47.0,
+      "parknshop": 42.9,
+      "marketplace": null,
+      "aeon": 25.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 34,
+    "code": "P000001760",
+    "name": "乳酸味飲品 125毫升 x 4",
+    "category": "drinks",
+    "brand": "維他 Vita",
+    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80",
+    "prices": {
+      "wellcome": 14.0,
+      "parknshop": 14.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 35,
+    "code": "P000001194",
+    "name": "鮮黑豆漿 - 低糖 236毫升",
+    "category": "drinks",
+    "brand": "維他奶 山水 Vitasoy San Sui",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001194/Hi-PNS-329411-FRONT-20220103141109-thumb.webp",
+    "prices": {
+      "wellcome": 7.5,
+      "parknshop": 6.0,
+      "marketplace": null,
+      "aeon": 6.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 36,
+    "code": "P000001193",
+    "name": "鮮黑豆漿 - 低糖 946毫升",
+    "category": "drinks",
+    "brand": "維他奶 山水 Vitasoy San Sui",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001193/Hi-PNS-318807-FRONT-20220103133050-thumb.webp",
+    "prices": {
+      "wellcome": 19.5,
+      "parknshop": 16.0,
+      "marketplace": null,
+      "aeon": 19.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 37,
+    "code": "P000003180",
+    "name": "鮮豆漿 - 高鈣低糖 236毫升",
+    "category": "drinks",
+    "brand": "維他奶 山水 Vitasoy San Sui",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003180/Hi-PNS-317148-FRONT-20220103151026-thumb.webp",
+    "prices": {
+      "wellcome": 7.0,
+      "parknshop": 6.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 38,
+    "code": "P000000912",
+    "name": "鮮豆漿 - 高鈣低糖 946毫升",
+    "category": "drinks",
+    "brand": "維他奶 山水 Vitasoy San Sui",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000912/Hi-PNS-180041-FRONT-20220103170604-thumb.webp",
+    "prices": {
+      "wellcome": 18.5,
+      "parknshop": 16.0,
+      "marketplace": null,
+      "aeon": 18.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 39,
+    "code": "P000000935",
+    "name": "鮮豆漿 - 特濃豆味 236毫升",
+    "category": "drinks",
+    "brand": "維他奶 山水 Vitasoy San Sui",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000935/Hi-PNS-134066-FRONT-20220103162017-thumb.webp",
+    "prices": {
+      "wellcome": 7.0,
+      "parknshop": 6.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 40,
+    "code": "P000001335",
+    "name": "鮮豆漿 - 特濃豆味 946毫升",
+    "category": "drinks",
+    "brand": "維他奶 山水 Vitasoy San Sui",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001335/Hi-PNS-134067-FRONT-20220103112626-thumb.webp",
+    "prices": {
+      "wellcome": 18.5,
+      "parknshop": 16.0,
+      "marketplace": null,
+      "aeon": 18.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 41,
+    "code": "P000000823",
+    "name": "可樂 - 樽裝 1.25公升",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000823/Hi-PNS-123871-FRONT-20231220231007-thumb.webp",
+    "prices": {
+      "wellcome": 14.0,
+      "parknshop": 14.0,
+      "marketplace": null,
+      "aeon": 16.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 42,
+    "code": "P000000491",
+    "name": "可樂 - 樽裝 2公升",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000491/Hi-PNS-129098-FRONT-20231220231036-thumb.webp",
+    "prices": {
+      "wellcome": 13.0,
+      "parknshop": 15.0,
+      "marketplace": null,
+      "aeon": 9.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 43,
+    "code": "P000002423",
+    "name": "可樂 - 樽裝 500毫升",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": 10.0,
+      "parknshop": 10.0,
+      "marketplace": null,
+      "aeon": 11.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 44,
+    "code": "P000003438",
+    "name": "加系可樂膳食纖維 (無糖) - 樽裝 500毫升",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": 11.0,
+      "parknshop": 10.0,
+      "marketplace": null,
+      "aeon": 11.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 45,
+    "code": "P000003439",
+    "name": "零系可樂 - 樽裝 500毫升",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": 10.0,
+      "parknshop": 10.0,
+      "marketplace": null,
+      "aeon": 11.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 46,
+    "code": "P000003319",
+    "name": "零系可樂 - 樽裝 1.25公升",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003319/Hi-PNS-126771-FRONT-20231220231028-thumb.webp",
+    "prices": {
+      "wellcome": 14.0,
+      "parknshop": 14.0,
+      "marketplace": null,
+      "aeon": 16.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 47,
+    "code": "P000000515",
+    "name": "可樂 - 罐裝 330毫升 x 8",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": 40.0,
+      "parknshop": 35.0,
+      "marketplace": null,
+      "aeon": 38.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 48,
+    "code": "P000000027",
+    "name": "可樂 - 罐裝 330毫升 x 12",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 42.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 49,
+    "code": "P000000413",
+    "name": "零系可樂 Zero - 罐裝 330毫升 x 8",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": 40.0,
+      "parknshop": 35.0,
+      "marketplace": null,
+      "aeon": 38.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 50,
+    "code": "P000000028",
+    "name": "檸檬味可樂 - 罐裝 330毫升 x 8",
+    "category": "drinks",
+    "brand": "可口可樂 Coca Cola",
+    "image": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80",
+    "prices": {
+      "wellcome": 40.0,
+      "parknshop": 35.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 51,
+    "code": "P000003001",
+    "name": "銀絲米粉 - 金牌原味 65克",
+    "category": "food",
+    "brand": "超力 Chewy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003001/Hi-PNS-124358-FRONT-20220103113915-thumb.webp",
+    "prices": {
+      "wellcome": 5.5,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 4.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 52,
+    "code": "P000003737",
+    "name": "銀絲米粉 - 金牌原味 65克 x 5",
+    "category": "food",
+    "brand": "超力 Chewy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003737/Hi-PNS-383690-FRONT-20220103143005-thumb.webp",
+    "prices": {
+      "wellcome": 30.0,
+      "parknshop": 23.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 53,
+    "code": "P000004962",
+    "name": "即食麵 (麻油) 85克 x 5",
+    "category": "food",
+    "brand": "蟹王麵 Crab King",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004962/Hi-PNS-484055-FRONT-20220103123338-thumb.webp",
+    "prices": {
+      "wellcome": 30.0,
+      "parknshop": 28.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 54,
+    "code": "P000000300",
+    "name": "公仔麵 - 雞蓉味 92克 x 5",
+    "category": "food",
+    "brand": "公仔 Doll",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000300/Hi-PNS-105612-FRONT-20220103163724-thumb.webp",
+    "prices": {
+      "wellcome": 18.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 55,
+    "code": "P000000391",
+    "name": "公仔麵 - 原味冬菜 94克 x 5",
+    "category": "food",
+    "brand": "公仔 Doll",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000391/Hi-PNS-105614-FRONT-20220103125551-thumb.webp",
+    "prices": {
+      "wellcome": 18.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 56,
+    "code": "P000000390",
+    "name": "公仔麵 - 麻油味 90克 x 5",
+    "category": "food",
+    "brand": "公仔 Doll",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000390/Hi-PNS-106031-FRONT-20220103132045-thumb.webp",
+    "prices": {
+      "wellcome": 18.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 57,
+    "code": "P000000010",
+    "name": "牛肉米粉 70克",
+    "category": "food",
+    "brand": "公仔 Doll",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000010/Hi-PNS-188316-FRONT-20220103150002-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 3.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 58,
+    "code": "P000000826",
+    "name": "雪菜米粉 70克",
+    "category": "food",
+    "brand": "公仔 Doll",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000826/Hi-PNS-150412-FRONT-20220103122408-thumb.webp",
+    "prices": {
+      "wellcome": 4.5,
+      "parknshop": 4.9,
+      "marketplace": null,
+      "aeon": 3.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 59,
+    "code": "P000003738",
+    "name": "原味米粉 70克 x 4",
+    "category": "food",
+    "brand": "公仔 Doll",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003738/Hi-PNS-317496-FRONT-20220103124421-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 15.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 60,
+    "code": "P000000039",
+    "name": "紫菜湯麵 90克 x 5",
+    "category": "food",
+    "brand": "四洲 Four Seas",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000039/Hi-PNS-180677-FRONT-20220103171010-thumb.webp",
+    "prices": {
+      "wellcome": 20.0,
+      "parknshop": 16.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 61,
+    "code": "P000000659",
+    "name": "雞汁伊麵 65克",
+    "category": "food",
+    "brand": "福字 Fuku",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000659/Hi-PNS-188264-FRONT-20220103172724-thumb.webp",
+    "prices": {
+      "wellcome": 2.5,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 2.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 62,
+    "code": "P000000827",
+    "name": "上湯伊麵 90克",
+    "category": "food",
+    "brand": "福字 Fuku",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000827/Hi-PNS-116117-FRONT-20220103112822-thumb.webp",
+    "prices": {
+      "wellcome": 5.5,
+      "parknshop": 4.9,
+      "marketplace": null,
+      "aeon": 4.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 63,
+    "code": "P000000114",
+    "name": "上湯伊麵 90克 x 5",
+    "category": "food",
+    "brand": "福字 Fuku",
+    "image": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80",
+    "prices": {
+      "wellcome": 25.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": 15.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 64,
+    "code": "P000001942",
+    "name": "上湯米粉 65克",
+    "category": "food",
+    "brand": "福字 Fuku",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001942/Hi-PNS-116118-FRONT-20220103132023-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 4.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 65,
+    "code": "P000000396",
+    "name": "上湯米粉 65克 x 5",
+    "category": "food",
+    "brand": "福字 Fuku",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000396/Hi-PNS-181937-FRONT-20220104221015-thumb.webp",
+    "prices": {
+      "wellcome": 25.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": 15.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 66,
+    "code": "P000000939",
+    "name": "傳統撈麵 (印尼撈麵) 85克 x 5",
+    "category": "food",
+    "brand": "營多撈麵 Indomie",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000939/Hi-PNS-185489-FRONT-20221117221010-thumb.webp",
+    "prices": {
+      "wellcome": 24.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": 17.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 67,
+    "code": "P000004963",
+    "name": "蔥油拌麵 90克 x 5",
+    "category": "food",
+    "brand": "KIKI",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004963/Hi-PNS-496948-FRONT-20220103150707-thumb.webp",
+    "prices": {
+      "wellcome": 55.0,
+      "parknshop": 48.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 68,
+    "code": "P000000658",
+    "name": "快熟通心粉 - 牛肉湯 80克",
+    "category": "food",
+    "brand": "家樂牌 Knorr",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000658/Hi-PNS-109027-FRONT-20220523221014-thumb.webp",
+    "prices": {
+      "wellcome": 7.5,
+      "parknshop": 6.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 69,
+    "code": "P000000058",
+    "name": "快熟通心粉 - 鮮雞湯 80克",
+    "category": "food",
+    "brand": "家樂牌 Knorr",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000058/Hi-PNS-109026-FRONT-20220523221042-thumb.webp",
+    "prices": {
+      "wellcome": 7.5,
+      "parknshop": 6.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 70,
+    "code": "P000000388",
+    "name": "胡椒湯麵 80克 x 5",
+    "category": "food",
+    "brand": "媽咪 Mamee",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000388/Hi-PNS-327912-FRONT-20220103130618-thumb.webp",
+    "prices": {
+      "wellcome": 21.5,
+      "parknshop": 21.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 71,
+    "code": "P000001908",
+    "name": "仙貝香米餅 56克",
+    "category": "food",
+    "brand": "旺旺 Want Want",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001908/Hi-PNS-126637-FRONT-20220103130123-thumb.webp",
+    "prices": {
+      "wellcome": 11.9,
+      "parknshop": 10.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 72,
+    "code": "P000002731",
+    "name": "泰國有機香米 2公斤",
+    "category": "food",
+    "brand": "滋味 Cheer",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 52.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 73,
+    "code": "P000002953",
+    "name": "金裝銀絲香米 8公斤",
+    "category": "food",
+    "brand": "超力 Chewy",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": 101.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 74,
+    "code": "P000003000",
+    "name": "頂級泰國茉莉香米 8公斤",
+    "category": "food",
+    "brand": "超力 Chewy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003000/Hi-PNS-481004-FRONT-20221104221014-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 98.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 75,
+    "code": "P000000153",
+    "name": "頂上茉莉香米 5公斤",
+    "category": "food",
+    "brand": "金象牌 Golden Elephant Brand",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000153/Hi-PNS-150007-FRONT-20220103121528-thumb.webp",
+    "prices": {
+      "wellcome": 72.9,
+      "parknshop": 72.9,
+      "marketplace": null,
+      "aeon": 69.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 76,
+    "code": "P000000154",
+    "name": "頂上茉莉香米 8公斤",
+    "category": "food",
+    "brand": "金象牌 Golden Elephant Brand",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000154/Hi-PNS-115992-FRONT-20240725221012-1778060527-thumb.webp",
+    "prices": {
+      "wellcome": 92.8,
+      "parknshop": 94.9,
+      "marketplace": null,
+      "aeon": 96.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 77,
+    "code": "P000002539",
+    "name": "頂上茉莉香米 15公斤",
+    "category": "food",
+    "brand": "金象牌 Golden Elephant Brand",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002539/Hi-PNS-455881-FRONT-20220103133615-thumb.webp",
+    "prices": {
+      "wellcome": 185.0,
+      "parknshop": 189.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 78,
+    "code": "P000000602",
+    "name": "泰國頂級香米 5公斤",
+    "category": "food",
+    "brand": "金鳳 (聚大行) Golden Phoenix (CTH)",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": 85.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 79,
+    "code": "P000000995",
+    "name": "泰國頂級香米 10公斤",
+    "category": "food",
+    "brand": "金鳳 (聚大行) Golden Phoenix (CTH)",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": 194.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 80,
+    "code": "P000001064",
+    "name": "(米王之皇) 純正泰國頂級金鳳香米 2公斤",
+    "category": "food",
+    "brand": "金鳳 (鉅發源) Golden Phoenix (KFY)",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 43.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 81,
+    "code": "P000000600",
+    "name": "(米王之皇) 純正泰國頂級金鳳香米 5公斤",
+    "category": "food",
+    "brand": "金鳳 (鉅發源) Golden Phoenix (KFY)",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 85.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 82,
+    "code": "P000000217",
+    "name": "(米王之皇) 純正泰國頂級金鳳香米 8公斤",
+    "category": "food",
+    "brand": "金鳳 (鉅發源) Golden Phoenix (KFY)",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 148.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 83,
+    "code": "P000001060",
+    "name": "(米王之皇) 純正泰國頂級金鳳香米 15公斤",
+    "category": "food",
+    "brand": "金鳳 (鉅發源) Golden Phoenix (KFY)",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 265.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 84,
+    "code": "P000004623",
+    "name": "Ａ級泰國茉莉香米 15公斤",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004623/Hi-PNS-193927-FRONT-20220103134744-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 166.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 85,
+    "code": "P000004620",
+    "name": "Ａ級泰國茉莉香米 2公斤",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004620/Hi-PNS-104500-FRONT-20220103144609-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 36.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 86,
+    "code": "P000003585",
+    "name": "頂級泰國香米 10公斤",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003585/Hi-PNS-121958-FRONT-20220103133245-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 105.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 87,
+    "code": "P000003580",
+    "name": "A級泰國茉莉香米 5公斤",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003580/Hi-PNS-104501-FRONT-20220103121740-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 72.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 88,
+    "code": "P000003581",
+    "name": "A級泰國茉莉香米 8公斤",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 94.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 89,
+    "code": "P000004619",
+    "name": "Ａ級泰國茉莉香米 1公斤",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004619/Hi-PNS-351935-FRONT-20220103140243-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 23.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 90,
+    "code": "P000000731",
+    "name": "茉莉香米王 5公斤",
+    "category": "food",
+    "brand": "金香 Kam Heung",
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
+    "prices": {
+      "wellcome": 59.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 91,
+    "code": "P000005214",
+    "name": "初搾特濃花生油 5公升",
+    "category": "food",
+    "brand": "駱駝嘜 Camel Brand",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 139.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 92,
+    "code": "P000005216",
+    "name": "花生特級食油 5公升",
+    "category": "food",
+    "brand": "駱駝嘜 Camel Brand",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005216/Hi-PNS-157719-FRONT-20250331221012-1785751104-thumb.webp",
+    "prices": {
+      "wellcome": 129.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 93,
+    "code": "P000005215",
+    "name": "花生特級食油 900毫升",
+    "category": "food",
+    "brand": "駱駝嘜 Camel Brand",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 24.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 94,
+    "code": "P000000910",
+    "name": "花生油 5公升",
+    "category": "food",
+    "brand": "駱駝嘜 Camel Brand",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 145.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 95,
+    "code": "P000005211",
+    "name": "純正花生油 600毫升",
+    "category": "food",
+    "brand": "駱駝嘜 Camel Brand",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 25.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 96,
+    "code": "P000001041",
+    "name": "純正花生油 900毫升 x 3",
+    "category": "food",
+    "brand": "駱駝嘜 Camel Brand",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 82.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 97,
+    "code": "P000003943",
+    "name": "初榨濃香花生油 5公升",
+    "category": "food",
+    "brand": "金御膳 Imp. Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003943/Hi-PNS-450553-FRONT-20240131221012-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 178.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 98,
+    "code": "P000003944",
+    "name": "花生油 5公升",
+    "category": "food",
+    "brand": "金御膳 Imp. Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003944/Hi-PNS-158769-FRONT-20240131221011-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 162.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 99,
+    "code": "P000003945",
+    "name": "花生油 900毫升",
+    "category": "food",
+    "brand": "金御膳 Imp. Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003945/Hi-PNS-123452-FRONT-20220103134932-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 34.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 100,
+    "code": "P000003587",
+    "name": "初榨濃香花生油 900毫升 x 3",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003587/Hi-PNS-450554-FRONT-20220103120739-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 92.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 101,
+    "code": "P000003588",
+    "name": "濃香花生油 2公升",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003588/Hi-PNS-158779-FRONT-20220103125607-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 72.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 102,
+    "code": "P000003586",
+    "name": "濃香花生油 900毫升 x 3",
+    "category": "food",
+    "brand": "金御膳 Imperial Banquet",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003586/Hi-PNS-127207-FRONT-20220103132213-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 88.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 103,
+    "code": "P000000889",
+    "name": "純正花生油 3公升",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000889/Hi-PNS-131240-FRONT-20220103133759-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 106.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 104,
+    "code": "P000001233",
+    "name": "純正花生油 5公升",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 168.9,
+      "parknshop": 168.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 105,
+    "code": "P000002255",
+    "name": "純正花生油 750毫升",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002255/Hi-PNS-305889-FRONT-20230824221005-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 38.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 106,
+    "code": "P000000541",
+    "name": "純正花生油 900毫升 x 3",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 89.9,
+      "parknshop": 89.9,
+      "marketplace": null,
+      "aeon": 93.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 107,
+    "code": "P000002241",
+    "name": "金裝濃香花生油 5公升",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002241/Hi-PNS-437663-FRONT-20220103135102-thumb.webp",
+    "prices": {
+      "wellcome": 169.9,
+      "parknshop": 169.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 108,
+    "code": "P000002242",
+    "name": "金裝濃香花生油 900毫升 x 3",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80",
+    "prices": {
+      "wellcome": 119.9,
+      "parknshop": 105.9,
+      "marketplace": null,
+      "aeon": 109.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 109,
+    "code": "P000005218",
+    "name": "維他命E健康花生食油 5公升",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005218/Hi-PNS-147981-FRONT-20240816221012-1785751102-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 129.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 110,
+    "code": "P000005217",
+    "name": "維他命E健康花生食油 900毫升 x 3",
+    "category": "food",
+    "brand": "刀嘜 Knife",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005217/Hi-PNS-147980-FRONT-20260415221018-1785751101-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 79.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 111,
+    "code": "P000005436",
+    "name": "蘋果果醬 280克",
+    "category": "fresh",
+    "brand": "加藤 Kanpy",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": 25.0,
+      "parknshop": 25.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 112,
+    "code": "P000001788",
+    "name": "(每個) (37157)",
+    "category": "fresh",
+    "brand": "中國富士蘋果 China Fuji Apple",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000001788/Hi-PNS-37157-FRONT-20231027221257-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 5.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 113,
+    "code": "P000005080",
+    "name": "珍寶 (每個) (102127171)",
+    "category": "fresh",
+    "brand": "中國富士蘋果 China Fuji Apple",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": 10.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 114,
+    "code": "P000001779",
+    "name": "(每個) (73753)",
+    "category": "fresh",
+    "brand": "紅蘋果 Red Delicious Apple",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 5.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 115,
+    "code": "P000000074",
+    "name": "蘋果蘆薈汁飲品 946毫升",
+    "category": "fresh",
+    "brand": "果怡 F&N Fruit Tree",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000074/Hi-PNS-108352-FRONT-20221208221048-thumb.webp",
+    "prices": {
+      "wellcome": 18.0,
+      "parknshop": 18.0,
+      "marketplace": null,
+      "aeon": 19.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 116,
+    "code": "P000004980",
+    "name": "蘋果汁飲品 360毫升",
+    "category": "fresh",
+    "brand": "菓汁先生 Mr Juicy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004980/Hi-PNS-139733-FRONT-20240315221059-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 9.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 117,
+    "code": "P000004982",
+    "name": "蘋果汁飲品 1公升",
+    "category": "fresh",
+    "brand": "菓汁先生 Mr Juicy",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 23.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 118,
+    "code": "P000000451",
+    "name": "果醋 (青蘋果味) 350毫升",
+    "category": "fresh",
+    "brand": "一斤果醋 Cou-Su",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000451/Hi-PNS-125910-FRONT-20220103134510-thumb.webp",
+    "prices": {
+      "wellcome": 12.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 119,
+    "code": "P000004209",
+    "name": "蘋果汁飲品 1.89公升",
+    "category": "fresh",
+    "brand": "Meadows",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004209/716217-1785751265-thumb.webp",
+    "prices": {
+      "wellcome": 24.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 120,
+    "code": "P000003449",
+    "name": "粒粒蘋果飲品 400毫升",
+    "category": "fresh",
+    "brand": "Pokka Sapporo",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 12.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 121,
+    "code": "P000000333",
+    "name": "100% 純蘋果汁 200毫升 x 6",
+    "category": "fresh",
+    "brand": "樹頂 Tree Top",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": 37.0,
+      "parknshop": 39.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 122,
+    "code": "P000000625",
+    "name": "100% 蘋果汁 64安士 1.89公升",
+    "category": "fresh",
+    "brand": "樹頂 Tree Top",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000625/Hi-PNS-137968-FRONT-20220103145902-thumb.webp",
+    "prices": {
+      "wellcome": 53.0,
+      "parknshop": 53.5,
+      "marketplace": null,
+      "aeon": 45.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 123,
+    "code": "P000000128",
+    "name": "蘋果汁飲品 250毫升 x 6",
+    "category": "fresh",
+    "brand": "維他 Vita",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": 19.0,
+      "parknshop": 19.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 124,
+    "code": "P000000343",
+    "name": "果然系蘋果芒果茶 250毫升 x 6",
+    "category": "fresh",
+    "brand": "維他 Vita",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000343/Hi-PNS-181386-FRONT-20240415221020-thumb.webp",
+    "prices": {
+      "wellcome": 14.0,
+      "parknshop": 14.5,
+      "marketplace": null,
+      "aeon": 13.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 125,
+    "code": "P000000684",
+    "name": "蘋果味綠茶 250毫升 x 6",
+    "category": "fresh",
+    "brand": "道地 Tao Ti",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000684/Hi-PNS-188873-FRONT-20220103141828-thumb.webp",
+    "prices": {
+      "wellcome": 16.5,
+      "parknshop": 16.5,
+      "marketplace": null,
+      "aeon": 18.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 126,
+    "code": "P000000521",
+    "name": "蘋果綠茶 500毫升",
+    "category": "fresh",
+    "brand": "道地 Tao Ti",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000000521/Hi-PNS-164893-FRONT-20231208221018-thumb.webp",
+    "prices": {
+      "wellcome": 9.0,
+      "parknshop": 9.0,
+      "marketplace": null,
+      "aeon": 12.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 127,
+    "code": "P000004615",
+    "name": "青蘋果味洗潔精 2公升",
+    "category": "fresh",
+    "brand": "超值牌 Best Buy",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000004615/Hi-PNS-327099-FRONT-20220103135932-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 23.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 128,
+    "code": "P000003295",
+    "name": "盒裝面紙 - 蘋果木味 4盒裝",
+    "category": "fresh",
+    "brand": "得寶 Tempo",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": 36.0,
+      "parknshop": 36.0,
+      "marketplace": null,
+      "aeon": 31.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 129,
+    "code": "P000003296",
+    "name": "迷你紙巾 - 蘋果木味 18包裝",
+    "category": "fresh",
+    "brand": "得寶 Tempo",
+    "image": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80",
+    "prices": {
+      "wellcome": 26.0,
+      "parknshop": 26.9,
+      "marketplace": null,
+      "aeon": 23.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 130,
+    "code": "P000002020",
+    "name": "蘋果木香 3層衛生紙 10卷裝",
+    "category": "fresh",
+    "brand": "得寶 Tempo",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002020/Hi-PNS-366171-FRONT-20230531221041-thumb.webp",
+    "prices": {
+      "wellcome": 36.0,
+      "parknshop": 46.0,
+      "marketplace": null,
+      "aeon": 42.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 131,
+    "code": "P000003292",
+    "name": "3層衛生紙 (棉柔舒適 - 爽身粉柔香) 10卷裝",
     "category": "daily",
-    "brand": "獅王 Lion",
+    "brand": "皇冠 Andrex",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": 40.0,
+      "parknshop": 39.9,
+      "marketplace": null,
+      "aeon": 39.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 132,
+    "code": "P000000006",
+    "name": "3層衛生紙 (純白潔淨) 10卷裝",
+    "category": "daily",
+    "brand": "皇冠 Andrex",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 39.9,
+      "marketplace": null,
+      "aeon": 39.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 133,
+    "code": "P000001388",
+    "name": "3層印花衛生紙 (親膚抑菌) 10卷裝",
+    "category": "daily",
+    "brand": "皇冠 Andrex",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 39.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 134,
+    "code": "P000001117",
+    "name": "王牌潔柔 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "潔柔 C&S",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 36.9,
+      "marketplace": null,
+      "aeon": 38.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 135,
+    "code": "P000002032",
+    "name": "典雅 柔韌 3+1 (1650, 黃色包裝) 4層衛生紙 12卷裝",
+    "category": "daily",
+    "brand": "潔柔 C&S",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": 35.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 136,
+    "code": "P000002027",
+    "name": "特柔 Extra Soft (150克/卷, HKBT910, 藍色包裝) 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "心相印 Hearttex",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002027/Hi-PNS-335638-FRONT-20220103161109-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 32.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 137,
+    "code": "P000002034",
+    "name": "特柔升級版 Extra Soft (190克/卷, HKBT810, 綠色包裝) 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "心相印 Hearttex",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 36.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 138,
+    "code": "P000002021",
+    "name": "茶語系列  (160克/卷, HKBT2410, 綠色包裝) 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "心相印 Hearttex",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002021/Hi-PNS-315997-FRONT-20220103154005-thumb.webp",
+    "prices": {
+      "wellcome": 34.0,
+      "parknshop": 33.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 139,
+    "code": "P000003857",
+    "name": "三層印花衛生紙 10卷",
+    "category": "daily",
+    "brand": "Meadows Home",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003857/745760-1785751340-thumb.webp",
+    "prices": {
+      "wellcome": 33.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 140,
+    "code": "P000005043",
+    "name": "特級柔韌4層衛生紙 12卷",
+    "category": "daily",
+    "brand": "Meadows Home",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005043/745877-1785751270-thumb.webp",
+    "prices": {
+      "wellcome": 29.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 141,
+    "code": "P000003135",
+    "name": "金裝三層高級衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "寶碧 Pulppy",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 42.5,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 142,
+    "code": "P000004157",
+    "name": "衛生紙 - 容易分解4層 12卷",
+    "category": "daily",
+    "brand": "佳之選 Select",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 32.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 143,
+    "code": "P000003610",
+    "name": "重量裝 (2000克) 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "佳之選 Select",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 33.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 144,
+    "code": "P000003133",
+    "name": "純白 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "得寶 Tempo",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003133/Hi-PNS-386751-FRONT-20230531221043-thumb.webp",
+    "prices": {
+      "wellcome": 36.0,
+      "parknshop": 46.0,
+      "marketplace": null,
+      "aeon": 42.5
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 145,
+    "code": "P000005041",
+    "name": "閃鑽4層天然無香衛生紙 10卷",
+    "category": "daily",
+    "brand": "得寶 Tempo",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": 39.0,
+      "parknshop": 49.9,
+      "marketplace": null,
+      "aeon": 43.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 146,
+    "code": "P000003026",
+    "name": "4D Deluxe 立體壓花 (VC4610) 4層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "維達 Vinda",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": 38.0,
+      "parknshop": 38.0,
+      "marketplace": null,
+      "aeon": 36.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 147,
+    "code": "P000003136",
+    "name": "4層衛生紙 (1740克, VC4439) 12卷裝",
+    "category": "daily",
+    "brand": "維達 Vinda",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": 35.0,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 148,
+    "code": "P000002028",
+    "name": "金鑽系列 (1740克, VC4420) 4層衛生紙 12卷裝",
+    "category": "daily",
+    "brand": "維達 Vinda",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002028/Hi-PNS-339888-FRONT-20220103121945-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 35.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 149,
+    "code": "P000000986",
+    "name": "金裝至尊 (180克/卷, VC4469) 3層衛生紙 10卷裝",
+    "category": "daily",
+    "brand": "維達 Vinda",
+    "image": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
+    "prices": {
+      "wellcome": 37.0,
+      "parknshop": 37.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 150,
+    "code": "P000005322",
+    "name": "大師愛它香芬洗衣液 (皇家玫瑰) 1.39公升",
+    "category": "daily",
+    "brand": "紡優美 Ar Fum",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005322/Hi-PNS-151559-FRONT-20250930221022-1785751103-thumb.webp",
+    "prices": {
+      "wellcome": 69.9,
+      "parknshop": 69.9,
+      "marketplace": null,
+      "aeon": 69.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 151,
+    "code": "P000005300",
+    "name": "超濃縮抗菌洗衣液 (頑固污漬洗淨) 1690克",
+    "category": "daily",
+    "brand": "碧浪 Ariel",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005300/Hi-PNS-393155-FRONT-20251103221005-1785751111-thumb.webp",
+    "prices": {
+      "wellcome": 89.9,
+      "parknshop": 89.9,
+      "marketplace": null,
+      "aeon": 90.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 152,
+    "code": "P000005297",
+    "name": "超濃縮抗菌洗衣液 (頑固污漬洗淨) 800克",
+    "category": "daily",
+    "brand": "碧浪 Ariel",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005297/Hi-PNS-120024-FRONT-20251103221011-1785751096-thumb.webp",
+    "prices": {
+      "wellcome": 49.9,
+      "parknshop": 49.9,
+      "marketplace": null,
+      "aeon": 49.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 153,
+    "code": "P000005299",
+    "name": "超濃縮抗菌洗衣液 (室內晾衣抗臭) 1690克",
+    "category": "daily",
+    "brand": "碧浪 Ariel",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005299/Hi-PNS-393157-FRONT-20251103221014-1785751111-thumb.webp",
+    "prices": {
+      "wellcome": 89.9,
+      "parknshop": 89.9,
+      "marketplace": null,
+      "aeon": 90.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 154,
+    "code": "P000005296",
+    "name": "超濃縮抗菌洗衣液 (室內晾衣抗臭) 800克",
+    "category": "daily",
+    "brand": "碧浪 Ariel",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005296/Hi-PNS-120025-FRONT-20251103221019-1785751097-thumb.webp",
+    "prices": {
+      "wellcome": 49.9,
+      "parknshop": 49.9,
+      "marketplace": null,
+      "aeon": 49.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 155,
+    "code": "P000005298",
+    "name": "超濃縮抗菌洗衣液 (高效除蟎) 800克",
+    "category": "daily",
+    "brand": "碧浪 Ariel",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005298/Hi-PNS-393151-FRONT-20251103221010-1785751111-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 49.9,
+      "marketplace": null,
+      "aeon": 49.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 156,
+    "code": "P000005301",
+    "name": "濃縮洗衣液 (薰衣草) 2公升",
+    "category": "daily",
+    "brand": "快潔 Fab",
     "image": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80",
     "prices": {
-      "wellcome": 42.9,
-      "parknshop": 39.9,
-      "marketplace": 45.0,
-      "aeon": 38.5
+      "wellcome": 59.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 59.9
     },
-    "last_updated": "2026-12-02 00:10"
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 157,
+    "code": "P000005302",
+    "name": "濃縮洗衣液 (玫瑰) 2公升",
+    "category": "daily",
+    "brand": "快潔 Fab",
+    "image": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80",
+    "prices": {
+      "wellcome": 59.9,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": 59.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 158,
+    "code": "P000005321",
+    "name": "室內晾衣洗衣液 900毫升",
+    "category": "daily",
+    "brand": "王子菁華 Ka",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005321/Hi-PNS-338171-FRONT-20230322221007-1785751108-thumb.webp",
+    "prices": {
+      "wellcome": 50.0,
+      "parknshop": 49.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 159,
+    "code": "P000005306",
+    "name": "洗衣液補充裝 (抗菌配方) 1.2公升",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005306/Hi-PNS-147953-FRONT-20250516221012-1785751101-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 21.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 160,
+    "code": "P000005308",
+    "name": "洗衣液補充裝 (防蟎成分Plus) 1.5公斤",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005308/Hi-PNS-147957-FRONT-20250529221009-1785751101-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 33.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 161,
+    "code": "P000005304",
+    "name": "洗衣液 (防蟎成分Plus) 2.2公斤",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005304/Hi-PNS-368667-FRONT-20260423221023-1785751110-thumb.webp",
+    "prices": {
+      "wellcome": 54.9,
+      "parknshop": 54.9,
+      "marketplace": null,
+      "aeon": 54.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 162,
+    "code": "P000001411",
+    "name": "超濃縮洗衣液 (抗菌配方) 2公升",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80",
+    "prices": {
+      "wellcome": 39.9,
+      "parknshop": 39.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 163,
+    "code": "P000000741",
+    "name": "超濃縮洗衣液 (抗菌配方) 3公升",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80",
+    "prices": {
+      "wellcome": 49.0,
+      "parknshop": 54.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 164,
+    "code": "P000002019",
+    "name": "超濃縮洗衣液 (淨味抗臭 Plus) 2.2公斤",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80",
+    "prices": {
+      "wellcome": 54.9,
+      "parknshop": 54.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 165,
+    "code": "P000001410",
+    "name": "超濃縮洗衣液 - 淨柔 (結合柔順劑) 2公升",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 39.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 166,
+    "code": "P000005303",
+    "name": "洗衣液 (室內晾衣) 2.2公斤",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005303/Hi-PNS-406587-FRONT-20250401221003-1785751114-thumb.webp",
+    "prices": {
+      "wellcome": 54.9,
+      "parknshop": 54.9,
+      "marketplace": null,
+      "aeon": 66.0
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 167,
+    "code": "P000005310",
+    "name": "洗衣液 (抗菌除噏臭) 720克",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005310/Hi-PNS-153577-FRONT-20251119221018-1785751103-thumb.webp",
+    "prices": {
+      "wellcome": 32.9,
+      "parknshop": 43.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 168,
+    "code": "P000005311",
+    "name": "洗衣液補充裝 (抗菌除噏臭) 1520克",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005311/Hi-PNS-153581-FRONT-20251119221030-1785751103-thumb.webp",
+    "prices": {
+      "wellcome": 68.9,
+      "parknshop": 68.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 169,
+    "code": "P000005307",
+    "name": "洗衣液補充裝 (淨柔) 1.2公升",
+    "category": "daily",
+    "brand": "花王潔霸 Kao Attack",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005307/Hi-PNS-147954-FRONT-20250516221006-1785751101-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 21.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 170,
+    "code": "P000003329",
+    "name": "柔順洗髮露 800毫升",
+    "category": "daily",
+    "brand": "強生 Johnson's",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003329/Hi-PNS-254547-FRONT-20230201221140-thumb.webp",
+    "prices": {
+      "wellcome": 62.6,
+      "parknshop": null,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 171,
+    "code": "P000003269",
+    "name": "溫和洗髮露 800毫升",
+    "category": "daily",
+    "brand": "強生 Johnson's",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003269/Hi-PNS-254525-FRONT-20230201221019-thumb.webp",
+    "prices": {
+      "wellcome": 62.6,
+      "parknshop": 67.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 172,
+    "code": "P000002987",
+    "name": "清爽型豐盈洗髮露 400毫升",
+    "category": "daily",
+    "brand": "50 惠 50 Megumi",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002987/Hi-PNS-287364-FRONT-20230213221016-thumb.webp",
+    "prices": {
+      "wellcome": 105.9,
+      "parknshop": 105.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 173,
+    "code": "P000005194",
+    "name": "養潤豐盈洗髮露 (舒壓型) 400毫升",
+    "category": "daily",
+    "brand": "50惠 50 Megumi",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005194/Hi-PNS-813182-FRONT-20230515221012-1785751121-thumb.webp",
+    "prices": {
+      "wellcome": 105.9,
+      "parknshop": 105.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 174,
+    "code": "P000002988",
+    "name": "咖啡因洗髮露 C1 250毫升",
+    "category": "daily",
+    "brand": "Alpecin",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002988/Hi-PNS-273143-FRONT-20220826221743-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 79.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 175,
+    "code": "P000002983",
+    "name": "烏髮固髮中草藥洗髮液 1公升",
+    "category": "daily",
+    "brand": "霸王 Bawang",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000002983/Hi-PNS-352487-FRONT-20220103173500-thumb.webp",
+    "prices": {
+      "wellcome": 79.0,
+      "parknshop": 79.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 176,
+    "code": "P000005190",
+    "name": "男士去屑洗髮乳 (清爽控油) 750克",
+    "category": "daily",
+    "brand": "淨 Clear",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005190/Hi-PNS-267095-FRONT-20230612221028-1785751107-thumb.webp",
+    "prices": {
+      "wellcome": 80.0,
+      "parknshop": 80.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 177,
+    "code": "P000005191",
+    "name": "女士去屑洗髮乳 (多效水護) 750克",
+    "category": "daily",
+    "brand": "淨 Clear",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005191/Hi-PNS-267098-FRONT-20230612221035-1785751107-thumb.webp",
+    "prices": {
+      "wellcome": 75.0,
+      "parknshop": 75.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 178,
+    "code": "P000005189",
+    "name": "柚子清茶蓬鬆水潤洗髮精華 510克",
+    "category": "daily",
+    "brand": "髮的食譜 Hair Recipe",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005189/Hi-PNS-822529-FRONT-20260504221015-1785751124-thumb.webp",
+    "prices": {
+      "wellcome": 99.0,
+      "parknshop": 99.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 179,
+    "code": "P000003509",
+    "name": "去屑洗髮露 (止癢呵護) 680克",
+    "category": "daily",
+    "brand": "海倫仙度絲 Head & Shoulders",
+    "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80",
+    "prices": {
+      "wellcome": 74.9,
+      "parknshop": 74.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 180,
+    "code": "P000005064",
+    "name": "去屑洗髮露 (舒癢水潤) 680克",
+    "category": "daily",
+    "brand": "海倫仙度絲 Head & Shoulders",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005064/Hi-PNS-488245-FRONT-20250430221017-thumb.webp",
+    "prices": {
+      "wellcome": 74.9,
+      "parknshop": 74.9,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 181,
+    "code": "P000005053",
+    "name": "科研去屑洗髮露 (瞬效止癢型) 300克",
+    "category": "daily",
+    "brand": "海倫仙度絲 Head & Shoulders",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005053/Hi-PNS-808278-FRONT-20220826221450-thumb.webp",
+    "prices": {
+      "wellcome": null,
+      "parknshop": 92.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 182,
+    "code": "P000005052",
+    "name": "去頭屑保濕洗髮露 700毫升",
+    "category": "daily",
+    "brand": "花王 Kao Essential",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000005052/Hi-PNS-370701-FRONT-20220103112603-thumb.webp",
+    "prices": {
+      "wellcome": 80.0,
+      "parknshop": 79.9,
+      "marketplace": null,
+      "aeon": 79.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 183,
+    "code": "P000003039",
+    "name": "水漾防毛燥洗髮露 700毫升",
+    "category": "daily",
+    "brand": "花王 Kao Essential",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003039/Hi-PNS-485389-FRONT-20220103155048-thumb.webp",
+    "prices": {
+      "wellcome": 60.0,
+      "parknshop": 60.0,
+      "marketplace": null,
+      "aeon": 44.9
+    },
+    "last_updated": "2026-12-02 00:17"
+  },
+  {
+    "id": 184,
+    "code": "P000003040",
+    "name": "柔韌防斷髮洗髮露 700毫升",
+    "category": "daily",
+    "brand": "花王 Kao Essential",
+    "image": "https://online-price-watch.consumer.org.hk/opw/assets/mobile/products/P000003040/Hi-PNS-485385-FRONT-20220103120848-thumb.webp",
+    "prices": {
+      "wellcome": 60.0,
+      "parknshop": 60.0,
+      "marketplace": null,
+      "aeon": null
+    },
+    "last_updated": "2026-12-02 00:17"
   }
 ]
