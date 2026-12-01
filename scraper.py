@@ -1,22 +1,59 @@
 import asyncio
 import json
-import os
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
-# 設定要自動抓取的日常關鍵字與對應網頁分類 (food / drinks / fresh / daily)
+# 全面擴充的香港日常採購關鍵字庫（涵蓋蔬菜、肉類、調味料、糧油、零食、飲品、日用品）
 SEARCH_TARGETS = [
-    {"keyword": "鮮奶", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80"},
-    {"keyword": "維他", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80"},
-    {"keyword": "可口可樂", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80"},
-    {"keyword": "即食麵", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80"},
-    {"keyword": "香米", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80"},
-    {"keyword": "花生油", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80"},
+    # --- 1. 新鮮蔬菜與生果 (fresh) ---
+    {"keyword": "菜心", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=80"},
+    {"keyword": "生菜", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=400&q=80"},
+    {"keyword": "西蘭花", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400&q=80"},
+    {"keyword": "番茄", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&q=80"},
+    {"keyword": "薯仔", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&q=80"},
     {"keyword": "蘋果", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&q=80"},
+    {"keyword": "香蕉", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400&q=80"},
+    {"keyword": "橙", "category": "fresh", "fallback_img": "https://images.unsplash.com/photo-1547514701-42782101795e?w=400&q=80"},
+
+    # --- 2. 肉類、海鮮與蛋類 (歸入 fresh 或 food，這裡歸入 food 方便與食材一同採購) ---
+    {"keyword": "雞翼", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80"},
+    {"keyword": "豬扒", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=80"},
+    {"keyword": "牛肉", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&q=80"},
+    {"keyword": "三文魚", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80"},
+    {"keyword": "雞蛋", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400&q=80"},
+    {"keyword": "丸", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&q=80"},
+
+    # --- 3. 調味料、醬料與糧油 (food) ---
+    {"keyword": "豉油", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80"},
+    {"keyword": "蠔油", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80"},
+    {"keyword": "花生油", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=80"},
+    {"keyword": "白砂糖", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400&q=80"},
+    {"keyword": "幼鹽", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=400&q=80"},
+    {"keyword": "香米", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80"},
+    {"keyword": "即食麵", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80"},
+    {"keyword": "意粉", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=400&q=80"},
+    {"keyword": "午餐肉", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80"},
+    {"keyword": "餅乾", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80"},
+    {"keyword": "薯片", "category": "food", "fallback_img": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400&q=80"},
+
+    # --- 4. 飲料與乳品 (drinks) ---
+    {"keyword": "鮮奶", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80"},
+    {"keyword": "豆奶", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80"},
+    {"keyword": "檸檬茶", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80"},
+    {"keyword": "可口可樂", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80"},
+    {"keyword": "咖啡", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=400&q=80"},
+    {"keyword": "礦泉水", "category": "drinks", "fallback_img": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80"},
+
+    # --- 5. 生活用品、個人護理與清潔 (daily) ---
     {"keyword": "衛生紙", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80"},
+    {"keyword": "盒裝紙巾", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80"},
     {"keyword": "洗衣液", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80"},
-    {"keyword": "洗髮露", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80"}
+    {"keyword": "洗潔精", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400&q=80"},
+    {"keyword": "洗髮露", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80"},
+    {"keyword": "沐浴露", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80"},
+    {"keyword": "牙膏", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1559591937-e682143d1130?w=400&q=80"},
+    {"keyword": "垃圾袋", "category": "daily", "fallback_img": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80"}
 ]
 
 def parse_price(store_obj):
@@ -49,40 +86,29 @@ async def scrape_all_categories():
         )
         page = await context.new_page()
 
-        # 用來暫存當前關鍵字攔截到的 API JSON
-        current_api_data = None
+        # 先造訪一次首頁取得合法 Session Cookie，之後即可直接高速請求後端 API
+        await page.goto("https://online-price-watch.consumer.org.hk/opw/", wait_until="domcontentloaded", timeout=30000)
+        await page.wait_for_timeout(1500)
 
-        async def handle_response(response):
-            nonlocal current_api_data
-            if "getPriceList/keyword" in response.url and response.status == 200:
-                try:
-                    current_api_data = await response.json()
-                except Exception:
-                    pass
-
-        page.on("response", handle_response)
-
-        for target in SEARCH_TARGETS:
+        for idx, target in enumerate(SEARCH_TARGETS, 1):
             kw = target["keyword"]
             cat = target["category"]
             fallback_img = target["fallback_img"]
-            current_api_data = None
 
             encoded_kw = urllib.parse.quote(kw)
-            url = f"https://online-price-watch.consumer.org.hk/opw/search/{encoded_kw}"
-            print(f"正在抓取關鍵字: {kw} ...")
+            # 直接請求後端 API 並將單次筆數提高至 40 筆 (length=40)，大幅加快抓取速度
+            api_url = f"https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/{encoded_kw}?start=0&length=40&order=asc&sortby=index"
+            print(f"[{idx}/{len(SEARCH_TARGETS)}] 正在抓取: {kw} ...")
 
             try:
-                await page.goto(url, wait_until="networkidle", timeout=30000)
-                await page.wait_for_timeout(2000)
-
-                if current_api_data and isinstance(current_api_data.get("data"), list):
-                    raw_items = current_api_data["data"]
+                response = await page.request.get(api_url, timeout=20000)
+                if response.status == 200:
+                    api_data = await response.json()
+                    raw_items = api_data.get("data", [])
                     added_count = 0
 
                     for item in raw_items:
                         code = item.get("code")
-                        # 避免不同關鍵字搜出重複商品
                         if not code or code in seen_codes:
                             continue
 
@@ -101,7 +127,6 @@ async def scrape_all_categories():
                         if any(v is not None for v in prices.values()):
                             seen_codes.add(code)
 
-                            # 處理圖片網址（若官網有提供 cover 則使用官網圖，否則用分類高畫質圖）
                             cover = item.get("cover", "").strip()
                             if cover:
                                 img_url = cover if cover.startswith("http") else f"https://online-price-watch.consumer.org.hk/opw/img/product/{cover}"
@@ -121,18 +146,17 @@ async def scrape_all_categories():
                             product_id_counter += 1
                             added_count += 1
 
-                    print(f" -> 成功收錄 {added_count} 件商品")
+                    print(f" -> 成功收錄 {added_count} 件商品 (累計: {len(collected_products)} 件)")
                 else:
-                    print(f" -> 關鍵字 '{kw}' 未取得有效資料")
+                    print(f" -> 請求 '{kw}' 失敗，狀態碼: {response.status}")
 
             except Exception as e:
                 print(f" -> 抓取 '{kw}' 時發生錯誤: {e}")
 
-            await asyncio.sleep(1.5) # 禮貌性延遲，避免請求過快
+            await asyncio.sleep(0.8)  # 適度間隔保護伺服器
 
         await browser.close()
 
-    # 寫入 products.json（僅當成功抓到資料時才覆蓋，確保網站永不開天窗）
     if len(collected_products) > 0:
         with open("products.json", "w", encoding="utf-8") as f:
             json.dump(collected_products, f, ensure_ascii=False, indent=2)
