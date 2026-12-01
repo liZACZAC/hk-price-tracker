@@ -1,7 +1,7 @@
 import asyncio
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
 # 常用香港超市商品基準數據（確保抓取失敗或網站改版時仍有完整格價資料）
@@ -126,7 +126,8 @@ async def fetch_live_prices():
     return scraped
 
 async def main():
-    now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
+    hk_tz = timezone(timedelta(hours=8))
+    now_str = datetime.now(hk_tz).strftime("%Y-%m-%d %H:%M")
     
     # 1. 嘗試抓取實時網頁數據
     live_items = await fetch_live_prices()
