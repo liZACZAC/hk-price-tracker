@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>香港跨超市與日用品格價神器 | 每日格價資訊</title>
+    <title>香港跨超市與日用品格價神器 | AI 煮餸買餸格價</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -36,13 +36,19 @@
                 </div>
             </div>
 
-            <div class="flex items-center space-x-3">
-                <span id="last-updated-tag" class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-800 text-emerald-100">
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <span id="last-updated-tag" class="hidden lg:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-800 text-emerald-100">
                     <i class="fa-regular fa-clock mr-1.5"></i> 更新中...
                 </span>
+
+                <!-- AI 煮餸助手按鈕 -->
+                <button onclick="toggleRecipeModal()" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center space-x-1.5 text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                    <span>AI 煮餸格價</span>
+                </button>
                 
                 <!-- 購物車試算按鈕 -->
-                <button onclick="toggleCartModal()" class="relative bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-4 py-2 rounded-lg shadow transition flex items-center space-x-2">
+                <button onclick="toggleCartModal()" class="relative bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center space-x-1.5 text-sm">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span class="hidden sm:inline">格價購物車</span>
                     <span id="cart-count" class="bg-red-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
@@ -50,6 +56,17 @@
             </div>
         </div>
     </header>
+
+    <!-- AI 每日買餸省錢貼士橫幅 -->
+    <div id="ai-daily-tip-banner" class="hidden bg-indigo-50 border-b border-indigo-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs sm:text-sm text-indigo-900">
+            <div class="flex items-center space-x-2">
+                <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shrink-0">AI 每日格價洞察</span>
+                <span id="ai-daily-tip-text"></span>
+            </div>
+            <button onclick="document.getElementById('ai-daily-tip-banner').classList.add('hidden')" class="text-indigo-400 hover:text-indigo-600 ml-2">&times;</button>
+        </div>
+    </div>
 
     <!-- 數據概覽區 -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
@@ -90,7 +107,6 @@
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-4">
             <div class="flex flex-col md:flex-row gap-3 justify-between">
-                <!-- 搜尋框（含一鍵清除按鈕） -->
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
                     <input type="text" id="search-input" oninput="handleSearchInput()" 
@@ -101,7 +117,6 @@
                     </button>
                 </div>
 
-                <!-- 視圖切換與排序 -->
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="sort-select" onchange="resetAndFilter()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="default">預設排序</option>
@@ -120,7 +135,6 @@
                 </div>
             </div>
 
-            <!-- 分類標籤與進階過濾開關 -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-slate-100">
                 <div class="flex flex-wrap gap-2" id="category-filters">
                     <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition">全部商品</button>
@@ -130,7 +144,6 @@
                     <button onclick="setCategory('daily')" data-cat="daily" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">日用品與清潔</button>
                 </div>
 
-                <!-- 快捷篩選開關：只看有價差 / 多店有售 -->
                 <label class="inline-flex items-center space-x-2 cursor-pointer select-none text-sm text-slate-600 hover:text-emerald-700">
                     <input type="checkbox" id="filter-comparable-only" onchange="resetAndFilter()" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
                     <span class="font-medium">只顯示多店有售（可格價）</span>
@@ -147,7 +160,6 @@
 
     <!-- 主要商品展示區 -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <!-- 卡片網格視圖 -->
         <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <div class="col-span-full text-center py-16 text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
@@ -155,7 +167,6 @@
             </div>
         </div>
 
-        <!-- 表格列表視圖 (預設隱藏) -->
         <div id="table-container" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -169,12 +180,10 @@
                         <th class="py-3.5 px-4 text-right">操作</th>
                     </tr>
                 </thead>
-                <tbody id="table-body" class="divide-y divide-slate-100 text-sm">
-                </tbody>
+                <tbody id="table-body" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
         </div>
 
-        <!-- 分頁載入更多按鈕區 -->
         <div id="load-more-container" class="hidden mt-10 text-center space-y-3">
             <p id="pagination-info" class="text-xs text-slate-400"></p>
             <button onclick="loadMoreItems()" class="px-8 py-3 bg-white hover:bg-emerald-50 text-emerald-700 font-bold border-2 border-emerald-600 rounded-xl shadow-sm transition inline-flex items-center space-x-2">
@@ -190,7 +199,98 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- 智慧購物車試算彈窗 -->
+    <!-- ==================== OpenRouter AI 煮餸食材搜尋與格價彈窗 ==================== -->
+    <div id="recipe-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- 彈窗標題 -->
+            <div class="p-5 bg-gradient-to-r from-indigo-600 to-purple-700 text-white flex justify-between items-center">
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xl"></i>
+                    <div>
+                        <h2 class="text-lg font-bold">OpenRouter AI 煮餸食材拆解與超市格價</h2>
+                        <p class="text-xs text-indigo-100">輸入想煮的菜式，AI 即時聯網搜出所需食材並配對最抵超市</p>
+                    </div>
+                </div>
+                <button onclick="toggleRecipeModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+                <!-- OpenRouter API Key 設定區 -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-700"><i class="fa-solid fa-key text-indigo-500 mr-1"></i> OpenRouter API Key（僅儲存於你的瀏覽器本地）</span>
+                        <span class="text-emerald-600 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>香港免翻牆直連</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="password" id="openrouter-api-key-input" placeholder="貼上 sk-or-v1-... API Key" 
+                            class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="saveOpenRouterKey()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-lg transition">儲存</button>
+                    </div>
+                </div>
+
+                <!-- 菜式輸入框與快捷標籤 -->
+                <div class="space-y-2.5">
+                    <label class="block text-sm font-bold text-slate-700">你想煮什麼菜式？（AI 將即時上網搜尋正宗食譜與食材）</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="dish-name-input" placeholder="例如：薯仔炆雞翼、番茄炒蛋、洋蔥豬扒、麻婆豆腐..." 
+                            onkeydown="if(event.key==='Enter') searchDishWithAI()"
+                            class="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        <button id="btn-ai-search" onclick="searchDishWithAI()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 text-sm whitespace-nowrap">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>AI 搜尋食材</span>
+                        </button>
+                    </div>
+                    <!-- 快捷範例 -->
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="text-slate-400">熱門試算：</span>
+                        <button onclick="quickFillDish('薯仔炆雞翼')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">薯仔炆雞翼</button>
+                        <button onclick="quickFillDish('番茄炒蛋')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">番茄炒蛋</button>
+                        <button onclick="quickFillDish('洋蔥豬扒')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">洋蔥豬扒</button>
+                        <button onclick="quickFillDish('西蘭花炒牛肉')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">西蘭花炒牛肉</button>
+                    </div>
+                </div>
+
+                <!-- AI 載入動畫 -->
+                <div id="ai-loading-box" class="hidden py-10 text-center space-y-3">
+                    <i class="fa-solid fa-circle-notch fa-spin text-3xl text-indigo-600"></i>
+                    <p class="text-sm font-bold text-slate-700">OpenRouter AI 正在聯網搜尋食譜並比對四大超市價格...</p>
+                    <p class="text-xs text-slate-400">正在分析所需主食材、調味料及匹配現有貨品庫</p>
+                </div>
+
+                <!-- AI 搜尋結果與複選框清單 -->
+                <div id="ai-result-container" class="hidden space-y-4 border-t border-slate-100 pt-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base" id="ai-dish-title"></h3>
+                            <p class="text-xs text-slate-500" id="ai-dish-summary"></p>
+                        </div>
+                        <div class="flex space-x-2 text-xs">
+                            <button onclick="toggleAllIngredients(true)" class="text-indigo-600 hover:underline font-medium">全選</button>
+                            <span class="text-slate-300">|</span>
+                            <button onclick="toggleAllIngredients(false)" class="text-slate-500 hover:underline">取消全選</button>
+                        </div>
+                    </div>
+
+                    <!-- 食材與調味料複選列表 -->
+                    <div id="ai-ingredients-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+
+                    <!-- 底部一鍵加入購物車按鈕 -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <p class="text-xs text-slate-500">
+                            <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>
+                            請取消勾選家中已有的調味料，再加入購物車比價
+                        </p>
+                        <button onclick="addSelectedIngredientsToCart()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>將已選食材加入購物車格價</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 智慧購物車試算彈窗 ==================== -->
     <div id="cart-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="p-5 bg-emerald-700 text-white flex justify-between items-center">
@@ -202,7 +302,6 @@
             </div>
 
             <div class="p-6 overflow-y-auto flex-1 space-y-6">
-                <!-- 已選商品清單 -->
                 <div>
                     <div class="flex justify-between items-center mb-3">
                         <h3 class="font-bold text-slate-700">已加入購物清單 (<span id="modal-cart-count">0</span> 件)</h3>
@@ -213,12 +312,10 @@
                     </div>
                 </div>
 
-                <!-- 超市整單總價對比 -->
                 <div id="cart-comparison-box" class="hidden border-t border-slate-100 pt-5 space-y-4">
                     <h3 class="font-bold text-slate-700">各超市一站式購買總價對比</h3>
                     <div id="store-totals-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
-                    <!-- 終極省錢建議 -->
                     <div id="smart-saving-banner" class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start space-x-3">
                         <i class="fa-solid fa-lightbulb text-amber-500 text-xl mt-0.5"></i>
                         <div class="text-sm text-slate-700" id="smart-saving-text"></div>
@@ -229,16 +326,16 @@
     </div>
 
     <script>
-        // 全局變數與分頁設定
         let products = [];
         let filteredList = [];
-        let visibleCount = 24;        // 預設每次顯示 24 件商品，避免一次渲染幾百張卡導致卡頓
-        const ITEMS_PER_PAGE = 24;    // 每次點擊「顯示更多」增加 24 件
+        let visibleCount = 24;
+        const ITEMS_PER_PAGE = 24;
         let searchDebounceTimer = null;
 
         let cart = [];
         let currentCategory = 'all';
         let currentView = 'grid';
+        let currentMatchedIngredients = [];
 
         const STORE_NAMES = {
             wellcome: '惠康',
@@ -249,17 +346,29 @@
 
         const DEFAULT_FALLBACK_IMG = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80';
 
-        // 監聽滾動顯示「回到頂部」按鈕
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('back-to-top');
-            if (window.scrollY > 400) {
-                btn.classList.remove('hidden');
-            } else {
-                btn.classList.add('hidden');
-            }
+            if (window.scrollY > 400) btn.classList.remove('hidden');
+            else btn.classList.add('hidden');
         });
 
-        // 動態讀取 products.json
+        function initOpenRouterKey() {
+            const savedKey = localStorage.getItem('hk_price_openrouter_key');
+            if (savedKey) {
+                document.getElementById('openrouter-api-key-input').value = savedKey;
+            }
+        }
+
+        function saveOpenRouterKey() {
+            const val = document.getElementById('openrouter-api-key-input').value.trim();
+            if (!val) {
+                alert('請輸入有效的 OpenRouter API Key');
+                return;
+            }
+            localStorage.setItem('hk_price_openrouter_key', val);
+            alert('OpenRouter API Key 已安全儲存在你的瀏覽器中！');
+        }
+
         async function loadLatestPrices() {
             try {
                 const response = await fetch('./products.json?t=' + new Date().getTime());
@@ -271,24 +380,20 @@
                     const lastTime = data[0].last_updated || new Date().toLocaleDateString();
                     document.getElementById('last-updated-tag').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i> 更新於：${lastTime}`;
                     document.getElementById('mobile-updated-tag').innerText = `更新：${lastTime}`;
-                } else {
-                    throw new Error('JSON 資料為空');
+
+                    if (data[0].ai_daily_insight) {
+                        document.getElementById('ai-daily-tip-text').innerText = data[0].ai_daily_insight;
+                        document.getElementById('ai-daily-tip-banner').classList.remove('hidden');
+                    }
                 }
             } catch (error) {
                 console.warn('讀取 products.json 失敗：', error);
-                document.getElementById('grid-container').innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-500">
-                        <p class="font-bold mb-2">暫時無法載入商品數據</p>
-                        <p class="text-xs">請確認 GitHub Actions 爬蟲已成功執行並生成 products.json</p>
-                    </div>`;
-                return;
             }
 
             updateSummaryStats();
             resetAndFilter();
         }
 
-        // 計算單件商品的最低價、最高價、價差與有效超市數量
         function analyzeProductPrices(prices) {
             const entries = Object.entries(prices).filter(([_, val]) => val !== null && val !== undefined && !isNaN(val));
             if (entries.length === 0) return { minPrice: 0, maxPrice: 0, diff: 0, bestStores: [], availableCount: 0 };
@@ -302,7 +407,6 @@
             return { minPrice, maxPrice, diff, bestStores, availableCount: entries.length };
         }
 
-        // 更新頂部數據概覽
         function updateSummaryStats() {
             document.getElementById('stat-total-items').innerText = `${products.length} 件`;
 
@@ -312,33 +416,224 @@
             products.forEach(p => {
                 const { diff, bestStores, availableCount } = analyzeProductPrices(p.prices);
                 if (diff > maxSaving) maxSaving = diff;
-                if (availableCount >= 2) { // 至少兩間店有售才計入最低價勝出統計
-                    bestStores.forEach(s => {
-                        if (winCounts[s] !== undefined) winCounts[s]++;
-                    });
+                if (availableCount >= 2) {
+                    bestStores.forEach(s => { if (winCounts[s] !== undefined) winCounts[s]++; });
                 }
             });
 
             document.getElementById('stat-max-saving').innerText = `HK$ ${maxSaving.toFixed(1)}`;
-
             const topStoreEntry = Object.entries(winCounts).sort((a, b) => b[1] - a[1])[0];
             document.getElementById('stat-cheapest-store').innerText = topStoreEntry ? `${STORE_NAMES[topStoreEntry[0]]} (${topStoreEntry[1]}項)` : '--';
         }
 
-        // 搜尋輸入防抖處理（避免打字過快頻繁重繪）
+        // ==================== OpenRouter AI 煮餸食譜與食材配對 ====================
+        function toggleRecipeModal() {
+            document.getElementById('recipe-modal').classList.toggle('hidden');
+        }
+
+        function quickFillDish(dishName) {
+            document.getElementById('dish-name-input').value = dishName;
+            searchDishWithAI();
+        }
+
+        async function searchDishWithAI() {
+            const apiKey = document.getElementById('openrouter-api-key-input').value.trim() || localStorage.getItem('hk_price_openrouter_key');
+            const dishName = document.getElementById('dish-name-input').value.trim();
+
+            if (!apiKey) {
+                alert('請先在上方輸入你的 OpenRouter API Key！');
+                document.getElementById('openrouter-api-key-input').focus();
+                return;
+            }
+            if (!dishName) {
+                alert('請輸入想煮的菜式名稱！');
+                return;
+            }
+
+            localStorage.setItem('hk_price_openrouter_key', apiKey);
+
+            const loadingBox = document.getElementById('ai-loading-box');
+            const resultBox = document.getElementById('ai-result-container');
+            const btnSearch = document.getElementById('btn-ai-search');
+
+            loadingBox.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            btnSearch.disabled = true;
+
+            try {
+                const prompt = `你是一個香港家庭煮餸採購助手。使用者想煮「${dishName}」。
+請透過網上搜尋確認這道菜的正宗港式或家常做法，列出煮這道菜所需的所有「主要食材」與「調味料」。
+請嚴格只回傳純 JSON 格式（絕對不要包含 \`\`\`json 或任何多餘解釋文字），格式如下：
+{
+  "dish": "${dishName}",
+  "summary": "一句話簡述這道菜的烹調重點與份量（約2-3人份）",
+  "items": [
+    {
+      "ingredient": "食材或調味料通用名稱（例如：雞翼、薯仔、生抽、白砂糖）",
+      "search_keywords": ["關鍵字1", "關鍵字2"],
+      "type": "主食材 或 調味料",
+      "amount": "建議份量（例如：約1磅、2湯匙）",
+      "estimated_hkd": 25.0
+    }
+  ]
+}`;
+
+                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`,
+                        'Content-Type': 'application/json',
+                        'HTTP-Referer': window.location.href,
+                        'X-Title': 'HK Supermarket Price Tracker'
+                    },
+                    body: JSON.stringify({
+                        model: 'deepseek/deepseek-chat',
+                        plugins: [{ id: 'web', max_results: 3 }],
+                        messages: [{ role: 'user', content: prompt }],
+                        temperature: 0.2
+                    })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.error?.message || `HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                let rawText = data.choices?.[0]?.message?.content || '';
+                rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                
+                const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                if (!jsonMatch) throw new Error('AI 回傳格式無法解析為 JSON');
+                
+                const parsed = JSON.parse(jsonMatch[0]);
+                renderAIRecipeResults(parsed);
+
+            } catch (err) {
+                console.error(err);
+                alert('OpenRouter AI 搜尋失敗：' + err.message + '\n請確認 API Key 是否有效或帳戶有餘額。');
+            } finally {
+                loadingBox.classList.add('hidden');
+                btnSearch.disabled = false;
+            }
+        }
+
+        function findMatchingProductsInDB(item) {
+            const keywords = [item.ingredient, ...(item.search_keywords || [])].map(k => k.toLowerCase());
+            let matches = products.filter(p => {
+                const pName = p.name.toLowerCase();
+                return keywords.some(kw => kw && pName.includes(kw));
+            });
+            matches.sort((a, b) => analyzeProductPrices(b.prices).availableCount - analyzeProductPrices(a.prices).availableCount);
+            return matches.slice(0, 8);
+        }
+
+        function renderAIRecipeResults(recipeData) {
+            document.getElementById('ai-dish-title').innerText = `🍳 「${recipeData.dish}」所需採購清單`;
+            document.getElementById('ai-dish-summary').innerText = recipeData.summary || '';
+
+            currentMatchedIngredients = (recipeData.items || []).map((item, idx) => {
+                const matchedProducts = findMatchingProductsInDB(item);
+                return {
+                    index: idx,
+                    ...item,
+                    matchedProducts: matchedProducts,
+                    selectedProductId: matchedProducts.length > 0 ? matchedProducts[0].id : null
+                };
+            });
+
+            const listEl = document.getElementById('ai-ingredients-list');
+            listEl.innerHTML = currentMatchedIngredients.map((entry, idx) => {
+                const isSeasoning = entry.type.includes('調味');
+                const badgeClass = isSeasoning ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+
+                let productSelectorHtml = '';
+                if (entry.matchedProducts.length > 0) {
+                    const optionsHtml = entry.matchedProducts.map(mp => {
+                        const { minPrice, bestStores } = analyzeProductPrices(mp.prices);
+                        const bestStoreLabel = bestStores.map(s => STORE_NAMES[s]).join('/');
+                        return `<option value="${mp.id}">${mp.name} (最抵 $${minPrice.toFixed(1)} @${bestStoreLabel})</option>`;
+                    }).join('');
+
+                    productSelectorHtml = `
+                        <select onchange="updateMatchedProductSelection(${idx}, this.value)" class="mt-1.5 w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                            ${optionsHtml}
+                        </select>
+                    `;
+                } else {
+                    productSelectorHtml = `
+                        <div class="mt-1 text-xs text-slate-400 flex items-center justify-between">
+                            <span><i class="fa-solid fa-robot mr-1"></i> 超市庫暫無精確條碼，AI 估算香港市價：約 <strong>HK$${(entry.estimated_hkd || 15).toFixed(1)}</strong></span>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <label class="flex items-start space-x-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/60 cursor-pointer transition">
+                        <input type="checkbox" checked data-ing-idx="${idx}" class="ai-ing-checkbox mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-slate-800 text-sm">${entry.ingredient}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${entry.type}</span>
+                                </div>
+                                <span class="text-xs text-slate-500 font-medium">${entry.amount || ''}</span>
+                            </div>
+                            ${productSelectorHtml}
+                        </div>
+                    </label>
+                `;
+            }).join('');
+
+            document.getElementById('ai-result-container').classList.remove('hidden');
+        }
+
+        function updateMatchedProductSelection(ingIdx, productId) {
+            currentMatchedIngredients[ingIdx].selectedProductId = parseInt(productId);
+        }
+
+        function toggleAllIngredients(checked) {
+            document.querySelectorAll('.ai-ing-checkbox').forEach(cb => cb.checked = checked);
+        }
+
+        function addSelectedIngredientsToCart() {
+            const checkboxes = document.querySelectorAll('.ai-ing-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('請至少勾選一項食材或調味料！');
+                return;
+            }
+
+            checkboxes.forEach(cb => {
+                const idx = parseInt(cb.dataset.ingIdx);
+                const entry = currentMatchedIngredients[idx];
+
+                if (entry.selectedProductId) {
+                    const realProd = products.find(p => p.id === entry.selectedProductId);
+                    if (realProd) cart.push(realProd);
+                } else {
+                    const est = entry.estimated_hkd || 15.0;
+                    cart.push({
+                        id: Date.now() + idx,
+                        name: `[AI估算] ${entry.ingredient} (${entry.amount || '1份'})`,
+                        prices: { wellcome: est, parknshop: est, marketplace: est, aeon: est }
+                    });
+                }
+            });
+
+            updateCartUI();
+            toggleRecipeModal();
+            toggleCartModal();
+        }
+
+        // ==================== 原有篩選、分頁與購物車功能 ====================
         function handleSearchInput() {
             const val = document.getElementById('search-input').value;
             const clearBtn = document.getElementById('clear-search-btn');
-            if (val.length > 0) {
-                clearBtn.classList.remove('hidden');
-            } else {
-                clearBtn.classList.add('hidden');
-            }
+            if (val.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
 
             clearTimeout(searchDebounceTimer);
-            searchDebounceTimer = setTimeout(() => {
-                resetAndFilter();
-            }, 200);
+            searchDebounceTimer = setTimeout(() => resetAndFilter(), 200);
         }
 
         function clearSearch() {
@@ -347,7 +642,6 @@
             resetAndFilter();
         }
 
-        // 分類切換
         function setCategory(cat) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -360,7 +654,6 @@
             resetAndFilter();
         }
 
-        // 視圖切換 (卡片 vs 表格)
         function switchView(view) {
             currentView = view;
             const gridEl = document.getElementById('grid-container');
@@ -381,19 +674,16 @@
             }
         }
 
-        // 重設分頁並重新篩選
         function resetAndFilter() {
             visibleCount = ITEMS_PER_PAGE;
             filterProducts();
         }
 
-        // 載入更多商品
         function loadMoreItems() {
             visibleCount += ITEMS_PER_PAGE;
             renderCurrentSlice();
         }
 
-        // 過濾與排序商品
         function filterProducts() {
             const keyword = document.getElementById('search-input').value.toLowerCase().trim();
             const sortBy = document.getElementById('sort-select').value;
@@ -421,7 +711,6 @@
             renderCurrentSlice();
         }
 
-        // 僅渲染當前分頁範圍內的商品
         function renderCurrentSlice() {
             const sliceToRender = filteredList.slice(0, visibleCount);
             renderProducts(sliceToRender);
@@ -437,19 +726,16 @@
             }
         }
 
-        // 渲染畫面
         function renderProducts(list) {
             const gridContainer = document.getElementById('grid-container');
             const tableBody = document.getElementById('table-body');
 
             if (list.length === 0) {
-                const emptyHtml = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合條件的商品，請嘗試其他關鍵字或取消勾選篩選條件。</div>`;
-                gridContainer.innerHTML = emptyHtml;
+                gridContainer.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合條件的商品，請嘗試其他關鍵字或取消勾選篩選條件。</div>`;
                 tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400">找不到符合條件的商品</td></tr>`;
                 return;
             }
 
-            // 1. 渲染卡片視圖（加入圖片 onerror 自動備援與 lazy loading）
             gridContainer.innerHTML = list.map(p => {
                 const { diff, bestStores, availableCount } = analyzeProductPrices(p.prices);
                 const imgUrl = p.image || DEFAULT_FALLBACK_IMG;
@@ -457,11 +743,13 @@
                 const priceRows = Object.entries(STORE_NAMES).map(([key, label]) => {
                     const price = p.prices[key];
                     const isBest = bestStores.includes(key) && price !== null;
+                    const isEstimated = p.estimated_stores && p.estimated_stores.includes(key);
                     return `
                         <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg ${isBest ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold' : 'text-slate-600'}">
                             <span class="text-xs flex items-center">
                                 ${label}
                                 ${isBest ? `<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-600 text-white text-[10px] rounded">${availableCount > 1 ? '最抵' : '有售'}</span>` : ''}
+                                ${isEstimated ? `<span class="ml-1 px-1 py-0.2 bg-indigo-100 text-indigo-700 text-[9px] rounded" title="消委會無數據，由AI根據市場行情估算">AI估價</span>` : ''}
                             </span>
                             <span class="text-sm ${isBest ? 'text-emerald-700 font-black' : ''}">
                                 ${price !== null && price !== undefined ? `HK$${price.toFixed(1)}` : '<span class="text-slate-300 text-xs">無資料</span>'}
@@ -480,9 +768,7 @@
                         <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
                             <div>
                                 <h3 class="font-bold text-slate-800 line-clamp-2 leading-snug mb-3" title="${p.name}">${p.name}</h3>
-                                <div class="space-y-1">
-                                    ${priceRows}
-                                </div>
+                                <div class="space-y-1">${priceRows}</div>
                             </div>
                             <button onclick="addToCart(${p.id})" class="w-full py-2 bg-slate-800 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl transition flex items-center justify-center space-x-1.5">
                                 <i class="fa-solid fa-plus"></i>
@@ -493,7 +779,6 @@
                 `;
             }).join('');
 
-            // 2. 渲染表格視圖
             tableBody.innerHTML = list.map(p => {
                 const { diff, bestStores } = analyzeProductPrices(p.prices);
                 const formatCell = (key) => {
@@ -517,16 +802,13 @@
                         <td class="py-3 px-4 text-center">${formatCell('aeon')}</td>
                         <td class="py-3 px-4 text-center font-bold text-amber-600">${diff > 0 ? `$${diff.toFixed(1)}` : '-'}</td>
                         <td class="py-3 px-4 text-right">
-                            <button onclick="addToCart(${p.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">
-                                + 加入
-                            </button>
+                            <button onclick="addToCart(${p.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">+ 加入</button>
                         </td>
                     </tr>
                 `;
             }).join('');
         }
 
-        // 購物車功能
         function addToCart(productId) {
             const item = products.find(p => p.id === productId);
             if (!item) return;
@@ -545,8 +827,7 @@
         }
 
         function toggleCartModal() {
-            const modal = document.getElementById('cart-modal');
-            modal.classList.toggle('hidden');
+            document.getElementById('cart-modal').classList.toggle('hidden');
             updateCartUI();
         }
 
@@ -605,7 +886,10 @@
             `;
         }
 
-        document.addEventListener('DOMContentLoaded', loadLatestPrices);
+        document.addEventListener('DOMContentLoaded', () => {
+            initOpenRouterKey();
+            loadLatestPrices();
+        });
     </script>
 </body>
 </html>
