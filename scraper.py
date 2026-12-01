@@ -1,6 +1,9 @@
 import asyncio
 import json
+import os
+import re
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
@@ -56,14 +59,17 @@ SEARCH_TARGETS = [
     {"keyword": "垃圾袋", "default_cat": "daily", "fallback_img": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80"}
 ]
 
-def determine_smart_category(item, default_cat):
-    """
-    結合消委會官方分類代碼 (cat1/cat2) 與商品名稱特徵，精準糾正跨分類誤判
-    """
-    name = item.get("name", "")
-    cat1 = str(item.get("cat1", "")).zfill(3)  # 消委會主分類：001麵包穀類, 002奶蛋, 003糖果餅乾小食, 004米油罐頭蔬果肉類, 005飲品, 006個人護理/家居
+CATEGORY_IMAGES = {
+    "fresh": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80",
+    "food": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80",
+    "drinks": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80",
+    "daily": "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80"
+}
 
-    # 規則 1：若商品名稱明顯為加工零食、醬料、飲品或罐頭，絕不歸入「新鮮蔬菜 (fresh)」
+def determine_smart_category(item, default_cat):
+    name = item.get("name", "")
+    cat1 = str(item.get("cat1", "")).zfill(3)
+
     snack_or_processed_keywords = [
         "薯片", "蝦條", "餅", "糖", "朱古力", "醬", "汁", "湯", "罐", 
         "麵", "粉", "包", "批", "卷", "腸", "丸", "餃", "乾", "茶", "奶", "水", "飲品", "汽水"
@@ -73,19 +79,14 @@ def determine_smart_category(item, default_cat):
             return "drinks"
         return "food"
 
-    # 規則 2：依據消委會官方 cat1 主分類代碼精準映射
-    if cat1 == "003":      # 糖果 / 餅乾 / 小食 -> 必屬 food
+    if cat1 == "003":
         return "food"
-    elif cat1 == "005":    # 飲品 -> 必屬 drinks
+    elif cat1 == "005":
         return "drinks"
-    elif cat1 in ["006", "007", "008"]:  # 個人護理 / 家居清潔 / 嬰兒用品 -> 必屬 daily
+    elif cat1 in ["006", "007", "008"]:
         return "daily"
-    elif cat1 == "001":    # 麵包蛋糕 / 穀類早餐 -> 必屬 food
+    elif cat1 == "001":
         return "food"
-
-    # 規則 3：若原本目標是 fresh，進一步確認名稱不含加工詞才保留 fresh
-    if default_cat == "fresh":
-        return "fresh"
 
     return default_cat
 
@@ -100,6 +101,96 @@ def parse_price(store_obj):
         return val if val > 0 else None
     except ValueError:
         return None
+
+def call_openrouter_ai(prompt, api_key, max_tokens=2500):
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://lizaczac.github.io/hk-price-tracker/",
+        "X-Title": "HK Price Tracker Backend Bot"
+    }
+    payload = {
+        "model": "deepseek/deepseek-chat",
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.1,
+        "max_tokens": max_tokens
+    }
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        res_json = json.loads(resp.read().decode("utf-8"))
+        content = res_json["choices"][0]["message"]["content"]
+        content = re.sub(r"```json|```", "", content).strip()
+        return content
+
+def enrich_products_with_ai(products):
+    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not api_key:
+        print("未設定 OPENROUTER_API_KEY 環境變數，跳過 AI 數據增強步驟。")
+        return products
+
+    print(f"正在啟動 OpenRouter AI 進行每日數據清洗與格價洞察分析（共 {len(products)} 件商品）...")
+
+    # 任務 1：分批審核商品分類
+    batch_size = 60
+    corrected_count = 0
+    for i in range(0, len(products), batch_size):
+        batch = products[i:i + batch_size]
+        items_summary = [{"id": p["id"], "name": p["name"], "cat": p["category"]} for p in batch]
+
+        prompt = f"""你是香港超市商品資料庫審核員。請檢查以下商品的 category 分類是否正確。
+合法分類只有四個：
+- "fresh": 僅限新鮮或急凍蔬菜、生果（絕不能包含薯片、番茄醬、果汁、乾貨）
+- "food": 肉類、海鮮、蛋類、米麵糧油、調味料、餅乾零食、罐頭
+- "drinks": 牛奶、豆奶、茶飲、汽水、咖啡、礦泉水
+- "daily": 紙巾、洗衣液、洗潔精、洗髮露、沐浴露、牙膏、垃圾袋等日用品
+
+請檢查清單，只回傳「分類錯誤需要修改」的商品 JSON 陣列（若全部正確則回傳 []），格式：
+[{{"id": 12, "new_cat": "food"}}]
+待審核清單：
+{json.dumps(items_summary, ensure_ascii=False)}"""
+
+        try:
+            raw_reply = call_openrouter_ai(prompt, api_key, max_tokens=1500)
+            match = re.search(r"\[[\s\S]*\]", raw_reply)
+            if match:
+                corrections = json.loads(match.group(0))
+                corr_map = {c["id"]: c["new_cat"] for c in corrections if c.get("new_cat") in ["fresh", "food", "drinks", "daily"]}
+                for p in batch:
+                    if p["id"] in corr_map and p["category"] != corr_map[p["id"]]:
+                        old_cat = p["category"]
+                        new_cat = corr_map[p["id"]]
+                        p["category"] = new_cat
+                        if "unsplash.com" in p.get("image", ""):
+                            p["image"] = CATEGORY_IMAGES.get(new_cat, p["image"])
+                        corrected_count += 1
+                        print(f" [AI分類糾正] {p['name']}: {old_cat} -> {new_cat}")
+        except Exception as e:
+            print(f" [AI分類審核] 第 {i//batch_size + 1} 批略過: {e}")
+
+    print(f"AI 分類審核完成，共自動糾正 {corrected_count} 件跨分類商品。")
+
+    # 任務 2：生成「AI 每日格價洞察」
+    try:
+        sample_for_insight = []
+        for p in products[:40]:
+            valid_prices = {k: v for k, v in p["prices"].items() if v is not None}
+            if len(valid_prices) >= 2:
+                sample_for_insight.append({"name": p["name"], "prices": valid_prices})
+
+        insight_prompt = f"""根據今日香港四大超市（wellcome惠康、parknshop百佳、marketplace、aeon）的真實價格抽樣：
+{json.dumps(sample_for_insight[:20], ensure_ascii=False)}
+
+請用繁體中文（香港地道用語）寫一句精簡吸引人的「今日買餸省錢貼士」（約 35-55 字），指出今天哪間超市在哪些食材/日用品上最抵買、大約可省多少錢。只回傳那一句話，不要任何引號或前綴。"""
+
+        daily_tip = call_openrouter_ai(insight_prompt, api_key, max_tokens=200)
+        if daily_tip and len(products) > 0:
+            products[0]["ai_daily_insight"] = daily_tip.strip().strip('"')
+            print(f" [AI每日洞察] {products[0]['ai_daily_insight']}")
+    except Exception as e:
+        print(f" [AI每日洞察] 生成略過: {e}")
+
+    return products
 
 async def scrape_all_categories():
     hk_tz = timezone(timedelta(hours=8))
@@ -155,8 +246,6 @@ async def scrape_all_categories():
 
                         if any(v is not None for v in prices.values()):
                             seen_codes.add(code)
-
-                            # 呼叫智能分類糾正器
                             final_category = determine_smart_category(item, default_cat)
 
                             cover = item.get("cover", "").strip()
@@ -187,9 +276,11 @@ async def scrape_all_categories():
         await browser.close()
 
     if len(collected_products) > 0:
+        collected_products = enrich_products_with_ai(collected_products)
+
         with open("products.json", "w", encoding="utf-8") as f:
             json.dump(collected_products, f, ensure_ascii=False, indent=2)
-        print(f"[{now_str}] 全部完成！共寫入 {len(collected_products)} 件真實超市商品至 products.json")
+        print(f"[{now_str}] 全部完成！共寫入 {len(collected_products)} 件商品至 products.json")
 
 if __name__ == "__main__":
     asyncio.run(scrape_all_categories())
