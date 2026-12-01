@@ -89,50 +89,66 @@
     <!-- 搜尋與篩選控制列 -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-4">
-            <div class="flex flex-col md:flex-row gap-4 justify-between">
-                <!-- 搜尋框 -->
+            <div class="flex flex-col md:flex-row gap-3 justify-between">
+                <!-- 搜尋框（含一鍵清除按鈕） -->
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
-                    <input type="text" id="search-input" onkeyup="filterProducts()" 
-                        placeholder="搜尋商品名稱、品牌（例如：牛奶、出前一丁、維他、菜心）..." 
-                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                    <input type="text" id="search-input" oninput="handleSearchInput()" 
+                        placeholder="搜尋商品名稱、品牌（例如：鮮奶、豉油、雞翼、Tempo、菜心）..." 
+                        class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 px-1.5 py-0.5">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
                 </div>
 
                 <!-- 視圖切換與排序 -->
-                <div class="flex items-center space-x-2">
-                    <select id="sort-select" onchange="filterProducts()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="sort-select" onchange="resetAndFilter()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
                         <option value="default">預設排序</option>
-                        <option value="price-asc">最低價：由低至高</option>
                         <option value="saving-desc">價差最多：由高至低</option>
+                        <option value="price-asc">最低價：由低至高</option>
                     </select>
 
                     <div class="bg-slate-100 p-1 rounded-lg flex">
-                        <button id="btn-grid-view" onclick="switchView('grid')" class="px-3 py-1.5 rounded-md bg-white shadow-sm text-emerald-700 font-medium text-sm transition">
+                        <button id="btn-grid-view" onclick="switchView('grid')" title="卡片視圖" class="px-3 py-1.5 rounded-md bg-white shadow-sm text-emerald-700 font-medium text-sm transition">
                             <i class="fa-solid fa-grip"></i>
                         </button>
-                        <button id="btn-table-view" onclick="switchView('table')" class="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-700 font-medium text-sm transition">
+                        <button id="btn-table-view" onclick="switchView('table')" title="列表視圖" class="px-3 py-1.5 rounded-md text-slate-500 hover:text-slate-700 font-medium text-sm transition">
                             <i class="fa-solid fa-list"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 分類標籤 -->
-            <div class="flex flex-wrap gap-2 pt-1" id="category-filters">
-                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition">全部商品</button>
-                <button onclick="setCategory('food')" data-cat="food" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">食品與糧油</button>
-                <button onclick="setCategory('drinks')" data-cat="drinks" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">飲料與乳品</button>
-                <button onclick="setCategory('fresh')" data-cat="fresh" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">生鮮蔬菜</button>
-                <button onclick="setCategory('daily')" data-cat="daily" class="cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">日用品與清潔</button>
+            <!-- 分類標籤與進階過濾開關 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-slate-100">
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition">全部商品</button>
+                    <button onclick="setCategory('food')" data-cat="food" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">食品與糧油</button>
+                    <button onclick="setCategory('drinks')" data-cat="drinks" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">飲料與乳品</button>
+                    <button onclick="setCategory('fresh')" data-cat="fresh" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">生鮮蔬果</button>
+                    <button onclick="setCategory('daily')" data-cat="daily" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">日用品與清潔</button>
+                </div>
+
+                <!-- 快捷篩選開關：只看有價差 / 多店有售 -->
+                <label class="inline-flex items-center space-x-2 cursor-pointer select-none text-sm text-slate-600 hover:text-emerald-700">
+                    <input type="checkbox" id="filter-comparable-only" onchange="resetAndFilter()" class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                    <span class="font-medium">只顯示多店有售（可格價）</span>
+                </label>
             </div>
         </div>
     </section>
+
+    <!-- 篩選結果計數提示 -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex justify-between items-center text-xs text-slate-500">
+        <span id="filter-result-count">正在計算商品數量...</span>
+        <span class="md:hidden" id="mobile-updated-tag"></span>
+    </div>
 
     <!-- 主要商品展示區 -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <!-- 卡片網格視圖 -->
         <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- 載入中骨架屏 -->
             <div class="col-span-full text-center py-16 text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
                 <p>正在讀取最新超市價格數據...</p>
@@ -157,7 +173,22 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- 分頁載入更多按鈕區 -->
+        <div id="load-more-container" class="hidden mt-10 text-center space-y-3">
+            <p id="pagination-info" class="text-xs text-slate-400"></p>
+            <button onclick="loadMoreItems()" class="px-8 py-3 bg-white hover:bg-emerald-50 text-emerald-700 font-bold border-2 border-emerald-600 rounded-xl shadow-sm transition inline-flex items-center space-x-2">
+                <i class="fa-solid fa-angles-down"></i>
+                <span>顯示更多商品</span>
+            </button>
+        </div>
     </main>
+
+    <!-- 回到頂部浮動按鈕 -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+        class="hidden fixed bottom-6 right-6 w-11 h-11 bg-emerald-700 hover:bg-emerald-600 text-white rounded-full shadow-lg flex items-center justify-center transition z-30">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <!-- 智慧購物車試算彈窗 -->
     <div id="cart-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -185,9 +216,7 @@
                 <!-- 超市整單總價對比 -->
                 <div id="cart-comparison-box" class="hidden border-t border-slate-100 pt-5 space-y-4">
                     <h3 class="font-bold text-slate-700">各超市一站式購買總價對比</h3>
-                    <div id="store-totals-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <!-- 動態生成各超市總價 -->
-                    </div>
+                    <div id="store-totals-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
                     <!-- 終極省錢建議 -->
                     <div id="smart-saving-banner" class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start space-x-3">
@@ -200,8 +229,13 @@
     </div>
 
     <script>
-        // 全局變數
+        // 全局變數與分頁設定
         let products = [];
+        let filteredList = [];
+        let visibleCount = 24;        // 預設每次顯示 24 件商品，避免一次渲染幾百張卡導致卡頓
+        const ITEMS_PER_PAGE = 24;    // 每次點擊「顯示更多」增加 24 件
+        let searchDebounceTimer = null;
+
         let cart = [];
         let currentCategory = 'all';
         let currentView = 'grid';
@@ -213,68 +247,21 @@
             aeon: 'AEON'
         };
 
-        // 預設備用示範數據（當本地直接雙擊打開 HTML 遇到瀏覽器 CORS 限制讀取不到本地 JSON 時自動啟用）
-        const FALLBACK_PRODUCTS = [
-            {
-                id: 1,
-                name: "維他港式奶茶 250ml x 6包",
-                category: "drinks",
-                brand: "維他",
-                image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80",
-                prices: { wellcome: 19.5, parknshop: 18.0, marketplace: 19.5, aeon: 17.5 },
-                last_updated: "示範數據"
-            },
-            {
-                id: 2,
-                name: "出前一丁麻油味即食麵 5包裝",
-                category: "food",
-                brand: "日清",
-                image: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80",
-                prices: { wellcome: 22.0, parknshop: 22.0, marketplace: 23.5, aeon: 20.9 },
-                last_updated: "示範數據"
-            },
-            {
-                id: 3,
-                name: "十字牌純鮮奶 946ml 屋仔裝",
-                category: "drinks",
-                brand: "十字牌",
-                image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80",
-                prices: { wellcome: 24.9, parknshop: 23.5, marketplace: 25.0, aeon: 23.9 },
-                last_updated: "示範數據"
-            },
-            {
-                id: 4,
-                name: "本地有機菜心 (約1斤裝)",
-                category: "fresh",
-                brand: "蔬菜統營處",
-                image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400&q=80",
-                prices: { wellcome: 16.0, parknshop: 15.5, marketplace: 18.0, aeon: 14.9 },
-                last_updated: "示範數據"
-            },
-            {
-                id: 5,
-                name: "Tempo 皇冠裝三層衛生紙 10卷裝",
-                category: "daily",
-                brand: "Tempo",
-                image: "https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80",
-                prices: { wellcome: 36.9, parknshop: 34.0, marketplace: 38.0, aeon: 35.0 },
-                last_updated: "示範數據"
-            },
-            {
-                id: 6,
-                name: "金象牌頂上茉莉香米 8公斤",
-                category: "food",
-                brand: "金象牌",
-                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=80",
-                prices: { wellcome: 98.0, parknshop: 95.0, marketplace: 102.0, aeon: 96.5 },
-                last_updated: "示範數據"
-            }
-        ];
+        const DEFAULT_FALLBACK_IMG = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80';
 
-        // 步驟三核心邏輯：動態讀取 products.json
+        // 監聽滾動顯示「回到頂部」按鈕
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            if (window.scrollY > 400) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        });
+
+        // 動態讀取 products.json
         async function loadLatestPrices() {
             try {
-                // 加上時間戳防止快取
                 const response = await fetch('./products.json?t=' + new Date().getTime());
                 if (!response.ok) throw new Error('HTTP error ' + response.status);
                 const data = await response.json();
@@ -283,23 +270,28 @@
                     products = data;
                     const lastTime = data[0].last_updated || new Date().toLocaleDateString();
                     document.getElementById('last-updated-tag').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i> 更新於：${lastTime}`;
+                    document.getElementById('mobile-updated-tag').innerText = `更新：${lastTime}`;
                 } else {
                     throw new Error('JSON 資料為空');
                 }
             } catch (error) {
-                console.warn('讀取 products.json 失敗，自動切換為內建示範數據（部署至 GitHub Pages 後將自動讀取爬蟲 JSON）：', error);
-                products = FALLBACK_PRODUCTS;
-                document.getElementById('last-updated-tag').innerHTML = `<i class="fa-solid fa-circle-info mr-1.5"></i> 本地預覽模式 (示範數據)`;
+                console.warn('讀取 products.json 失敗：', error);
+                document.getElementById('grid-container').innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-500">
+                        <p class="font-bold mb-2">暫時無法載入商品數據</p>
+                        <p class="text-xs">請確認 GitHub Actions 爬蟲已成功執行並生成 products.json</p>
+                    </div>`;
+                return;
             }
 
             updateSummaryStats();
-            filterProducts();
+            resetAndFilter();
         }
 
-        // 計算單件商品的最低價、最高價與價差
+        // 計算單件商品的最低價、最高價、價差與有效超市數量
         function analyzeProductPrices(prices) {
             const entries = Object.entries(prices).filter(([_, val]) => val !== null && val !== undefined && !isNaN(val));
-            if (entries.length === 0) return { minPrice: 0, maxPrice: 0, diff: 0, bestStores: [] };
+            if (entries.length === 0) return { minPrice: 0, maxPrice: 0, diff: 0, bestStores: [], availableCount: 0 };
 
             const values = entries.map(([_, val]) => val);
             const minPrice = Math.min(...values);
@@ -307,7 +299,7 @@
             const diff = +(maxPrice - minPrice).toFixed(1);
             const bestStores = entries.filter(([_, val]) => val === minPrice).map(([store]) => store);
 
-            return { minPrice, maxPrice, diff, bestStores };
+            return { minPrice, maxPrice, diff, bestStores, availableCount: entries.length };
         }
 
         // 更新頂部數據概覽
@@ -318,11 +310,13 @@
             const winCounts = { wellcome: 0, parknshop: 0, marketplace: 0, aeon: 0 };
 
             products.forEach(p => {
-                const { diff, bestStores } = analyzeProductPrices(p.prices);
+                const { diff, bestStores, availableCount } = analyzeProductPrices(p.prices);
                 if (diff > maxSaving) maxSaving = diff;
-                bestStores.forEach(s => {
-                    if (winCounts[s] !== undefined) winCounts[s]++;
-                });
+                if (availableCount >= 2) { // 至少兩間店有售才計入最低價勝出統計
+                    bestStores.forEach(s => {
+                        if (winCounts[s] !== undefined) winCounts[s]++;
+                    });
+                }
             });
 
             document.getElementById('stat-max-saving').innerText = `HK$ ${maxSaving.toFixed(1)}`;
@@ -331,17 +325,39 @@
             document.getElementById('stat-cheapest-store').innerText = topStoreEntry ? `${STORE_NAMES[topStoreEntry[0]]} (${topStoreEntry[1]}項)` : '--';
         }
 
+        // 搜尋輸入防抖處理（避免打字過快頻繁重繪）
+        function handleSearchInput() {
+            const val = document.getElementById('search-input').value;
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (val.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                resetAndFilter();
+            }, 200);
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            resetAndFilter();
+        }
+
         // 分類切換
         function setCategory(cat) {
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-btn active px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+                    btn.className = 'cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
                 } else {
-                    btn.className = 'cat-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
                 }
             });
-            filterProducts();
+            resetAndFilter();
         }
 
         // 視圖切換 (卡片 vs 表格)
@@ -365,24 +381,60 @@
             }
         }
 
+        // 重設分頁並重新篩選
+        function resetAndFilter() {
+            visibleCount = ITEMS_PER_PAGE;
+            filterProducts();
+        }
+
+        // 載入更多商品
+        function loadMoreItems() {
+            visibleCount += ITEMS_PER_PAGE;
+            renderCurrentSlice();
+        }
+
         // 過濾與排序商品
         function filterProducts() {
             const keyword = document.getElementById('search-input').value.toLowerCase().trim();
             const sortBy = document.getElementById('sort-select').value;
+            const comparableOnly = document.getElementById('filter-comparable-only').checked;
 
-            let filtered = products.filter(p => {
+            filteredList = products.filter(p => {
                 const matchCat = currentCategory === 'all' || p.category === currentCategory;
-                const matchKw = p.name.toLowerCase().includes(keyword) || (p.brand && p.brand.toLowerCase().includes(keyword));
-                return matchCat && matchKw;
+                const matchKw = !keyword || p.name.toLowerCase().includes(keyword) || (p.brand && p.brand.toLowerCase().includes(keyword));
+                if (!matchCat || !matchKw) return false;
+
+                if (comparableOnly) {
+                    const { availableCount } = analyzeProductPrices(p.prices);
+                    return availableCount >= 2;
+                }
+                return true;
             });
 
             if (sortBy === 'price-asc') {
-                filtered.sort((a, b) => analyzeProductPrices(a.prices).minPrice - analyzeProductPrices(b.prices).minPrice);
+                filteredList.sort((a, b) => analyzeProductPrices(a.prices).minPrice - analyzeProductPrices(b.prices).minPrice);
             } else if (sortBy === 'saving-desc') {
-                filtered.sort((a, b) => analyzeProductPrices(b.prices).diff - analyzeProductPrices(a.prices).diff);
+                filteredList.sort((a, b) => analyzeProductPrices(b.prices).diff - analyzeProductPrices(a.prices).diff);
             }
 
-            renderProducts(filtered);
+            document.getElementById('filter-result-count').innerText = `共找到 ${filteredList.length} 件符合條件的商品`;
+            renderCurrentSlice();
+        }
+
+        // 僅渲染當前分頁範圍內的商品
+        function renderCurrentSlice() {
+            const sliceToRender = filteredList.slice(0, visibleCount);
+            renderProducts(sliceToRender);
+
+            const loadMoreBox = document.getElementById('load-more-container');
+            const pageInfo = document.getElementById('pagination-info');
+
+            if (filteredList.length > visibleCount) {
+                loadMoreBox.classList.remove('hidden');
+                pageInfo.innerText = `目前顯示第 1 - ${visibleCount} 件，共 ${filteredList.length} 件`;
+            } else {
+                loadMoreBox.classList.add('hidden');
+            }
         }
 
         // 渲染畫面
@@ -391,16 +443,16 @@
             const tableBody = document.getElementById('table-body');
 
             if (list.length === 0) {
-                const emptyHtml = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合條件的商品，請嘗試其他關鍵字。</div>`;
+                const emptyHtml = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合條件的商品，請嘗試其他關鍵字或取消勾選篩選條件。</div>`;
                 gridContainer.innerHTML = emptyHtml;
                 tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-slate-400">找不到符合條件的商品</td></tr>`;
                 return;
             }
 
-            // 1. 渲染卡片視圖
+            // 1. 渲染卡片視圖（加入圖片 onerror 自動備援與 lazy loading）
             gridContainer.innerHTML = list.map(p => {
-                const { minPrice, diff, bestStores } = analyzeProductPrices(p.prices);
-                const imgUrl = p.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80';
+                const { diff, bestStores, availableCount } = analyzeProductPrices(p.prices);
+                const imgUrl = p.image || DEFAULT_FALLBACK_IMG;
 
                 const priceRows = Object.entries(STORE_NAMES).map(([key, label]) => {
                     const price = p.prices[key];
@@ -409,10 +461,10 @@
                         <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg ${isBest ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold' : 'text-slate-600'}">
                             <span class="text-xs flex items-center">
                                 ${label}
-                                ${isBest ? '<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-600 text-white text-[10px] rounded">最抵</span>' : ''}
+                                ${isBest ? `<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-600 text-white text-[10px] rounded">${availableCount > 1 ? '最抵' : '有售'}</span>` : ''}
                             </span>
                             <span class="text-sm ${isBest ? 'text-emerald-700 font-black' : ''}">
-                                ${price !== null && price !== undefined ? `HK$${price.toFixed(1)}` : '<span class="text-slate-300 text-xs">缺貨</span>'}
+                                ${price !== null && price !== undefined ? `HK$${price.toFixed(1)}` : '<span class="text-slate-300 text-xs">無資料</span>'}
                             </span>
                         </div>
                     `;
@@ -421,13 +473,13 @@
                 return `
                     <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-100 overflow-hidden flex flex-col">
                         <div class="relative h-44 bg-slate-100 overflow-hidden">
-                            <img src="${imgUrl}" alt="${p.name}" class="w-full h-full object-cover">
+                            <img src="${imgUrl}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_FALLBACK_IMG}';" class="w-full h-full object-cover">
                             ${diff > 0 ? `<span class="best-price-badge absolute top-3 right-3 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shadow">最多省 $${diff.toFixed(1)}</span>` : ''}
-                            <span class="absolute bottom-2 left-2 bg-slate-900/70 backdrop-blur-xs text-white text-xs px-2 py-0.5 rounded">${p.brand || '精選'}</span>
+                            <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-xs px-2 py-0.5 rounded max-w-[85%] truncate">${p.brand || '精選'}</span>
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between space-y-4">
                             <div>
-                                <h3 class="font-bold text-slate-800 line-clamp-2 leading-snug mb-3">${p.name}</h3>
+                                <h3 class="font-bold text-slate-800 line-clamp-2 leading-snug mb-3" title="${p.name}">${p.name}</h3>
                                 <div class="space-y-1">
                                     ${priceRows}
                                 </div>
@@ -522,7 +574,6 @@
                 </div>
             `).join('');
 
-            // 計算各超市整單總價 & 分開買最低總價
             const totals = { wellcome: 0, parknshop: 0, marketplace: 0, aeon: 0 };
             let splitBestTotal = 0;
 
@@ -531,7 +582,6 @@
                 splitBestTotal += minPrice;
 
                 Object.keys(totals).forEach(store => {
-                    // 若該超市缺貨則以該商品平均價估算
                     const p = item.prices[store];
                     totals[store] += (p !== null && p !== undefined) ? p : minPrice;
                 });
@@ -555,7 +605,6 @@
             `;
         }
 
-        // 啟動載入
         document.addEventListener('DOMContentLoaded', loadLatestPrices);
     </script>
 </body>
