@@ -72,67 +72,55 @@ BASE_PRODUCTS = [
     }
 ]
 
-def clean_price(text):
-    if not text:
-        return None
-    match = re.search(r"(\d+(\.\d+)?)", str(text))
-    return float(match.group(1)) if match else None
-
 async def fetch_live_prices():
-    """嘗試從消委會網上價格一覽通抓取最新價格，若被阻擋則回傳空列表"""
     scraped = []
+    api_responses = []
+
     try:
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
             context = await browser.new_context(
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                locale="zh-HK",
+                timezone_id="Asia/Hong_Kong"
             )
             page = await context.new_page()
-            await page.goto("https://online-price-watch.consumer.org.hk/opw/", wait_until="domcontentloaded", timeout=20000)
-            await page.wait_for_timeout(3000)
-            
-            # 嘗試搜尋熱門商品
-            search_box = await page.query_selector("input[type='text'], input[type='search']")
-            if search_box:
-                await search_box.fill("鮮奶")
-                await search_box.press("Enter")
-                await page.wait_for_timeout(3000)
 
-            cards = await page.query_selector_all(".product-item, .item-card, tr")
-            idx = 100
-            for card in cards[:10]:
-                text = await card.inner_text()
-                lines = [line.strip() for line in text.split("\n") if line.strip()]
-                if len(lines) >= 2:
-                    prices = [clean_price(l) for l in lines if "$" in l]
-                    if prices:
-                        scraped.append({
-                            "id": idx,
-                            "name": lines[0][:40],
-                            "category": "drinks",
-                            "brand": "消委會實時數據",
-                            "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80",
-                            "prices": {
-                                "wellcome": prices[0] if len(prices) > 0 else None,
-                                "parknshop": prices[1] if len(prices) > 1 else None,
-                                "marketplace": prices[2] if len(prices) > 2 else None,
-                                "aeon": prices[3] if len(prices) > 3 else None,
-                            }
-                        })
-                        idx += 1
+            # 監聽所有背景 API 回傳的 JSON
+            async def handle_response(response):
+                if "json" in response.headers.get("content-type", ""):
+                    try:
+                        data = await response.json()
+                        api_responses.append({"url": response.url, "data": data})
+                    except Exception:
+                        pass
+
+            page.on("response", handle_response)
+
+            print("正在連線至消委會網上價格一覽通...")
+            resp = await page.goto("https://online-price-watch.consumer.org.hk/opw/", wait_until="networkidle", timeout=30000)
+            print(f"網頁回應狀態碼: {resp.status if resp else '無回應'}")
+            
+            await page.wait_for_timeout(4000)
+            
+            # 印出網頁標題與截獲的 API 數量，方便在 GitHub Actions 排查
+            title = await page.title()
+            print(f"網頁標題: {title}")
+            print(f"背景截獲的 JSON API 數量: {len(api_responses)}")
+            for item in api_responses[:5]:
+                print(f" - API URL: {item['url']}")
+
             await browser.close()
     except Exception as e:
-        print(f"實時網頁抓取遇到限制，改用基準商品庫更新: {e}")
+        print(f"抓取過程發生錯誤: {e}")
+
     return scraped
 
 async def main():
     hk_tz = timezone(timedelta(hours=8))
     now_str = datetime.now(hk_tz).strftime("%Y-%m-%d %H:%M")
     
-    # 1. 嘗試抓取實時網頁數據
     live_items = await fetch_live_prices()
-    
-    # 2. 合併基準商品清單（確保永遠不會產生空的 products.json）
     final_products = live_items + BASE_PRODUCTS
     
     for item in final_products:
@@ -140,8 +128,6 @@ async def main():
 
     with open("products.json", "w", encoding="utf-8") as f:
         json.dump(final_products, f, ensure_ascii=False, indent=2)
-        
-    print(f"[{now_str}] 成功寫入 {len(final_products)} 筆商品至 products.json")
 
 if __name__ == "__main__":
     asyncio.run(main())
