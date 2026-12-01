@@ -1,6 +1,5 @@
 import asyncio
 import json
-import re
 from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
@@ -72,10 +71,8 @@ BASE_PRODUCTS = [
     }
 ]
 
-async def fetch_live_prices():
-    scraped = []
+async def inspect_search():
     api_responses = []
-
     try:
         async with async_playwright() as p:
             browser = await p.chromium.launch(headless=True)
@@ -86,48 +83,55 @@ async def fetch_live_prices():
             )
             page = await context.new_page()
 
-            # 監聽所有背景 API 回傳的 JSON
             async def handle_response(response):
-                if "json" in response.headers.get("content-type", ""):
-                    try:
-                        data = await response.json()
-                        api_responses.append({"url": response.url, "data": data})
-                    except Exception:
-                        pass
+                ct = response.headers.get("content-type", "")
+                if "json" in ct or "text/plain" in ct:
+                    if response.status == 200 and len(response.url) < 200:
+                        api_responses.append(response.url)
 
             page.on("response", handle_response)
 
-            print("正在連線至消委會網上價格一覽通...")
-            resp = await page.goto("https://online-price-watch.consumer.org.hk/opw/", wait_until="networkidle", timeout=30000)
-            print(f"網頁回應狀態碼: {resp.status if resp else '無回應'}")
+            await page.goto("https://online-price-watch.consumer.org.hk/opw/", wait_until="networkidle", timeout=30000)
             
-            await page.wait_for_timeout(4000)
-            
-            # 印出網頁標題與截獲的 API 數量，方便在 GitHub Actions 排查
-            title = await page.title()
-            print(f"網頁標題: {title}")
-            print(f"背景截獲的 JSON API 數量: {len(api_responses)}")
-            for item in api_responses[:5]:
-                print(f" - API URL: {item['url']}")
+            # 尋找頁面上的所有輸入框並印出屬性
+            inputs = await page.query_selector_all("input")
+            print(f"頁面上找到的 input 數量: {len(inputs)}")
+            for idx, inp in enumerate(inputs):
+                ph = await inp.get_attribute("placeholder")
+                inp_type = await inp.get_attribute("type")
+                print(f" - Input {idx}: type={inp_type}, placeholder={ph}")
+                if inp_type in ["text", "search", None]:
+                    await inp.fill("牛奶")
+                    await inp.press("Enter")
+                    print("已輸入『牛奶』並按 Enter")
+                    break
+
+            await page.wait_for_timeout(5000)
+            print(f"搜尋後的網址: {page.url}")
+            print(f"搜尋後截獲的請求數量: {len(api_responses)}")
+            for url in api_responses[:10]:
+                print(f" - 請求網址: {url}")
+
+            # 印出搜尋後頁面上的前 500 個字，確認是否出現商品價格
+            body_text = await page.inner_text("body")
+            clean_text = " | ".join([line.strip() for line in body_text.split("\n") if line.strip()][:25])
+            print(f"頁面文字預覽: {clean_text}")
 
             await browser.close()
     except Exception as e:
-        print(f"抓取過程發生錯誤: {e}")
-
-    return scraped
+        print(f"探測發生錯誤: {e}")
 
 async def main():
     hk_tz = timezone(timedelta(hours=8))
     now_str = datetime.now(hk_tz).strftime("%Y-%m-%d %H:%M")
     
-    live_items = await fetch_live_prices()
-    final_products = live_items + BASE_PRODUCTS
+    await inspect_search()
     
-    for item in final_products:
+    for item in BASE_PRODUCTS:
         item["last_updated"] = now_str
 
     with open("products.json", "w", encoding="utf-8") as f:
-        json.dump(final_products, f, ensure_ascii=False, indent=2)
+        json.dump(BASE_PRODUCTS, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     asyncio.run(main())
