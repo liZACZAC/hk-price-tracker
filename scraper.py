@@ -111,7 +111,7 @@ def call_openrouter_ai(prompt, api_key, max_tokens=2500):
         "X-Title": "HK Price Tracker Backend Bot"
     }
     payload = {
-        "model": "deepseek/deepseek-chat:free",
+        "model": "openrouter/free",
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.1,
         "max_tokens": max_tokens
