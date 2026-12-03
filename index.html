@@ -115,7 +115,7 @@
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xl"></i>
                     <div>
                         <h2 class="text-base sm:text-lg font-bold">AI 煮餸食材拆解與超市格價</h2>
-                        <p class="text-xs text-indigo-100">輸入想煮的菜式，AI 極速拆解食材；若商品庫缺貨將自動配圖並同步寫入雲端共用資料庫</p>
+                        <p class="text-xs text-indigo-100">輸入想煮的菜式，精準匹配港式食材與調味料，並自動去重寫入雲端共用資料庫</p>
                     </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@
             <div class="p-5 sm:p-6 space-y-5">
                 <!-- 菜式輸入框與快捷標籤 -->
                 <div class="space-y-2.5">
-                    <label class="block text-sm font-bold text-slate-700">你想煮什麼菜式？（AI 將即時分析食譜並自動補齊缺漏商品報價）</label>
+                    <label class="block text-sm font-bold text-slate-700">你想煮什麼菜式？（已啟用精準食材過濾與同義詞去重）</label>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="text" id="dish-name-input" placeholder="例如：薯仔炆雞翼、番茄炒蛋、洋蔥豬扒、麻婆豆腐..." 
                             onkeydown="if(event.key==='Enter') searchDishWithAI()"
@@ -171,7 +171,7 @@
                     <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                         <p class="text-xs text-slate-500">
                             <i class="fa-solid fa-cloud-arrow-up text-indigo-500 mr-1"></i>
-                            新檢索的缺漏食材已自動配圖並同步至全網雲端商品庫，請取消勾選家中已有調味料後加入購物車
+                            已自動過濾零食/錯誤部位並防止重複入庫，請取消勾選家中已有調味料後加入購物車
                         </p>
                         <button onclick="addSelectedIngredientsToCart()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
                             <i class="fa-solid fa-cart-plus"></i>
@@ -376,16 +376,135 @@
         let latestRecipeData = null;
         const recipeMemoryCache = {};
 
-        // 內建熱門菜式極速範本（當免費 AI 節點全線擁擠超時，自動無縫接管，確保永不卡死）
+        // ==================== 食材正規化與精準過濾引擎（解決重複收錄 & 零食誤配） ====================
+        const INGREDIENT_SYNONYM_GROUPS = [
+            {
+                canonical: '薯仔',
+                terms: ['薯仔', '土豆', '馬鈴薯', 'potato', 'potatoes'],
+                exclude: ['薯片', '薯條', '薯格', '薯餅', '脆片', 'chips', 'crisps', '沙律', 'soup', '湯']
+            },
+            {
+                canonical: '雞翼',
+                terms: ['雞翼', '雞中翼', '雞全翼', '雞翅', 'chicken wing', 'chicken wings'],
+                exclude: ['chicken breast', '雞胸', '雞柳', '雞扒', '雞腿', '雞腳', '雞粉', '雞汁', '雞精', '即食', '零食']
+            },
+            {
+                canonical: '蒜頭',
+                terms: ['蒜頭', '大蒜', '蒜蓉', '蒜粒', 'garlic'],
+                exclude: ['garlic powder', '蒜粉', '蒜鹽', '蒜味', '蒜香', '薯片', '花生', '餅乾', '包', '麵包']
+            },
+            {
+                canonical: '番茄',
+                terms: ['番茄', '蕃茄', '西紅柿', 'tomato', 'tomatoes'],
+                exclude: ['薯片', '脆片', '焗豆', '湯', '汁', '醬', '意粉', '通粉', '糖', '餅', 'chips']
+            },
+            {
+                canonical: '鹽',
+                terms: ['幼鹽', '海鹽', '餐桌鹽', '食鹽', '粗鹽', '岩鹽', 'table salt', 'sea salt', 'cooking salt'],
+                strictKeywords: ['鹽', 'salt'],
+                mustIncludeAny: ['幼鹽', '海鹽', '餐桌鹽', '食鹽', '粗鹽', '岩鹽', '精製鹽', '加碘鹽', 'salt'],
+                exclude: ['薯片', '午餐肉', '火腿', '醬油', '豉油', '牛油', '花生', '餅', '麵', '米', '湯', '汽水', '梳打', '梅', '杏仁', '腰果', '紫菜', '減鹽', '低鹽', '輕鹽', '鹽味', '鹽焗', '海鹽配方', 'salt & vinegar']
+            },
+            {
+                canonical: '糖',
+                terms: ['砂糖', '白砂糖', '幼砂糖', '黃糖', '片糖', '冰糖', '蔗糖', 'sugar'],
+                strictKeywords: ['糖', 'sugar'],
+                mustIncludeAny: ['砂糖', '白糖', '幼糖', '黃糖', '片糖', '冰糖', '蔗糖', '赤砂糖', '糖霜', 'sugar'],
+                exclude: ['牛奶', '鮮奶', '豆漿', '飲品', '汽水', '茶', '咖啡', '果汁', '乳酪', '餅乾', '朱古力', '糖果', '橡皮糖', '軟糖', '無糖', '低糖', '無添加糖', '無乳糖', '減糖', '醬', '茄汁', '麥片']
+            },
+            {
+                canonical: '生抽',
+                terms: ['生抽', '豉油', '醬油', 'soy sauce'],
+                exclude: ['薯片', '餅', '花生', '雞翼', '豬手']
+            },
+            {
+                canonical: '洋蔥',
+                terms: ['洋蔥', '洋葱', 'onion', 'onions'],
+                exclude: ['薯片', '洋蔥圈', '湯', '粉', '醬', '餅']
+            },
+            {
+                canonical: '豬扒',
+                terms: ['豬扒', '豬排', 'pork chop', 'pork chops'],
+                exclude: ['包', '麵', '飯', '醬', '零食']
+            },
+            {
+                canonical: '豆腐',
+                terms: ['豆腐', '滑豆腐', '硬豆腐', '布包豆腐', 'tofu'],
+                exclude: ['豆腐花', '豆漿', '魚腐', '零食', '乾', '乳']
+            }
+        ];
+
+        // 通用零食與非烹飪原料全局黑名單
+        const GLOBAL_SNACK_BLOCKLIST = [
+            '薯片', '脆片', '蝦條', '蝦片', '粟一燒', '餅乾', '威化', '朱古力', '糖果',
+            '汽水', '可樂', '雪碧', '啤酒', '薯格', '爆谷', '雪糕', '雪條', 'cup noodles', '杯麵'
+        ];
+
+        function getSynonymGroup(text) {
+            if (!text) return null;
+            const lower = text.toLowerCase().trim();
+            for (const group of INGREDIENT_SYNONYM_GROUPS) {
+                if (group.canonical === lower) return group;
+                if (group.strictKeywords && group.strictKeywords.includes(lower)) return group;
+                if (group.terms.some(t => lower === t || lower.includes(t))) return group;
+            }
+            return null;
+        }
+
+        function isProductValidForIngredient(productName, ingredientName, extraKeywords = []) {
+            const pLower = (productName || '').toLowerCase();
+            const ingLower = (ingredientName || '').toLowerCase().trim();
+
+            // 1. 排除零食飲料（除非使用者真的在搜零食）
+            if (!GLOBAL_SNACK_BLOCKLIST.some(s => ingLower.includes(s))) {
+                if (GLOBAL_SNACK_BLOCKLIST.some(s => pLower.includes(s))) {
+                    return false;
+                }
+            }
+
+            // 2. 檢查是否屬於同義詞規則組
+            const group = getSynonymGroup(ingLower);
+            if (group) {
+                if (group.exclude && group.exclude.some(ex => pLower.includes(ex))) {
+                    return false;
+                }
+                if (group.mustIncludeAny) {
+                    return group.mustIncludeAny.some(req => pLower.includes(req));
+                }
+                return group.terms.some(t => pLower.includes(t));
+            }
+
+            // 3. 一般食材基本關鍵字匹配
+            const allKws = [ingLower, ...extraKeywords.map(k => k.toLowerCase())].filter(Boolean);
+            return allKws.some(kw => pLower.includes(kw));
+        }
+
+        // 檢查資料庫（本地 + 雲端）是否已經有同義或同類商品，避免重複寫入雲端
+        function hasDuplicateInDatabase(candidateName, ingredientName) {
+            const candLower = (candidateName || '').toLowerCase().trim();
+            const group = getSynonymGroup(ingredientName) || getSynonymGroup(candidateName);
+
+            return products.some(existing => {
+                const exLower = (existing.name || '').toLowerCase().trim();
+                if (exLower === candLower) return true;
+
+                // 若本地/雲端庫已有該正規化食材的「有效烹飪商品」，就不必再從消委會抓英文重複品（如已有薯仔就不再抓 Kerrygold Potatoes）
+                if (group && isProductValidForIngredient(existing.name, group.canonical)) {
+                    return true;
+                }
+                return false;
+            });
+        }
+
         const PRESET_RECIPES = {
             '薯仔炆雞翼': {
                 dish: '薯仔炆雞翼',
-                summary: '經典港式家常菜（2-3人份），雞翼先煎香再與薯仔及柱侯醬/生抽焖煮入味',
+                summary: '經典港式家常菜（2-3人份），雞翼先煎香再與薯仔及柱侯醬/生抽燜煮入味',
                 items: [
-                    { ingredient: '雞中翼', en_name: 'Chicken wings', search_keywords: ['雞翼', '雞中翼'], type: '主食材', amount: '約 500g (10-12隻)', estimated_hkd: 32, fallback_product: { name: '急凍巴西雞中翼 (約1kg裝)', brand: '精選急凍', category: 'fresh', prices: { wellcome: 34.9, parknshop: 32.0, marketplace: 38.0, aeon: 29.9 } } },
+                    { ingredient: '雞翼', en_name: 'Chicken wings', search_keywords: ['雞翼', '雞中翼'], type: '主食材', amount: '約 500g (10-12隻)', estimated_hkd: 32, fallback_product: { name: '急凍巴西雞中翼 (約1kg裝)', brand: '精選急凍', category: 'fresh', prices: { wellcome: 34.9, parknshop: 32.0, marketplace: 38.0, aeon: 29.9 } } },
                     { ingredient: '薯仔', en_name: 'Potato', search_keywords: ['薯仔', '馬鈴薯'], type: '主食材', amount: '2-3 個 (去皮切塊)', estimated_hkd: 10, fallback_product: { name: '新鮮黃肉薯仔 (約600g裝)', brand: '新鮮蔬果', category: 'fresh', prices: { wellcome: 10.9, parknshop: 9.9, marketplace: 12.5, aeon: 9.5 } } },
-                    { ingredient: '乾蔥頭/蒜頭', en_name: 'Garlic', search_keywords: ['蒜頭', '乾蔥'], type: '調味料', amount: '適量爆香', estimated_hkd: 8, fallback_product: { name: '新鮮白蒜頭 (網袋裝)', brand: '新鮮蔬果', category: 'fresh', prices: { wellcome: 8.9, parknshop: 8.5, marketplace: 10.0, aeon: 7.9 } } },
-                    { ingredient: '生抽/老抽', en_name: 'Soy sauce', search_keywords: ['生抽', '豉油'], type: '調味料', amount: '生抽2湯匙、老抽1茶匙', estimated_hkd: 14, fallback_product: { name: '李錦記 特級鮮味生抽 500ml', brand: '李錦記', category: 'food', prices: { wellcome: 14.5, parknshop: 13.9, marketplace: 16.0, aeon: 13.5 } } },
+                    { ingredient: '蒜頭', en_name: 'Garlic', search_keywords: ['蒜頭', '乾蔥'], type: '調味料', amount: '適量爆香', estimated_hkd: 8, fallback_product: { name: '新鮮白蒜頭 (網袋裝)', brand: '新鮮蔬果', category: 'fresh', prices: { wellcome: 8.9, parknshop: 8.5, marketplace: 10.0, aeon: 7.9 } } },
+                    { ingredient: '生抽', en_name: 'Soy sauce', search_keywords: ['生抽', '豉油'], type: '調味料', amount: '生抽2湯匙、老抽1茶匙', estimated_hkd: 14, fallback_product: { name: '李錦記 特級鮮味生抽 500ml', brand: '李錦記', category: 'food', prices: { wellcome: 14.5, parknshop: 13.9, marketplace: 16.0, aeon: 13.5 } } },
                     { ingredient: '蠔油', en_name: 'Oyster sauce', search_keywords: ['蠔油'], type: '調味料', amount: '1.5 湯匙', estimated_hkd: 18, fallback_product: { name: '李錦記 舊裝特級蠔油 510g', brand: '李錦記', category: 'food', prices: { wellcome: 22.9, parknshop: 21.5, marketplace: 24.9, aeon: 19.9 } } }
                 ]
             },
@@ -393,10 +512,10 @@
                 dish: '番茄炒蛋',
                 summary: '快手營養家常菜（2-3人份），滑蛋分兩次下鍋，搭配酸甜番茄汁撈飯一流',
                 items: [
-                    { ingredient: '新鮮番茄', en_name: 'Tomato', search_keywords: ['番茄'], type: '主食材', amount: '3-4 個', estimated_hkd: 14, fallback_product: { name: '新鮮紅番茄 (約500g裝)', brand: '新鮮蔬果', category: 'fresh', prices: { wellcome: 14.9, parknshop: 13.5, marketplace: 16.9, aeon: 12.9 } } },
+                    { ingredient: '番茄', en_name: 'Tomato', search_keywords: ['番茄', '蕃茄'], type: '主食材', amount: '3-4 個', estimated_hkd: 14, fallback_product: { name: '新鮮紅番茄 (約500g裝)', brand: '新鮮蔬果', category: 'fresh', prices: { wellcome: 14.9, parknshop: 13.5, marketplace: 16.9, aeon: 12.9 } } },
                     { ingredient: '雞蛋', en_name: 'Chicken egg', search_keywords: ['雞蛋', '鮮蛋'], type: '主食材', amount: '4-5 隻', estimated_hkd: 22, fallback_product: { name: '新鮮湖北/泰國鮮雞蛋 (10隻裝)', brand: '精選鮮蛋', category: 'fresh', prices: { wellcome: 22.9, parknshop: 21.9, marketplace: 25.0, aeon: 20.9 } } },
-                    { ingredient: '番茄醬 (茄汁)', en_name: 'Ketchup', search_keywords: ['茄汁', '番茄醬'], type: '調味料', amount: '1 湯匙提鮮', estimated_hkd: 13, fallback_product: { name: '亨氏 番茄醬 300g', brand: '亨氏 Heinz', category: 'food', prices: { wellcome: 13.9, parknshop: 12.9, marketplace: 15.5, aeon: 12.5 } } },
-                    { ingredient: '砂糖', en_name: 'White sugar', search_keywords: ['砂糖', '白糖'], type: '調味料', amount: '1-2 茶匙中和酸味', estimated_hkd: 11, fallback_product: { name: '太古 幼砂糖 454g', brand: '太古', category: 'food', prices: { wellcome: 11.5, parknshop: 10.9, marketplace: 12.5, aeon: 10.5 } } }
+                    { ingredient: '番茄醬', en_name: 'Ketchup', search_keywords: ['茄汁', '番茄醬'], type: '調味料', amount: '1 湯匙提鮮', estimated_hkd: 13, fallback_product: { name: '亨氏 番茄醬 300g', brand: '亨氏 Heinz', category: 'food', prices: { wellcome: 13.9, parknshop: 12.9, marketplace: 15.5, aeon: 12.5 } } },
+                    { ingredient: '糖', en_name: 'White sugar', search_keywords: ['砂糖', '幼砂糖'], type: '調味料', amount: '1-2 茶匙中和酸味', estimated_hkd: 11, fallback_product: { name: '太古 幼砂糖 454g', brand: '太古', category: 'food', prices: { wellcome: 11.5, parknshop: 10.9, marketplace: 12.5, aeon: 10.5 } } }
                 ]
             },
             '洋蔥豬扒': {
@@ -406,17 +525,17 @@
                     { ingredient: '豬扒', en_name: 'Pork chop', search_keywords: ['豬扒'], type: '主食材', amount: '3-4 塊 (約450g)', estimated_hkd: 36, fallback_product: { name: '急凍巴西無骨豬扒 (約500g)', brand: '精選急凍', category: 'fresh', prices: { wellcome: 36.9, parknshop: 34.9, marketplace: 42.0, aeon: 32.9 } } },
                     { ingredient: '洋蔥', en_name: 'Onion', search_keywords: ['洋蔥'], type: '主食材', amount: '1.5 個 (切絲)', estimated_hkd: 9, fallback_product: { name: '新鮮黃皮洋蔥 (約500g裝)', brand: '新鮮蔬果', category: 'fresh', prices: { wellcome: 9.9, parknshop: 8.9, marketplace: 11.0, aeon: 8.5 } } },
                     { ingredient: '生抽', en_name: 'Soy sauce', search_keywords: ['生抽', '豉油'], type: '調味料', amount: '2 湯匙', estimated_hkd: 14, fallback_product: { name: '李錦記 特級鮮味生抽 500ml', brand: '李錦記', category: 'food', prices: { wellcome: 14.5, parknshop: 13.9, marketplace: 16.0, aeon: 13.5 } } },
-                    { ingredient: '粟粉 (生粉)', en_name: 'Corn starch', search_keywords: ['粟粉', '生粉'], type: '調味料', amount: '1 湯匙醃肉及埋芡', estimated_hkd: 9, fallback_product: { name: '鷹粟粉 227g', brand: '鷹粟粉', category: 'food', prices: { wellcome: 9.5, parknshop: 8.9, marketplace: 10.5, aeon: 8.5 } } }
+                    { ingredient: '粟粉', en_name: 'Corn starch', search_keywords: ['粟粉', '生粉'], type: '調味料', amount: '1 湯匙醃肉及埋芡', estimated_hkd: 9, fallback_product: { name: '鷹粟粉 227g', brand: '鷹粟粉', category: 'food', prices: { wellcome: 9.5, parknshop: 8.9, marketplace: 10.5, aeon: 8.5 } } }
                 ]
             },
             '麻婆豆腐': {
                 dish: '麻婆豆腐',
-                summary: '經典川味下飯菜（2-3人份），滑豆腐配合免治豬肉/牛肉與豆瓣醬炒出紅油',
+                summary: '經典川味下飯菜（2-3人份），滑豆腐配合免治豬肉與豆瓣醬炒出紅油',
                 items: [
-                    { ingredient: '滑豆腐/硬豆腐', en_name: 'Tofu', search_keywords: ['豆腐'], type: '主食材', amount: '2 盒 (切粒)', estimated_hkd: 12, fallback_product: { name: '維他奶 山水蒸煮滑豆腐 350g', brand: '維他奶山水', category: 'fresh', prices: { wellcome: 7.5, parknshop: 6.9, marketplace: 8.5, aeon: 6.5 } } },
+                    { ingredient: '豆腐', en_name: 'Tofu', search_keywords: ['豆腐'], type: '主食材', amount: '2 盒 (切粒)', estimated_hkd: 8, fallback_product: { name: '維他奶 山水蒸煮滑豆腐 350g', brand: '維他奶山水', category: 'fresh', prices: { wellcome: 7.5, parknshop: 6.9, marketplace: 8.5, aeon: 6.5 } } },
                     { ingredient: '免治豬肉', en_name: 'Minced pork', search_keywords: ['免治豬肉', '豬肉碎'], type: '主食材', amount: '150g', estimated_hkd: 24, fallback_product: { name: '精選冰鮮免治豬肉 (約250g)', brand: '精選鮮肉', category: 'fresh', prices: { wellcome: 24.9, parknshop: 22.9, marketplace: 28.0, aeon: 21.9 } } },
-                    { ingredient: '四川豆瓣醬', en_name: 'Doubanjiang', search_keywords: ['豆瓣醬'], type: '調味料', amount: '1.5 湯匙', estimated_hkd: 16, fallback_product: { name: '李錦記 四川風味豆瓣醬 226g', brand: '李錦記', category: 'food', prices: { wellcome: 16.9, parknshop: 15.9, marketplace: 18.5, aeon: 15.5 } } },
-                    { ingredient: '花椒粉/辣椒粉', en_name: 'Sichuan pepper', search_keywords: ['花椒', '辣椒'], type: '調味料', amount: '適量增香', estimated_hkd: 14, fallback_product: { name: '味好美 花椒粉 30g', brand: '味好美', category: 'food', prices: { wellcome: 14.5, parknshop: 13.9, marketplace: 15.9, aeon: 12.9 } } }
+                    { ingredient: '豆瓣醬', en_name: 'Doubanjiang', search_keywords: ['豆瓣醬'], type: '調味料', amount: '1.5 湯匙', estimated_hkd: 16, fallback_product: { name: '李錦記 四川風味豆瓣醬 226g', brand: '李錦記', category: 'food', prices: { wellcome: 16.9, parknshop: 15.9, marketplace: 18.5, aeon: 15.5 } } },
+                    { ingredient: '花椒粉', en_name: 'Sichuan pepper', search_keywords: ['花椒'], type: '調味料', amount: '適量增香', estimated_hkd: 14, fallback_product: { name: '味好美 花椒粉 30g', brand: '味好美', category: 'food', prices: { wellcome: 14.5, parknshop: 13.9, marketplace: 15.9, aeon: 12.9 } } }
                 ]
             }
         };
@@ -625,7 +744,7 @@
             document.getElementById('stat-cheapest-store').innerText = topStoreEntry ? `${STORE_NAMES[topStoreEntry[0]]} (${topStoreEntry[1]}項)` : '--';
         }
 
-        // ==================== 極速多通道併發賽跑（最多 6 秒，絕不卡死轉圈） ====================
+        // ==================== 極速多通道併發賽跑 ====================
         function quickFillDish(dishName) {
             document.getElementById('dish-name-input').value = dishName;
             searchDishWithAI();
@@ -668,7 +787,6 @@
         }
 
         async function callFastAIAPI(apiKey, prompt) {
-            // 同時發起多節點競速（Promise.any），任何一個在 6 秒內成功回傳即立刻結束等待
             const raceModels = [
                 'openrouter/free',
                 'google/gemma-4-26b-a4b-it:free'
@@ -684,9 +802,16 @@
             return !isNaN(val) && val > 0 ? val : null;
         }
 
-        async function fetchConsumerCouncilFast(keyword) {
-            const encodedKw = encodeURIComponent(keyword);
-            const targetUrl = `https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/${encodedKw}?start=0&length=5&order=asc&sortby=index`;
+        async function fetchConsumerCouncilFast(ingredientItem) {
+            const group = getSynonymGroup(ingredientItem.ingredient);
+            // 若是鹽或糖，改用精確烹飪關鍵字查詢消委會，避免抓回薯片
+            let searchKw = ingredientItem.ingredient;
+            if (group?.canonical === '鹽') searchKw = '幼鹽';
+            else if (group?.canonical === '糖') searchKw = '砂糖';
+            else if (group) searchKw = group.canonical;
+
+            const encodedKw = encodeURIComponent(searchKw);
+            const targetUrl = `https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/${encodedKw}?start=0&length=8&order=asc&sortby=index`;
             const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
 
             try {
@@ -701,6 +826,12 @@
                 const parsedList = [];
 
                 for (const item of items) {
+                    const itemName = (item.name || '').trim();
+                    // 嚴格套用黑名單與同類驗證，杜絕 Garlic Powder / Chicken Breast / 薯片混入
+                    if (!isProductValidForIngredient(itemName, searchKw, ingredientItem.search_keywords || [])) {
+                        continue;
+                    }
+
                     const storesData = item.data || {};
                     const prices = {
                         wellcome: parseOPWPrice(storesData.WELLCOME),
@@ -714,7 +845,7 @@
                             ? (cover.startsWith('http') ? cover : `https://online-price-watch.consumer.org.hk/opw/img/product/${cover}`)
                             : '';
                         parsedList.push({
-                            name: (item.name || keyword).trim(),
+                            name: itemName,
                             brand: (item.brand || '消委會實時').trim(),
                             category: 'food',
                             image: imgUrl,
@@ -722,13 +853,12 @@
                         });
                     }
                 }
-                return parsedList.slice(0, 2);
+                return parsedList.slice(0, 1);
             } catch (e) {
                 return [];
             }
         }
 
-        // 透過免費維基百科公開圖庫 API 依食材英文/中文名稱抓取真實照片
         async function fetchIngredientImage(enKeyword, zhKeyword) {
             const queries = [enKeyword, zhKeyword].filter(Boolean);
             for (const q of queries) {
@@ -754,53 +884,63 @@
 
             const summaryEl = document.getElementById('ai-dish-summary');
             const origSummary = summaryEl.innerText;
-            summaryEl.innerHTML = `${origSummary} <span class="ml-2 text-indigo-600 font-bold"><i class="fa-solid fa-spinner fa-spin mr-1"></i>正在背景配圖並同步 ${missingItems.length} 項新食材至雲端...</span>`;
+            summaryEl.innerHTML = `${origSummary} <span class="ml-2 text-indigo-600 font-bold"><i class="fa-solid fa-spinner fa-spin mr-1"></i>正在背景精準補齊 ${missingItems.length} 項新食材...</span>`;
 
             const nowStr = new Date().toLocaleString('zh-HK', { hour12: false }).slice(0, 16);
             const newlyCollectedProducts = [];
 
             await Promise.all(
                 missingItems.map(async (item, idx) => {
+                    // 二次確認：如果資料庫已經有同義食材（例如已有薯仔），直接跳過，絕不重複新增雲端土豆
+                    if (hasDuplicateInDatabase(item.ingredient, item.ingredient)) {
+                        return;
+                    }
+
                     const [liveHits, dynamicImg] = await Promise.all([
-                        fetchConsumerCouncilFast(item.ingredient),
+                        fetchConsumerCouncilFast(item),
                         fetchIngredientImage(item.en_name, item.ingredient)
                     ]);
 
                     if (liveHits.length > 0) {
                         liveHits.forEach((hit, hIdx) => {
-                            newlyCollectedProducts.push({
-                                id: Date.now() + idx * 10 + hIdx + Math.floor(Math.random() * 10000),
-                                code: `OPW-LIVE-${Date.now()}-${idx}-${hIdx}`,
-                                name: hit.name,
-                                category: hit.category,
-                                brand: hit.brand,
-                                image: hit.image || dynamicImg,
-                                prices: hit.prices,
-                                is_ai_imported: true,
-                                import_label: '消委會即時收錄',
-                                last_updated: nowStr
-                            });
+                            if (!hasDuplicateInDatabase(hit.name, item.ingredient)) {
+                                newlyCollectedProducts.push({
+                                    id: Date.now() + idx * 10 + hIdx + Math.floor(Math.random() * 10000),
+                                    code: `OPW-LIVE-${Date.now()}-${idx}-${hIdx}`,
+                                    name: hit.name,
+                                    category: hit.category,
+                                    brand: hit.brand,
+                                    image: hit.image || dynamicImg,
+                                    prices: hit.prices,
+                                    is_ai_imported: true,
+                                    import_label: '消委會即時收錄',
+                                    last_updated: nowStr
+                                });
+                            }
                         });
                     } else if (item.fallback_product && item.fallback_product.prices) {
                         const fb = item.fallback_product;
-                        const validCat = ['fresh', 'food', 'drinks', 'daily'].includes(fb.category) ? fb.category : 'food';
-                        newlyCollectedProducts.push({
-                            id: Date.now() + idx + Math.floor(Math.random() * 100000),
-                            code: `AI-MKT-${Date.now()}-${idx}`,
-                            name: (fb.name || item.ingredient).trim(),
-                            category: validCat,
-                            brand: (fb.brand || '精選生鮮').trim(),
-                            image: dynamicImg,
-                            prices: {
-                                wellcome: typeof fb.prices.wellcome === 'number' ? fb.prices.wellcome : null,
-                                parknshop: typeof fb.prices.parknshop === 'number' ? fb.prices.parknshop : null,
-                                marketplace: typeof fb.prices.marketplace === 'number' ? fb.prices.marketplace : null,
-                                aeon: typeof fb.prices.aeon === 'number' ? fb.prices.aeon : null
-                            },
-                            is_ai_imported: true,
-                            import_label: '雲端行情收錄',
-                            last_updated: nowStr
-                        });
+                        const cleanProdName = (fb.name || item.ingredient).trim();
+                        if (!hasDuplicateInDatabase(cleanProdName, item.ingredient)) {
+                            const validCat = ['fresh', 'food', 'drinks', 'daily'].includes(fb.category) ? fb.category : 'food';
+                            newlyCollectedProducts.push({
+                                id: Date.now() + idx + Math.floor(Math.random() * 100000),
+                                code: `AI-MKT-${Date.now()}-${idx}`,
+                                name: cleanProdName,
+                                category: validCat,
+                                brand: (fb.brand || '精選生鮮').trim(),
+                                image: dynamicImg,
+                                prices: {
+                                    wellcome: typeof fb.prices.wellcome === 'number' ? fb.prices.wellcome : null,
+                                    parknshop: typeof fb.prices.parknshop === 'number' ? fb.prices.parknshop : null,
+                                    marketplace: typeof fb.prices.marketplace === 'number' ? fb.prices.marketplace : null,
+                                    aeon: typeof fb.prices.aeon === 'number' ? fb.prices.aeon : null
+                                },
+                                is_ai_imported: true,
+                                import_label: '雲端行情收錄',
+                                last_updated: nowStr
+                            });
+                        }
                     }
                 })
             );
@@ -847,20 +987,30 @@
             btnSearch.disabled = true;
 
             try {
+                // 要求 AI 統一使用香港廣東話買餸用語（薯仔而非土豆、雞翼而非雞翅、幼砂糖而非糖、幼鹽而非鹽）
                 const prompt = `香港家庭煮餸助手：拆解「${dishName}」（2-3人份）所需主食材與調味料。
-只回傳純JSON（無markdown）：
-{"dish":"${dishName}","summary":"簡述做法與份量","items":[{"ingredient":"通用中文名稱","en_name":"English food name","search_keywords":["關鍵字"],"type":"主食材或調味料","amount":"份量","estimated_hkd":20,"fallback_product":{"name":"香港超市常見商品及規格","brand":"品牌或精選生鮮","category":"fresh或food或drinks","prices":{"wellcome":22.0,"parknshop":20.9,"marketplace":24.0,"aeon":19.9}}}]}`;
+重要規則：
+1. 必須使用香港超市常見名稱（例如用「薯仔」不用土豆、用「雞翼」不用雞翅、用「幼鹽」不用鹽、用「幼砂糖」不用糖、用「生抽」不用醬油）。
+2. 只回傳純JSON（無markdown）：
+{"dish":"${dishName}","summary":"簡述做法與份量","items":[{"ingredient":"香港通用食材名","en_name":"English food name","search_keywords":["關鍵字"],"type":"主食材或調味料","amount":"份量","estimated_hkd":20,"fallback_product":{"name":"香港超市常見商品及規格","brand":"品牌或精選生鮮","category":"fresh或food或drinks","prices":{"wellcome":22.0,"parknshop":20.9,"marketplace":24.0,"aeon":19.9}}}]}`;
 
                 let parsed = null;
                 try {
                     parsed = await callFastAIAPI(apiKey, prompt);
                 } catch (aiErr) {
-                    // 若免費 AI 節點全數繁忙或超時（429/Timeout），自動啟用內建精選食譜引擎無縫接管
                     if (PRESET_RECIPES[dishName]) {
                         parsed = PRESET_RECIPES[dishName];
                     } else {
-                        throw new Error('免費 AI 通道目前繁忙（429 或超時），請稍等 10 秒再試，或先點選上方「熱門試算」標籤體驗秒開。');
+                        throw new Error('免費 AI 通道目前繁忙（429 或超時），請稍等 10 秒再試。');
                     }
+                }
+
+                // 統一將 AI 輸出的大陸用語轉為香港正規食材名
+                if (Array.isArray(parsed.items)) {
+                    parsed.items.forEach(it => {
+                        const grp = getSynonymGroup(it.ingredient);
+                        if (grp) it.ingredient = grp.canonical;
+                    });
                 }
 
                 recipeMemoryCache[dishName] = parsed;
@@ -884,13 +1034,16 @@
         }
 
         function findMatchingProductsInDB(item) {
-            const keywords = [item.ingredient, ...(item.search_keywords || [])].map(k => k.toLowerCase());
-            let matches = products.filter(p => {
-                const pName = p.name.toLowerCase();
-                return keywords.some(kw => kw && pName.includes(kw));
+            const extraKws = item.search_keywords || [];
+            let matches = products.filter(p => isProductValidForIngredient(p.name, item.ingredient, extraKws));
+
+            // 優先排序：名稱越短越精準（例如「新鮮紅番茄」排在「番茄味薯片」或長名字前面），且多店有售優先
+            matches.sort((a, b) => {
+                const countDiff = analyzeProductPrices(b.prices).availableCount - analyzeProductPrices(a.prices).availableCount;
+                if (countDiff !== 0) return countDiff;
+                return a.name.length - b.name.length;
             });
-            matches.sort((a, b) => analyzeProductPrices(b.prices).availableCount - analyzeProductPrices(a.prices).availableCount);
-            return matches.slice(0, 8);
+            return matches.slice(0, 6);
         }
 
         function renderAIRecipeResults(recipeData, preserveChecks = false) {
