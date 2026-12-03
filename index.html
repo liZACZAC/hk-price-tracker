@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FYWdeliver | AI 煮餸買餸格價</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
@@ -78,7 +79,7 @@
                     <p class="text-sm text-slate-500">監測商品總數</p>
                     <div class="flex items-baseline space-x-2">
                         <p id="stat-total-items" class="text-2xl font-black text-slate-800">--</p>
-                        <span id="stat-ai-imported-badge" class="hidden text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
+                        <span id="stat-cloud-badge" class="hidden text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
                     </div>
                 </div>
             </div>
@@ -114,7 +115,7 @@
                     <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xl"></i>
                     <div>
                         <h2 class="text-base sm:text-lg font-bold">AI 煮餸食材拆解與超市格價</h2>
-                        <p class="text-xs text-indigo-100">輸入想煮的菜式，AI 自動拆解食材；若商品庫缺貨將即時聯網檢索消委會及超市行情並自動匯入系統</p>
+                        <p class="text-xs text-indigo-100">輸入想煮的菜式，AI 自動拆解食材；若商品庫缺貨將即時檢索並同步寫入雲端共用資料庫</p>
                     </div>
                 </div>
             </div>
@@ -169,8 +170,8 @@
                     <!-- 底部一鍵加入購物車按鈕 -->
                     <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                         <p class="text-xs text-slate-500">
-                            <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>
-                            新檢索的缺漏食材已自動匯入下方商品系統，請取消勾選家中已有調味料後加入購物車
+                            <i class="fa-solid fa-cloud-arrow-up text-indigo-500 mr-1"></i>
+                            新檢索的缺漏食材已同步至全網雲端商品庫，請取消勾選家中已有調味料後加入購物車
                         </p>
                         <button onclick="addSelectedIngredientsToCart()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
                             <i class="fa-solid fa-cart-plus"></i>
@@ -198,7 +199,7 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="sort-select" onchange="resetAndFilter()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="default">預設排序（最新匯入優先）</option>
+                        <option value="default">預設排序（最新收錄優先）</option>
                         <option value="saving-desc">價差最多：由高至低</option>
                         <option value="price-asc">最低價：由低至高</option>
                     </select>
@@ -217,7 +218,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-slate-100">
                 <div class="flex flex-wrap gap-2" id="category-filters">
                     <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition">全部商品</button>
-                    <button onclick="setCategory('ai-added')" data-cat="ai-added" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>聯網新收錄</button>
+                    <button onclick="setCategory('ai-added')" data-cat="ai-added" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition"><i class="fa-solid fa-cloud mr-1"></i>雲端新收錄</button>
                     <button onclick="setCategory('food')" data-cat="food" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">食品與糧油</button>
                     <button onclick="setCategory('drinks')" data-cat="drinks" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">飲料與乳品</button>
                     <button onclick="setCategory('fresh')" data-cat="fresh" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">生鮮蔬果</button>
@@ -235,9 +236,6 @@
     <!-- 篩選結果計數提示 -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex justify-between items-center text-xs text-slate-500">
         <span id="filter-result-count">正在計算商品數量...</span>
-        <button id="btn-clear-ai-products" onclick="clearAIImportedProducts()" class="hidden text-indigo-600 hover:underline">
-            <i class="fa-solid fa-rotate-left mr-1"></i>清除聯網匯入商品
-        </button>
         <span class="md:hidden" id="mobile-updated-tag"></span>
     </div>
 
@@ -246,7 +244,7 @@
         <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             <div class="col-span-full text-center py-16 text-slate-400">
                 <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-emerald-600"></i>
-                <p>正在讀取最新超市價格數據...</p>
+                <p>正在讀取最新超市與雲端價格數據...</p>
             </div>
         </div>
 
@@ -354,8 +352,17 @@
     </div>
 
     <script>
+        // ==================== Supabase 雲端資料庫設定（請填入你的 Project URL 與 anon key） ====================
+        const SUPABASE_URL = 'https://icgbxbxdkalondefmroh.supabase.co/rest/v1/';
+        const SUPABASE_ANON_KEY = 'sb_publishable_C1E2qWf_YdY5UUK-p79E_w_hneDPZpx';
+
+        let supabaseClient = null;
+        if (SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20 && window.supabase) {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+
         let baseProducts = [];
-        let aiImportedProducts = [];
+        let cloudProducts = [];
         let products = [];
         let filteredList = [];
         let visibleCount = 24;
@@ -366,8 +373,6 @@
         let currentCategory = 'all';
         let currentView = 'grid';
         let currentMatchedIngredients = [];
-
-        const AI_PRODUCTS_STORAGE_KEY = 'fyw_ai_imported_products_v2';
 
         const STORE_NAMES = {
             wellcome: '惠康',
@@ -439,66 +444,105 @@
             toggleApiKeyModal();
         }
 
-        // ==================== 載入並合併商品庫 ====================
-        function loadAIImportedProductsFromStorage() {
+        // ==================== 從 Supabase 雲端讀取與寫入商品 ====================
+        async function fetchCloudProductsFromSupabase() {
+            if (!supabaseClient) return [];
             try {
-                const raw = localStorage.getItem(AI_PRODUCTS_STORAGE_KEY);
-                aiImportedProducts = raw ? JSON.parse(raw) : [];
+                const { data, error } = await supabaseClient
+                    .from('products')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    console.warn('讀取 Supabase 雲端商品失敗：', error.message);
+                    return [];
+                }
+                return Array.isArray(data) ? data : [];
             } catch (e) {
-                aiImportedProducts = [];
+                console.warn('Supabase 連線異常：', e);
+                return [];
             }
         }
 
-        function saveAIImportedProductsToStorage() {
-            localStorage.setItem(AI_PRODUCTS_STORAGE_KEY, JSON.stringify(aiImportedProducts));
+        async function upsertProductsToSupabase(newProductsList) {
+            if (!newProductsList || newProductsList.length === 0) return;
+
+            // 先更新本地畫面，確保零延遲顯示
+            newProductsList.forEach(item => {
+                const idx = cloudProducts.findIndex(p => p.name === item.name);
+                if (idx >= 0) cloudProducts[idx] = item;
+                else cloudProducts.unshift(item);
+            });
             syncCombinedProducts();
+
+            // 同步寫入 Supabase 雲端資料庫，供全網所有訪客共用
+            if (supabaseClient) {
+                try {
+                    const payload = newProductsList.map(p => ({
+                        id: p.id,
+                        code: p.code,
+                        name: p.name,
+                        category: p.category,
+                        brand: p.brand,
+                        image: p.image,
+                        prices: p.prices,
+                        is_ai_imported: true,
+                        import_label: p.import_label || '雲端新收錄',
+                        last_updated: p.last_updated
+                    }));
+
+                    const { error } = await supabaseClient
+                        .from('products')
+                        .upsert(payload, { onConflict: 'name' });
+
+                    if (error) {
+                        console.error('寫入 Supabase 失敗：', error.message);
+                    }
+                } catch (e) {
+                    console.error('同步 Supabase 發生例外：', e);
+                }
+            }
         }
 
         function syncCombinedProducts() {
-            products = [...aiImportedProducts, ...baseProducts];
+            const cloudNames = new Set(cloudProducts.map(p => p.name));
+            const uniqueBase = baseProducts.filter(p => !cloudNames.has(p.name));
+            products = [...cloudProducts, ...uniqueBase];
+
             updateSummaryStats();
             resetAndFilter();
 
-            const clearBtn = document.getElementById('btn-clear-ai-products');
-            const badge = document.getElementById('stat-ai-imported-badge');
-            if (aiImportedProducts.length > 0) {
-                clearBtn.classList.remove('hidden');
+            const badge = document.getElementById('stat-cloud-badge');
+            if (cloudProducts.length > 0) {
                 badge.classList.remove('hidden');
-                badge.innerText = `+${aiImportedProducts.length} 聯網收錄`;
+                badge.innerText = `+${cloudProducts.length} 雲端共享收錄`;
             } else {
-                clearBtn.classList.add('hidden');
                 badge.classList.add('hidden');
             }
         }
 
-        function clearAIImportedProducts() {
-            if (!confirm('確定要清除所有由聯網自動匯入的商品嗎？')) return;
-            aiImportedProducts = [];
-            saveAIImportedProductsToStorage();
-        }
-
         async function loadLatestPrices() {
-            loadAIImportedProductsFromStorage();
-            try {
-                const response = await fetch('./products.json?t=' + new Date().getTime());
-                if (!response.ok) throw new Error('HTTP error ' + response.status);
-                const data = await response.json();
-                
-                if (Array.isArray(data) && data.length > 0) {
-                    baseProducts = data;
-                    const lastTime = data[0].last_updated || new Date().toLocaleDateString();
-                    document.getElementById('last-updated-tag').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i> 更新於：${lastTime}`;
-                    document.getElementById('mobile-updated-tag').innerText = `更新：${lastTime}`;
+            // 併發讀取本地爬蟲基礎檔與 Supabase 雲端共用商品庫
+            const [localResult, cloudResult] = await Promise.all([
+                fetch('./products.json?t=' + new Date().getTime())
+                    .then(r => r.ok ? r.json() : [])
+                    .catch(() => []),
+                fetchCloudProductsFromSupabase()
+            ]);
 
-                    if (data[0].ai_daily_insight) {
-                        document.getElementById('ai-daily-tip-text').innerText = data[0].ai_daily_insight;
-                        document.getElementById('ai-daily-tip-banner').classList.remove('hidden');
-                    }
+            if (Array.isArray(localResult) && localResult.length > 0) {
+                baseProducts = localResult;
+                const lastTime = localResult[0].last_updated || new Date().toLocaleDateString();
+                document.getElementById('last-updated-tag').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i> 更新於：${lastTime}`;
+                document.getElementById('mobile-updated-tag').innerText = `更新：${lastTime}`;
+
+                if (localResult[0].ai_daily_insight) {
+                    document.getElementById('ai-daily-tip-text').innerText = localResult[0].ai_daily_insight;
+                    document.getElementById('ai-daily-tip-banner').classList.remove('hidden');
                 }
-            } catch (error) {
-                console.warn('讀取 products.json 失敗：', error);
             }
 
+            cloudProducts = cloudResult;
             syncCombinedProducts();
         }
 
@@ -534,7 +578,7 @@
             document.getElementById('stat-cheapest-store').innerText = topStoreEntry ? `${STORE_NAMES[topStoreEntry[0]]} (${topStoreEntry[1]}項)` : '--';
         }
 
-        // ==================== AI 煮餸食譜拆解 + 消委會即時API + AI行情自動補齊 ====================
+        // ==================== AI 煮餸食譜拆解 + 消委會即時API + AI行情寫入雲端 ====================
         function quickFillDish(dishName) {
             document.getElementById('dish-name-input').value = dishName;
             searchDishWithAI();
@@ -572,7 +616,6 @@
             return !isNaN(val) && val > 0 ? val : null;
         }
 
-        // 透過免費 CORS Proxy 直連香港消委會「網上價格一覽通」即時搜尋
         async function fetchConsumerCouncilLive(keyword) {
             const encodedKw = encodeURIComponent(keyword);
             const targetUrl = `https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/${encodedKw}?start=0&length=10&order=asc&sortby=index`;
@@ -624,18 +667,18 @@
             return [];
         }
 
-        // 針對商品庫沒有的缺漏食材：先查消委會即時API，若無則由AI根據香港超市行情生成四店報價，100%匯入系統
         async function searchAndImportMissingIngredients(missingItems, apiKey) {
             if (!missingItems || missingItems.length === 0) return;
 
             const statusEl = document.getElementById('ai-loading-status');
             const substatusEl = document.getElementById('ai-loading-substatus');
-            statusEl.innerText = `發現 ${missingItems.length} 項商品庫缺漏食材，正在即時檢索消委會及超市行情...`;
+            statusEl.innerText = `發現 ${missingItems.length} 項商品庫缺漏食材，正在即時檢索並同步至雲端資料庫...`;
 
             const nowStr = new Date().toLocaleString('zh-HK', { hour12: false }).slice(0, 16);
             const stillUnmatchedForAI = [];
+            const newlyCollectedProducts = [];
 
-            // 第一步：先向香港消委會「網上價格一覽通」即時搜尋
+            // 第一步：向香港消委會「網上價格一覽通」即時搜尋
             for (const item of missingItems) {
                 substatusEl.innerText = `正在檢索消委會資料庫：「${item.ingredient}」...`;
                 const keywordsToTry = [item.ingredient, ...(item.search_keywords || [])].filter(Boolean);
@@ -648,8 +691,8 @@
 
                 if (liveHits.length > 0) {
                     liveHits.forEach((hit, idx) => {
-                        const newProd = {
-                            id: Date.now() + idx + Math.floor(Math.random() * 10000),
+                        newlyCollectedProducts.push({
+                            id: Date.now() + idx + Math.floor(Math.random() * 100000),
                             code: `OPW-LIVE-${Date.now()}-${idx}`,
                             name: hit.name,
                             category: hit.category,
@@ -659,20 +702,17 @@
                             is_ai_imported: true,
                             import_label: '消委會即時收錄',
                             last_updated: nowStr
-                        };
-                        if (!aiImportedProducts.some(p => p.name === newProd.name)) {
-                            aiImportedProducts.unshift(newProd);
-                        }
+                        });
                     });
                 } else {
                     stillUnmatchedForAI.push(item);
                 }
             }
 
-            // 第二步：若消委會資料庫也沒有（例如新鮮食材/特殊醬料），由 AI 根據香港四大超市最新市價生成標準化商品並匯入
+            // 第二步：消委會未收錄的生鮮或特色食材，由 AI 生成香港四大超市行情並寫入雲端
             if (stillUnmatchedForAI.length > 0) {
-                statusEl.innerText = '正在將生鮮及特色食材的香港四大超市行情匯入商品系統...';
-                substatusEl.innerText = `正在生成 ${stillUnmatchedForAI.map(i => i.ingredient).join('、')} 的四店比價條目`;
+                statusEl.innerText = '正在將生鮮及特色食材的香港四大超市行情寫入雲端資料庫...';
+                substatusEl.innerText = `正在建立 ${stillUnmatchedForAI.map(i => i.ingredient).join('、')} 的全網共用比價條目`;
 
                 const aiQuotePrompt = `你是香港超市格價資料庫專員。以下食材在香港消委會資料庫暫無條碼，請根據香港四大超市（wellcome惠康、parknshop百佳、marketplace、aeon）的最新日常零售行情，為每一項建立一件常見包裝或份量規格的商品並填寫合理港幣價格（至少 3 間超市有價格）：
 ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amount: i.amount, type: i.type })), null, 2)}
@@ -701,8 +741,8 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                         aiEntries.forEach((entry, idx) => {
                             if (!entry.name || !entry.prices) return;
                             const validCat = ['fresh', 'food', 'drinks', 'daily'].includes(entry.category) ? entry.category : 'food';
-                            const newProd = {
-                                id: Date.now() + idx + Math.floor(Math.random() * 10000),
+                            newlyCollectedProducts.push({
+                                id: Date.now() + idx + Math.floor(Math.random() * 100000),
                                 code: `AI-MKT-${Date.now()}-${idx}`,
                                 name: entry.name.trim(),
                                 category: validCat,
@@ -715,12 +755,9 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                                     aeon: typeof entry.prices.aeon === 'number' ? entry.prices.aeon : null
                                 },
                                 is_ai_imported: true,
-                                import_label: 'AI 行情收錄',
+                                import_label: '雲端行情收錄',
                                 last_updated: nowStr
-                            };
-                            if (!aiImportedProducts.some(p => p.name === newProd.name)) {
-                                aiImportedProducts.unshift(newProd);
-                            }
+                            });
                         });
                     }
                 } catch (err) {
@@ -728,7 +765,9 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                 }
             }
 
-            saveAIImportedProductsToStorage();
+            if (newlyCollectedProducts.length > 0) {
+                await upsertProductsToSupabase(newlyCollectedProducts);
+            }
         }
 
         async function searchDishWithAI() {
@@ -781,15 +820,12 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                 
                 const parsed = JSON.parse(jsonMatch[0]);
 
-                // 檢查哪些食材在現有商品庫中找不到
                 const missingItems = (parsed.items || []).filter(item => findMatchingProductsInDB(item).length === 0);
 
-                // 如果有商品庫沒有的食材，自動執行三層補齊並匯入網站商品系統
                 if (missingItems.length > 0) {
                     await searchAndImportMissingIngredients(missingItems, apiKey);
                 }
 
-                // 重新渲染（此時所有缺漏食材都已匯入 products 並能直接匹配下拉選單）
                 renderAIRecipeResults(parsed);
 
             } catch (err) {
@@ -836,7 +872,7 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                     const optionsHtml = entry.matchedProducts.map(mp => {
                         const { minPrice, bestStores } = analyzeProductPrices(mp.prices);
                         const bestStoreLabel = bestStores.map(s => STORE_NAMES[s]).join('/');
-                        const tagPrefix = mp.is_ai_imported ? `[${mp.import_label || '新收錄'}] ` : '';
+                        const tagPrefix = mp.is_ai_imported ? `[${mp.import_label || '雲端收錄'}] ` : '';
                         return `<option value="${mp.id}">${tagPrefix}${mp.name} (最抵 $${minPrice.toFixed(1)} @${bestStoreLabel})</option>`;
                     }).join('');
 
@@ -1048,7 +1084,7 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                     <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border ${p.is_ai_imported ? 'border-indigo-200 ring-1 ring-indigo-100' : 'border-slate-100'} overflow-hidden flex flex-col">
                         <div class="relative h-44 bg-slate-100 overflow-hidden">
                             <img src="${imgUrl}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_FALLBACK_IMG}';" class="w-full h-full object-cover">
-                            ${p.is_ai_imported ? `<span class="absolute top-3 left-3 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow"><i class="fa-solid fa-globe mr-1"></i>${p.import_label || '聯網新收錄'}</span>` : ''}
+                            ${p.is_ai_imported ? `<span class="absolute top-3 left-3 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow"><i class="fa-solid fa-cloud mr-1"></i>${p.import_label || '雲端新收錄'}</span>` : ''}
                             ${diff > 0 ? `<span class="best-price-badge absolute top-3 right-3 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shadow">最多省 $${diff.toFixed(1)}</span>` : ''}
                             <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-xs px-2 py-0.5 rounded max-w-[85%] truncate">${p.brand || '精選'}</span>
                         </div>
@@ -1081,7 +1117,7 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
                     <tr class="hover:bg-slate-50 transition">
                         <td class="py-3 px-4 font-bold text-slate-800">
                             <div class="flex items-center gap-1.5">
-                                ${p.is_ai_imported ? `<span class="px-1.5 py-0.5 bg-indigo-100 text-indigo-700 text-[10px] rounded shrink-0">${p.import_label || '新收錄'}</span>` : ''}
+                                ${p.is_ai_imported ? `<span class="px-1.5 py-0.5 bg-indigo-100 text-indigo-700 text-[10px] rounded shrink-0">${p.import_label || '雲端收錄'}</span>` : ''}
                                 <span>${p.name}</span>
                             </div>
                             <span class="text-xs font-normal text-slate-400">${p.brand || ''}</span>
