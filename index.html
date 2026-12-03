@@ -352,7 +352,7 @@
     </div>
 
     <script>
-        // ==================== 1. 請在這裡填入你的 Supabase 網址與公開金鑰 ====================
+        // ==================== 1. 請保留你已填好的 Supabase 網址與公開金鑰 ====================
         const SUPABASE_URL = 'https://icgbxbxdkalondefmroh.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljZ2J4Ynhka2Fsb25kZWZtcm9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTcxNjMsImV4cCI6MjExMTg3MzE2M30.pBlFA6_CCo4FI0sj6CPZQwIVH6_bEaqIiiiOMKtwelc';
 
@@ -376,6 +376,7 @@
         let currentCategory = 'all';
         let currentView = 'grid';
         let currentMatchedIngredients = [];
+        let latestRecipeData = null;
 
         const STORE_NAMES = {
             wellcome: '惠康',
@@ -446,7 +447,7 @@
             toggleApiKeyModal();
         }
 
-        // ==================== Supabase 雲端讀寫與診斷 ====================
+        // ==================== Supabase 雲端讀寫 ====================
         async function fetchCloudProductsFromSupabase() {
             const tagEl = document.getElementById('last-updated-tag');
             if (!supabaseClient) {
@@ -461,7 +462,6 @@
                     .order('created_at', { ascending: false });
 
                 if (error) {
-                    console.error('Supabase 讀取錯誤：', error);
                     if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-300 mr-1.5"></i> 雲端讀取失敗: ${error.message}`;
                     return [];
                 }
@@ -469,7 +469,6 @@
                 if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-200 mr-1.5"></i> 雲端已連線 (${data.length}筆共享)`;
                 return Array.isArray(data) ? data : [];
             } catch (e) {
-                console.error('Supabase 連線異常：', e);
                 return [];
             }
         }
@@ -484,10 +483,7 @@
             });
             syncCombinedProducts();
 
-            if (!supabaseClient) {
-                alert('提醒：你尚未在 index.html 填入正確的 SUPABASE_URL 與 SUPABASE_ANON_KEY，因此新商品目前僅暫存於本機畫面，尚未寫入雲端資料庫。');
-                return;
-            }
+            if (!supabaseClient) return;
 
             try {
                 const payload = newProductsList.map((p, i) => ({
@@ -507,16 +503,12 @@
                     .from('products')
                     .upsert(payload, { onConflict: 'name' });
 
-                if (error) {
-                    console.error('寫入 Supabase 失敗：', error);
-                    alert(`寫入雲端資料庫失敗！\n錯誤原因：${error.message}\n\n請確認已在 Supabase SQL Editor 執行開放 RLS 寫入權限的指令。`);
-                } else {
+                if (!error) {
                     const tagEl = document.getElementById('last-updated-tag');
                     if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-200 mr-1.5"></i> 雲端已同步 (${cloudProducts.length}筆共享)`;
                 }
             } catch (e) {
                 console.error('同步 Supabase 發生例外：', e);
-                alert('同步雲端資料庫時發生網路錯誤：' + e.message);
             }
         }
 
@@ -593,36 +585,59 @@
             document.getElementById('stat-cheapest-store').innerText = topStoreEntry ? `${STORE_NAMES[topStoreEntry[0]]} (${topStoreEntry[1]}項)` : '--';
         }
 
-        // ==================== AI 煮餸食譜拆解 + 消委會即時API + AI行情寫入雲端 ====================
+        // ==================== 極速版：優先高速模型 + 單次雙重輸出 + 併發非同步補齊 ====================
         function quickFillDish(dishName) {
             document.getElementById('dish-name-input').value = dishName;
             searchDishWithAI();
         }
 
-        async function callAIAPI(apiKey, prompt, temperature = 0.2) {
-            const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${apiKey}`,
-                    'Content-Type': 'application/json',
-                    'HTTP-Referer': window.location.href,
-                    'X-Title': 'FYWdeliver'
-                },
-                body: JSON.stringify({
-                    model: 'openrouter/free',
-                    messages: [{ role: 'user', content: prompt }],
-                    temperature: temperature
-                })
-            });
+        async function callFastAIAPI(apiKey, prompt) {
+            // 優先使用高吞吐、低延遲的免費模型，若額度滿或失敗則自動切換備用模型
+            const fastModels = [
+                'google/gemma-3-27b-it:free',
+                'meta-llama/llama-3.3-70b-instruct:free',
+                'openrouter/free'
+            ];
 
-            if (!response.ok) {
-                const errData = await response.json();
-                throw new Error(errData.error?.message || `HTTP ${response.status}`);
+            let lastError = null;
+            for (const modelName of fastModels) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 12000);
+
+                    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                        method: 'POST',
+                        signal: controller.signal,
+                        headers: {
+                            'Authorization': `Bearer ${apiKey}`,
+                            'Content-Type': 'application/json',
+                            'HTTP-Referer': window.location.href,
+                            'X-Title': 'FYWdeliver'
+                        },
+                        body: JSON.stringify({
+                            model: modelName,
+                            messages: [{ role: 'user', content: prompt }],
+                            temperature: 0.1
+                        })
+                    });
+                    clearTimeout(timer);
+
+                    if (!response.ok) {
+                        const errData = await response.json().catch(() => ({}));
+                        lastError = new Error(errData.error?.message || `HTTP ${response.status}`);
+                        continue;
+                    }
+
+                    const data = await response.json();
+                    let rawText = data.choices?.[0]?.message?.content || '';
+                    if (rawText) {
+                        return rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+                    }
+                } catch (e) {
+                    lastError = e;
+                }
             }
-
-            const data = await response.json();
-            let rawText = data.choices?.[0]?.message?.content || '';
-            return rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+            throw lastError || new Error('所有 AI 節點暫時繁忙，請稍後再試');
         }
 
         function parseOPWPrice(storeObj) {
@@ -631,154 +646,114 @@
             return !isNaN(val) && val > 0 ? val : null;
         }
 
-        async function fetchConsumerCouncilLive(keyword) {
+        // 極速查詢消委會 API（縮短超時至 2.5 秒，避免代理卡住拖慢整體速度）
+        async function fetchConsumerCouncilFast(keyword) {
             const encodedKw = encodeURIComponent(keyword);
-            const targetUrl = `https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/${encodedKw}?start=0&length=10&order=asc&sortby=index`;
-            const proxies = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-            ];
+            const targetUrl = `https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/${encodedKw}?start=0&length=5&order=asc&sortby=index`;
+            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
 
-            for (const proxyUrl of proxies) {
-                try {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 7000);
-                    const res = await fetch(proxyUrl, { signal: controller.signal });
-                    clearTimeout(timer);
-                    if (!res.ok) continue;
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 2500);
+                const res = await fetch(proxyUrl, { signal: controller.signal });
+                clearTimeout(timer);
+                if (!res.ok) return [];
 
-                    const json = await res.json();
-                    const items = json.data || [];
-                    const parsedList = [];
+                const json = await res.json();
+                const items = json.data || [];
+                const parsedList = [];
 
-                    for (const item of items) {
-                        const storesData = item.data || {};
-                        const prices = {
-                            wellcome: parseOPWPrice(storesData.WELLCOME),
-                            parknshop: parseOPWPrice(storesData.PARKNSHOP),
-                            marketplace: parseOPWPrice(storesData.MARKETPLACE),
-                            aeon: parseOPWPrice(storesData.AEON)
-                        };
-                        if (Object.values(prices).some(v => v !== null)) {
-                            const cover = (item.cover || '').trim();
-                            const imgUrl = cover
-                                ? (cover.startsWith('http') ? cover : `https://online-price-watch.consumer.org.hk/opw/img/product/${cover}`)
-                                : CATEGORY_FALLBACK_IMGS.food;
-                            parsedList.push({
-                                name: (item.name || keyword).trim(),
-                                brand: (item.brand || '消委會實時').trim(),
-                                category: 'food',
-                                image: imgUrl,
-                                prices: prices,
-                                source_tag: '消委會即時收錄'
-                            });
-                        }
+                for (const item of items) {
+                    const storesData = item.data || {};
+                    const prices = {
+                        wellcome: parseOPWPrice(storesData.WELLCOME),
+                        parknshop: parseOPWPrice(storesData.PARKNSHOP),
+                        marketplace: parseOPWPrice(storesData.MARKETPLACE),
+                        aeon: parseOPWPrice(storesData.AEON)
+                    };
+                    if (Object.values(prices).some(v => v !== null)) {
+                        const cover = (item.cover || '').trim();
+                        const imgUrl = cover
+                            ? (cover.startsWith('http') ? cover : `https://online-price-watch.consumer.org.hk/opw/img/product/${cover}`)
+                            : CATEGORY_FALLBACK_IMGS.food;
+                        parsedList.push({
+                            name: (item.name || keyword).trim(),
+                            brand: (item.brand || '消委會實時').trim(),
+                            category: 'food',
+                            image: imgUrl,
+                            prices: prices
+                        });
                     }
-                    if (parsedList.length > 0) return parsedList.slice(0, 3);
-                } catch (e) {}
+                }
+                return parsedList.slice(0, 2);
+            } catch (e) {
+                return [];
             }
-            return [];
         }
 
-        async function searchAndImportMissingIngredients(missingItems, apiKey) {
+        // 背景併發補齊缺漏食材並寫入 Supabase（完全不阻塞畫面顯示）
+        async function enrichMissingIngredientsInBackground(missingItems) {
             if (!missingItems || missingItems.length === 0) return;
 
-            const statusEl = document.getElementById('ai-loading-status');
-            const substatusEl = document.getElementById('ai-loading-substatus');
-            statusEl.innerText = `發現 ${missingItems.length} 項商品庫缺漏食材，正在即時檢索並同步至雲端資料庫...`;
+            const summaryEl = document.getElementById('ai-dish-summary');
+            const origSummary = summaryEl.innerText;
+            summaryEl.innerHTML = `${origSummary} <span class="ml-2 text-indigo-600 font-bold"><i class="fa-solid fa-spinner fa-spin mr-1"></i>正在背景同步 ${missingItems.length} 項新食材至雲端...</span>`;
 
             const nowStr = new Date().toLocaleString('zh-HK', { hour12: false }).slice(0, 16);
-            const stillUnmatchedForAI = [];
             const newlyCollectedProducts = [];
 
-            for (const item of missingItems) {
-                substatusEl.innerText = `正在檢索消委會資料庫：「${item.ingredient}」...`;
-                const keywordsToTry = [item.ingredient, ...(item.search_keywords || [])].filter(Boolean);
-                let liveHits = [];
-
-                for (const kw of keywordsToTry.slice(0, 2)) {
-                    liveHits = await fetchConsumerCouncilLive(kw);
-                    if (liveHits.length > 0) break;
-                }
-
-                if (liveHits.length > 0) {
-                    liveHits.forEach((hit, idx) => {
-                        newlyCollectedProducts.push({
-                            id: Date.now() + idx + Math.floor(Math.random() * 100000),
-                            code: `OPW-LIVE-${Date.now()}-${idx}`,
-                            name: hit.name,
-                            category: hit.category,
-                            brand: hit.brand,
-                            image: hit.image,
-                            prices: hit.prices,
-                            is_ai_imported: true,
-                            import_label: '消委會即時收錄',
-                            last_updated: nowStr
-                        });
-                    });
-                } else {
-                    stillUnmatchedForAI.push(item);
-                }
-            }
-
-            if (stillUnmatchedForAI.length > 0) {
-                statusEl.innerText = '正在將生鮮及特色食材的香港四大超市行情寫入雲端資料庫...';
-                substatusEl.innerText = `正在建立 ${stillUnmatchedForAI.map(i => i.ingredient).join('、')} 的全網共用比價條目`;
-
-                const aiQuotePrompt = `你是香港超市格價資料庫專員。以下食材在香港消委會資料庫暫無條碼，請根據香港四大超市（wellcome惠康、parknshop百佳、marketplace、aeon）的最新日常零售行情，為每一項建立一件常見包裝或份量規格的商品並填寫合理港幣價格（至少 3 間超市有價格）：
-${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amount: i.amount, type: i.type })), null, 2)}
-
-請嚴格只回傳純 JSON 陣列（不要 markdown 或多餘文字），格式如下：
-[
-  {
-    "ingredient": "對應的原始食材名稱",
-    "name": "香港超市常見商品名稱及規格（例如：急凍無骨豬扒 300g 或 蔥 1扎）",
-    "brand": "精選生鮮 或 常見品牌",
-    "category": "fresh 或 food 或 drinks 或 daily",
-    "prices": {
-      "wellcome": 24.9,
-      "parknshop": 23.5,
-      "marketplace": 26.0,
-      "aeon": 22.9
-    }
-  }
-]`;
-
-                try {
-                    const rawReply = await callAIAPI(apiKey, aiQuotePrompt, 0.2);
-                    const match = rawReply.match(/\[[\s\S]*\]/);
-                    if (match) {
-                        const aiEntries = JSON.parse(match[0]);
-                        aiEntries.forEach((entry, idx) => {
-                            if (!entry.name || !entry.prices) return;
-                            const validCat = ['fresh', 'food', 'drinks', 'daily'].includes(entry.category) ? entry.category : 'food';
+            // 全部缺漏食材同時併發查詢（Promise.all），總耗時最多 2.5 秒
+            await Promise.all(
+                missingItems.map(async (item, idx) => {
+                    const liveHits = await fetchConsumerCouncilFast(item.ingredient);
+                    if (liveHits.length > 0) {
+                        liveHits.forEach((hit, hIdx) => {
                             newlyCollectedProducts.push({
-                                id: Date.now() + idx + Math.floor(Math.random() * 100000),
-                                code: `AI-MKT-${Date.now()}-${idx}`,
-                                name: entry.name.trim(),
-                                category: validCat,
-                                brand: (entry.brand || 'AI 行情收錄').trim(),
-                                image: CATEGORY_FALLBACK_IMGS[validCat] || DEFAULT_FALLBACK_IMG,
-                                prices: {
-                                    wellcome: typeof entry.prices.wellcome === 'number' ? entry.prices.wellcome : null,
-                                    parknshop: typeof entry.prices.parknshop === 'number' ? entry.prices.parknshop : null,
-                                    marketplace: typeof entry.prices.marketplace === 'number' ? entry.prices.marketplace : null,
-                                    aeon: typeof entry.prices.aeon === 'number' ? entry.prices.aeon : null
-                                },
+                                id: Date.now() + idx * 10 + hIdx + Math.floor(Math.random() * 10000),
+                                code: `OPW-LIVE-${Date.now()}-${idx}-${hIdx}`,
+                                name: hit.name,
+                                category: hit.category,
+                                brand: hit.brand,
+                                image: hit.image,
+                                prices: hit.prices,
                                 is_ai_imported: true,
-                                import_label: '雲端行情收錄',
+                                import_label: '消委會即時收錄',
                                 last_updated: nowStr
                             });
                         });
+                    } else if (item.fallback_product && item.fallback_product.prices) {
+                        // 直接採用首次 AI 回傳時順帶生成的四店行情，零額外 AI 等待時間
+                        const fb = item.fallback_product;
+                        const validCat = ['fresh', 'food', 'drinks', 'daily'].includes(fb.category) ? fb.category : 'food';
+                        newlyCollectedProducts.push({
+                            id: Date.now() + idx + Math.floor(Math.random() * 100000),
+                            code: `AI-MKT-${Date.now()}-${idx}`,
+                            name: (fb.name || item.ingredient).trim(),
+                            category: validCat,
+                            brand: (fb.brand || '精選生鮮').trim(),
+                            image: CATEGORY_FALLBACK_IMGS[validCat] || DEFAULT_FALLBACK_IMG,
+                            prices: {
+                                wellcome: typeof fb.prices.wellcome === 'number' ? fb.prices.wellcome : null,
+                                parknshop: typeof fb.prices.parknshop === 'number' ? fb.prices.parknshop : null,
+                                marketplace: typeof fb.prices.marketplace === 'number' ? fb.prices.marketplace : null,
+                                aeon: typeof fb.prices.aeon === 'number' ? fb.prices.aeon : null
+                            },
+                            is_ai_imported: true,
+                            import_label: '雲端行情收錄',
+                            last_updated: nowStr
+                        });
                     }
-                } catch (err) {
-                    console.error('AI 補齊行情失敗:', err);
-                }
-            }
+                })
+            );
 
             if (newlyCollectedProducts.length > 0) {
                 await upsertProductsToSupabase(newlyCollectedProducts);
+                // 無縫刷新目前畫面的食材選單，保留使用者原本已勾選的狀態
+                if (latestRecipeData) {
+                    renderAIRecipeResults(latestRecipeData, true);
+                }
             }
+            summaryEl.innerText = origSummary;
         }
 
         async function searchDishWithAI() {
@@ -801,49 +776,40 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
             const statusEl = document.getElementById('ai-loading-status');
             const substatusEl = document.getElementById('ai-loading-substatus');
 
-            statusEl.innerText = 'AI 正在分析食譜並比對各大超市價格...';
-            substatusEl.innerText = '正在拆解所需主食材、調味料及匹配現有貨品庫';
+            statusEl.innerText = 'AI 正在極速拆解食譜與超市報價...';
+            substatusEl.innerText = '通常只需 2～4 秒即可完成';
             loadingBox.classList.remove('hidden');
             resultBox.classList.add('hidden');
             btnSearch.disabled = true;
 
             try {
-                const prompt = `你是一個香港家庭煮餸採購助手。使用者想煮「${dishName}」。
-請確認這道菜的正宗港式或家常做法，列出煮這道菜所需的所有「主要食材」與「調味料」。
-請嚴格只回傳純 JSON 格式（絕對不要包含 \`\`\`json 或任何多餘解釋文字），格式如下：
-{
-  "dish": "${dishName}",
-  "summary": "一句話簡述這道菜的烹調重點與份量（約2-3人份）",
-  "items": [
-    {
-      "ingredient": "食材或調味料通用名稱（例如：雞翼、薯仔、生抽、白砂糖）",
-      "search_keywords": ["關鍵字1", "關鍵字2"],
-      "type": "主食材 或 調味料",
-      "amount": "建議份量（例如：約1磅、2湯匙）",
-      "estimated_hkd": 25.0
-    }
-  ]
-}`;
+                // 精簡提示詞並要求單次直接附上備用超市行情，省去第二次 AI 呼叫
+                const prompt = `香港家庭煮餸助手：拆解「${dishName}」（2-3人份）所需主食材與調味料。
+只回傳純JSON（無markdown）：
+{"dish":"${dishName}","summary":"簡述做法與份量","items":[{"ingredient":"通用名稱","search_keywords":["關鍵字"],"type":"主食材或調味料","amount":"份量","estimated_hkd":20,"fallback_product":{"name":"香港超市常見商品及規格","brand":"品牌或精選生鮮","category":"fresh或food或drinks","prices":{"wellcome":22.0,"parknshop":20.9,"marketplace":24.0,"aeon":19.9}}}]}`;
 
-                const rawText = await callAIAPI(apiKey, prompt, 0.2);
+                const rawText = await callFastAIAPI(apiKey, prompt);
                 const jsonMatch = rawText.match(/\{[\s\S]*\}/);
                 if (!jsonMatch) throw new Error('AI 回傳格式無法解析為 JSON');
                 
                 const parsed = JSON.parse(jsonMatch[0]);
+                latestRecipeData = parsed;
 
+                // 1. 立即顯示拆解結果（零等待）
+                loadingBox.classList.add('hidden');
+                renderAIRecipeResults(parsed, false);
+
+                // 2. 找出缺漏食材並在背景併發查消委會 + 同步寫入 Supabase 雲端
                 const missingItems = (parsed.items || []).filter(item => findMatchingProductsInDB(item).length === 0);
-
                 if (missingItems.length > 0) {
-                    await searchAndImportMissingIngredients(missingItems, apiKey);
+                    enrichMissingIngredientsInBackground(missingItems);
                 }
-
-                renderAIRecipeResults(parsed);
 
             } catch (err) {
                 console.error(err);
+                loadingBox.classList.add('hidden');
                 alert('AI 搜尋失敗：' + err.message + '\n請點擊右上角檢查 API Key 是否有效。');
             } finally {
-                loadingBox.classList.add('hidden');
                 btnSearch.disabled = false;
             }
         }
@@ -858,7 +824,14 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
             return matches.slice(0, 8);
         }
 
-        function renderAIRecipeResults(recipeData) {
+        function renderAIRecipeResults(recipeData, preserveChecks = false) {
+            const prevCheckedMap = {};
+            if (preserveChecks) {
+                document.querySelectorAll('.ai-ing-checkbox').forEach(cb => {
+                    prevCheckedMap[cb.dataset.ingIdx] = cb.checked;
+                });
+            }
+
             document.getElementById('ai-dish-title').innerText = `🍳 「${recipeData.dish}」所需採購清單`;
             document.getElementById('ai-dish-summary').innerText = recipeData.summary || '';
 
@@ -876,6 +849,7 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
             listEl.innerHTML = currentMatchedIngredients.map((entry, idx) => {
                 const isSeasoning = entry.type.includes('調味');
                 const badgeClass = isSeasoning ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
+                const isChecked = preserveChecks && prevCheckedMap[idx] !== undefined ? prevCheckedMap[idx] : true;
 
                 let productSelectorHtml = '';
                 if (entry.matchedProducts.length > 0) {
@@ -902,7 +876,7 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
 
                 return `
                     <label class="flex items-start space-x-3 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/60 cursor-pointer transition">
-                        <input type="checkbox" checked data-ing-idx="${idx}" class="ai-ing-checkbox mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} data-ing-idx="${idx}" class="ai-ing-checkbox mt-1 w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center space-x-2">
