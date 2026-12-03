@@ -352,13 +352,16 @@
     </div>
 
     <script>
-        // ==================== Supabase 雲端資料庫設定（請填入你的 Project URL 與 anon key） ====================
+        // ==================== 1. 請在這裡填入你的 Supabase 網址與公開金鑰 ====================
         const SUPABASE_URL = 'https://icgbxbxdkalondefmroh.supabase.co/rest/v1/';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljZ2J4Ynhka2Fsb25kZWZtcm9oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyOTcxNjMsImV4cCI6MjExMTg3MzE2M30.pBlFA6_CCo4FI0sj6CPZQwIVH6_bEaqIiiiOMKtwelc';
 
         let supabaseClient = null;
-        if (SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20 && window.supabase) {
-            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const cleanUrl = SUPABASE_URL.trim();
+        const cleanKey = SUPABASE_ANON_KEY.trim();
+
+        if (cleanUrl.startsWith('http') && cleanKey !== '' && cleanKey !== 'YOUR_SUPABASE_ANON_KEY' && window.supabase) {
+            supabaseClient = window.supabase.createClient(cleanUrl, cleanKey);
         }
 
         let baseProducts = [];
@@ -396,7 +399,6 @@
             else btn.classList.add('hidden');
         });
 
-        // ==================== API Key 登入狀態管理 ====================
         function toggleApiKeyModal() {
             const modal = document.getElementById('api-key-modal');
             modal.classList.toggle('hidden');
@@ -444,9 +446,14 @@
             toggleApiKeyModal();
         }
 
-        // ==================== 從 Supabase 雲端讀取與寫入商品 ====================
+        // ==================== Supabase 雲端讀寫與診斷 ====================
         async function fetchCloudProductsFromSupabase() {
-            if (!supabaseClient) return [];
+            const tagEl = document.getElementById('last-updated-tag');
+            if (!supabaseClient) {
+                if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-300 mr-1.5"></i> 雲端未填入金鑰`;
+                return [];
+            }
+
             try {
                 const { data, error } = await supabaseClient
                     .from('products')
@@ -454,12 +461,15 @@
                     .order('created_at', { ascending: false });
 
                 if (error) {
-                    console.warn('讀取 Supabase 雲端商品失敗：', error.message);
+                    console.error('Supabase 讀取錯誤：', error);
+                    if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-300 mr-1.5"></i> 雲端讀取失敗: ${error.message}`;
                     return [];
                 }
+
+                if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-200 mr-1.5"></i> 雲端已連線 (${data.length}筆共享)`;
                 return Array.isArray(data) ? data : [];
             } catch (e) {
-                console.warn('Supabase 連線異常：', e);
+                console.error('Supabase 連線異常：', e);
                 return [];
             }
         }
@@ -467,7 +477,6 @@
         async function upsertProductsToSupabase(newProductsList) {
             if (!newProductsList || newProductsList.length === 0) return;
 
-            // 先更新本地畫面，確保零延遲顯示
             newProductsList.forEach(item => {
                 const idx = cloudProducts.findIndex(p => p.name === item.name);
                 if (idx >= 0) cloudProducts[idx] = item;
@@ -475,32 +484,39 @@
             });
             syncCombinedProducts();
 
-            // 同步寫入 Supabase 雲端資料庫，供全網所有訪客共用
-            if (supabaseClient) {
-                try {
-                    const payload = newProductsList.map(p => ({
-                        id: p.id,
-                        code: p.code,
-                        name: p.name,
-                        category: p.category,
-                        brand: p.brand,
-                        image: p.image,
-                        prices: p.prices,
-                        is_ai_imported: true,
-                        import_label: p.import_label || '雲端新收錄',
-                        last_updated: p.last_updated
-                    }));
+            if (!supabaseClient) {
+                alert('提醒：你尚未在 index.html 填入正確的 SUPABASE_URL 與 SUPABASE_ANON_KEY，因此新商品目前僅暫存於本機畫面，尚未寫入雲端資料庫。');
+                return;
+            }
 
-                    const { error } = await supabaseClient
-                        .from('products')
-                        .upsert(payload, { onConflict: 'name' });
+            try {
+                const payload = newProductsList.map((p, i) => ({
+                    id: Number(p.id) || (Date.now() + i),
+                    code: p.code || `CLOUD-${Date.now()}-${i}`,
+                    name: String(p.name).trim(),
+                    category: p.category || 'food',
+                    brand: p.brand || '精選',
+                    image: p.image || DEFAULT_FALLBACK_IMG,
+                    prices: p.prices,
+                    is_ai_imported: true,
+                    import_label: p.import_label || '雲端新收錄',
+                    last_updated: p.last_updated || new Date().toLocaleDateString()
+                }));
 
-                    if (error) {
-                        console.error('寫入 Supabase 失敗：', error.message);
-                    }
-                } catch (e) {
-                    console.error('同步 Supabase 發生例外：', e);
+                const { error } = await supabaseClient
+                    .from('products')
+                    .upsert(payload, { onConflict: 'name' });
+
+                if (error) {
+                    console.error('寫入 Supabase 失敗：', error);
+                    alert(`寫入雲端資料庫失敗！\n錯誤原因：${error.message}\n\n請確認已在 Supabase SQL Editor 執行開放 RLS 寫入權限的指令。`);
+                } else {
+                    const tagEl = document.getElementById('last-updated-tag');
+                    if (tagEl) tagEl.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-200 mr-1.5"></i> 雲端已同步 (${cloudProducts.length}筆共享)`;
                 }
+            } catch (e) {
+                console.error('同步 Supabase 發生例外：', e);
+                alert('同步雲端資料庫時發生網路錯誤：' + e.message);
             }
         }
 
@@ -522,7 +538,6 @@
         }
 
         async function loadLatestPrices() {
-            // 併發讀取本地爬蟲基礎檔與 Supabase 雲端共用商品庫
             const [localResult, cloudResult] = await Promise.all([
                 fetch('./products.json?t=' + new Date().getTime())
                     .then(r => r.ok ? r.json() : [])
@@ -533,7 +548,6 @@
             if (Array.isArray(localResult) && localResult.length > 0) {
                 baseProducts = localResult;
                 const lastTime = localResult[0].last_updated || new Date().toLocaleDateString();
-                document.getElementById('last-updated-tag').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i> 更新於：${lastTime}`;
                 document.getElementById('mobile-updated-tag').innerText = `更新：${lastTime}`;
 
                 if (localResult[0].ai_daily_insight) {
@@ -547,6 +561,7 @@
         }
 
         function analyzeProductPrices(prices) {
+            if (!prices || typeof prices !== 'object') return { minPrice: 0, maxPrice: 0, diff: 0, bestStores: [], availableCount: 0 };
             const entries = Object.entries(prices).filter(([_, val]) => val !== null && val !== undefined && !isNaN(val));
             if (entries.length === 0) return { minPrice: 0, maxPrice: 0, diff: 0, bestStores: [], availableCount: 0 };
 
@@ -660,9 +675,7 @@
                         }
                     }
                     if (parsedList.length > 0) return parsedList.slice(0, 3);
-                } catch (e) {
-                    // 嘗試下一個代理
-                }
+                } catch (e) {}
             }
             return [];
         }
@@ -678,7 +691,6 @@
             const stillUnmatchedForAI = [];
             const newlyCollectedProducts = [];
 
-            // 第一步：向香港消委會「網上價格一覽通」即時搜尋
             for (const item of missingItems) {
                 substatusEl.innerText = `正在檢索消委會資料庫：「${item.ingredient}」...`;
                 const keywordsToTry = [item.ingredient, ...(item.search_keywords || [])].filter(Boolean);
@@ -709,7 +721,6 @@
                 }
             }
 
-            // 第二步：消委會未收錄的生鮮或特色食材，由 AI 生成香港四大超市行情並寫入雲端
             if (stillUnmatchedForAI.length > 0) {
                 statusEl.innerText = '正在將生鮮及特色食材的香港四大超市行情寫入雲端資料庫...';
                 substatusEl.innerText = `正在建立 ${stillUnmatchedForAI.map(i => i.ingredient).join('、')} 的全網共用比價條目`;
@@ -945,7 +956,6 @@ ${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amoun
             toggleCartModal();
         }
 
-        // ==================== 原有篩選、分頁與購物車功能 ====================
         function handleSearchInput() {
             const val = document.getElementById('search-input').value;
             const clearBtn = document.getElementById('clear-search-btn');
