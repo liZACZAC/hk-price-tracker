@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>香港跨超市與日用品格價神器 | AI 煮餸買餸格價</title>
+    <title>FYWdeliver | AI 煮餸買餸格價</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -31,8 +31,7 @@
                     <i class="fa-solid fa-tags"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg sm:text-xl tracking-wide">香港跨超市格價神器</h1>
-                    <p class="text-xs text-emerald-100 hidden sm:block">惠康 • 百佳 • Market Place • AEON 每日格價</p>
+                    <h1 class="font-bold text-xl sm:text-2xl tracking-wide">FYWdeliver</h1>
                 </div>
             </div>
 
@@ -41,10 +40,10 @@
                     <i class="fa-regular fa-clock mr-1.5"></i> 更新中...
                 </span>
 
-                <!-- AI 煮餸助手按鈕 -->
-                <button onclick="toggleRecipeModal()" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-bold px-3.5 py-2 rounded-lg shadow transition flex items-center space-x-1.5 text-sm">
-                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-                    <span>AI 煮餸格價</span>
+                <!-- API Key 登入狀態按鈕 -->
+                <button id="btn-api-login-status" onclick="toggleApiKeyModal()" class="bg-emerald-800/80 hover:bg-emerald-900 border border-emerald-500/50 text-white font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center space-x-1.5 text-xs sm:text-sm">
+                    <i id="api-status-icon" class="fa-solid fa-key text-amber-300"></i>
+                    <span id="api-status-text">API 登入</span>
                 </button>
                 
                 <!-- 購物車試算按鈕 -->
@@ -77,7 +76,10 @@
                 </div>
                 <div>
                     <p class="text-sm text-slate-500">監測商品總數</p>
-                    <p id="stat-total-items" class="text-2xl font-black text-slate-800">--</p>
+                    <div class="flex items-baseline space-x-2">
+                        <p id="stat-total-items" class="text-2xl font-black text-slate-800">--</p>
+                        <span id="stat-ai-imported-badge" class="hidden text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full"></span>
+                    </div>
                 </div>
             </div>
             
@@ -103,6 +105,83 @@
         </div>
     </section>
 
+    <!-- ==================== 主頁面直達：AI 煮餸食材搜尋與格價區 ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+        <div class="bg-white rounded-2xl w-full shadow-sm border border-indigo-100 overflow-hidden">
+            <!-- 區塊標題 -->
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-indigo-600 to-purple-700 text-white flex justify-between items-center">
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xl"></i>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold">AI 煮餸食材拆解與超市格價</h2>
+                        <p class="text-xs text-indigo-100">輸入想煮的菜式，AI 自動拆解食材；若商品庫缺貨將即時聯網檢索消委會及超市行情並自動匯入系統</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- 菜式輸入框與快捷標籤 -->
+                <div class="space-y-2.5">
+                    <label class="block text-sm font-bold text-slate-700">你想煮什麼菜式？（AI 將即時分析食譜並自動補齊缺漏商品報價）</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="dish-name-input" placeholder="例如：薯仔炆雞翼、番茄炒蛋、洋蔥豬扒、麻婆豆腐..." 
+                            onkeydown="if(event.key==='Enter') searchDishWithAI()"
+                            class="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                        <button id="btn-ai-search" onclick="searchDishWithAI()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm whitespace-nowrap">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>AI 搜尋食材</span>
+                        </button>
+                    </div>
+                    <!-- 快捷範例 -->
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                        <span class="text-slate-400">熱門試算：</span>
+                        <button onclick="quickFillDish('薯仔炆雞翼')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">薯仔炆雞翼</button>
+                        <button onclick="quickFillDish('番茄炒蛋')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">番茄炒蛋</button>
+                        <button onclick="quickFillDish('洋蔥豬扒')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">洋蔥豬扒</button>
+                        <button onclick="quickFillDish('麻婆豆腐')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">麻婆豆腐</button>
+                    </div>
+                </div>
+
+                <!-- AI 載入動畫 -->
+                <div id="ai-loading-box" class="hidden py-8 text-center space-y-3">
+                    <i class="fa-solid fa-circle-notch fa-spin text-3xl text-indigo-600"></i>
+                    <p id="ai-loading-status" class="text-sm font-bold text-slate-700">AI 正在分析食譜並比對各大超市價格...</p>
+                    <p id="ai-loading-substatus" class="text-xs text-slate-400">正在拆解所需主食材、調味料及匹配現有貨品庫</p>
+                </div>
+
+                <!-- AI 搜尋結果與複選框清單 -->
+                <div id="ai-result-container" class="hidden space-y-4 border-t border-slate-100 pt-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base" id="ai-dish-title"></h3>
+                            <p class="text-xs text-slate-500" id="ai-dish-summary"></p>
+                        </div>
+                        <div class="flex space-x-2 text-xs">
+                            <button onclick="toggleAllIngredients(true)" class="text-indigo-600 hover:underline font-medium">全選</button>
+                            <span class="text-slate-300">|</span>
+                            <button onclick="toggleAllIngredients(false)" class="text-slate-500 hover:underline">取消全選</button>
+                        </div>
+                    </div>
+
+                    <!-- 食材與調味料複選列表 -->
+                    <div id="ai-ingredients-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
+
+                    <!-- 底部一鍵加入購物車按鈕 -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <p class="text-xs text-slate-500">
+                            <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>
+                            新檢索的缺漏食材已自動匯入下方商品系統，請取消勾選家中已有調味料後加入購物車
+                        </p>
+                        <button onclick="addSelectedIngredientsToCart()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>將已選食材加入購物車格價</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 搜尋與篩選控制列 -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-4">
@@ -119,7 +198,7 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="sort-select" onchange="resetAndFilter()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="default">預設排序</option>
+                        <option value="default">預設排序（最新匯入優先）</option>
                         <option value="saving-desc">價差最多：由高至低</option>
                         <option value="price-asc">最低價：由低至高</option>
                     </select>
@@ -138,6 +217,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-slate-100">
                 <div class="flex flex-wrap gap-2" id="category-filters">
                     <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition">全部商品</button>
+                    <button onclick="setCategory('ai-added')" data-cat="ai-added" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>聯網新收錄</button>
                     <button onclick="setCategory('food')" data-cat="food" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">食品與糧油</button>
                     <button onclick="setCategory('drinks')" data-cat="drinks" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">飲料與乳品</button>
                     <button onclick="setCategory('fresh')" data-cat="fresh" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">生鮮蔬果</button>
@@ -155,6 +235,9 @@
     <!-- 篩選結果計數提示 -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex justify-between items-center text-xs text-slate-500">
         <span id="filter-result-count">正在計算商品數量...</span>
+        <button id="btn-clear-ai-products" onclick="clearAIImportedProducts()" class="hidden text-indigo-600 hover:underline">
+            <i class="fa-solid fa-rotate-left mr-1"></i>清除聯網匯入商品
+        </button>
         <span class="md:hidden" id="mobile-updated-tag"></span>
     </div>
 
@@ -199,92 +282,37 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <!-- ==================== OpenRouter AI 煮餸食材搜尋與格價彈窗 ==================== -->
-    <div id="recipe-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-            <!-- 彈窗標題 -->
-            <div class="p-5 bg-gradient-to-r from-indigo-600 to-purple-700 text-white flex justify-between items-center">
+    <!-- ==================== API Key 登入彈窗 ==================== -->
+    <div id="api-key-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="p-5 bg-slate-800 text-white flex justify-between items-center">
                 <div class="flex items-center space-x-2.5">
-                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xl"></i>
-                    <div>
-                        <h2 class="text-lg font-bold">OpenRouter AI 煮餸食材拆解與超市格價</h2>
-                        <p class="text-xs text-indigo-100">輸入想煮的菜式，AI 即時聯網搜出所需食材並配對最抵超市</p>
-                    </div>
+                    <i class="fa-solid fa-key text-amber-400 text-lg"></i>
+                    <h2 class="text-base sm:text-lg font-bold">AI 金鑰登入</h2>
                 </div>
-                <button onclick="toggleRecipeModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
+                <button onclick="toggleApiKeyModal()" class="text-white/80 hover:text-white text-2xl leading-none">&times;</button>
             </div>
 
-            <div class="p-6 overflow-y-auto flex-1 space-y-5">
-                <!-- OpenRouter API Key 設定區 -->
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-slate-700"><i class="fa-solid fa-key text-indigo-500 mr-1"></i> OpenRouter API Key（僅儲存於你的瀏覽器本地）</span>
-                        <span class="text-emerald-600 font-medium"><i class="fa-solid fa-circle-check mr-1"></i>香港免翻牆直連</span>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="password" id="openrouter-api-key-input" placeholder="貼上 sk-or-v1-... API Key" 
-                            class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <button onclick="saveOpenRouterKey()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-lg transition">儲存</button>
-                    </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-500">金鑰僅儲存於你的瀏覽器本地端</span>
+                    <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>香港免翻牆直連</span>
                 </div>
 
-                <!-- 菜式輸入框與快捷標籤 -->
-                <div class="space-y-2.5">
-                    <label class="block text-sm font-bold text-slate-700">你想煮什麼菜式？（AI 將即時上網搜尋正宗食譜與食材）</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="dish-name-input" placeholder="例如：薯仔炆雞翼、番茄炒蛋、洋蔥豬扒、麻婆豆腐..." 
-                            onkeydown="if(event.key==='Enter') searchDishWithAI()"
-                            class="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
-                        <button id="btn-ai-search" onclick="searchDishWithAI()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center space-x-2 text-sm whitespace-nowrap">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                            <span>AI 搜尋食材</span>
-                        </button>
-                    </div>
-                    <!-- 快捷範例 -->
-                    <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                        <span class="text-slate-400">熱門試算：</span>
-                        <button onclick="quickFillDish('薯仔炆雞翼')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">薯仔炆雞翼</button>
-                        <button onclick="quickFillDish('番茄炒蛋')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">番茄炒蛋</button>
-                        <button onclick="quickFillDish('洋蔥豬扒')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">洋蔥豬扒</button>
-                        <button onclick="quickFillDish('西蘭花炒牛肉')" class="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-full transition">西蘭花炒牛肉</button>
-                    </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700">輸入 API Key</label>
+                    <input type="password" id="openrouter-api-key-input" placeholder="sk-..." 
+                        onkeydown="if(event.key==='Enter') saveOpenRouterKey()"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
                 </div>
 
-                <!-- AI 載入動畫 -->
-                <div id="ai-loading-box" class="hidden py-10 text-center space-y-3">
-                    <i class="fa-solid fa-circle-notch fa-spin text-3xl text-indigo-600"></i>
-                    <p class="text-sm font-bold text-slate-700">OpenRouter AI 正在聯網搜尋食譜並比對四大超市價格...</p>
-                    <p class="text-xs text-slate-400">正在分析所需主食材、調味料及匹配現有貨品庫</p>
-                </div>
-
-                <!-- AI 搜尋結果與複選框清單 -->
-                <div id="ai-result-container" class="hidden space-y-4 border-t border-slate-100 pt-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-bold text-slate-800 text-base" id="ai-dish-title"></h3>
-                            <p class="text-xs text-slate-500" id="ai-dish-summary"></p>
-                        </div>
-                        <div class="flex space-x-2 text-xs">
-                            <button onclick="toggleAllIngredients(true)" class="text-indigo-600 hover:underline font-medium">全選</button>
-                            <span class="text-slate-300">|</span>
-                            <button onclick="toggleAllIngredients(false)" class="text-slate-500 hover:underline">取消全選</button>
-                        </div>
-                    </div>
-
-                    <!-- 食材與調味料複選列表 -->
-                    <div id="ai-ingredients-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
-
-                    <!-- 底部一鍵加入購物車按鈕 -->
-                    <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <p class="text-xs text-slate-500">
-                            <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i>
-                            請取消勾選家中已有的調味料，再加入購物車比價
-                        </p>
-                        <button onclick="addSelectedIngredientsToCart()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition flex items-center justify-center space-x-2 text-sm">
-                            <i class="fa-solid fa-cart-plus"></i>
-                            <span>將已選食材加入購物車格價</span>
-                        </button>
-                    </div>
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button id="btn-logout-api" onclick="clearOpenRouterKey()" class="hidden px-4 py-2.5 text-red-600 hover:bg-red-50 font-bold rounded-xl text-xs transition">
+                        登出並清除金鑰
+                    </button>
+                    <button onclick="saveOpenRouterKey()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition text-sm">
+                        確認儲存並登入
+                    </button>
                 </div>
             </div>
         </div>
@@ -326,6 +354,8 @@
     </div>
 
     <script>
+        let baseProducts = [];
+        let aiImportedProducts = [];
         let products = [];
         let filteredList = [];
         let visibleCount = 24;
@@ -337,11 +367,20 @@
         let currentView = 'grid';
         let currentMatchedIngredients = [];
 
+        const AI_PRODUCTS_STORAGE_KEY = 'fyw_ai_imported_products_v2';
+
         const STORE_NAMES = {
             wellcome: '惠康',
             parknshop: '百佳',
             marketplace: 'Market Place',
             aeon: 'AEON'
+        };
+
+        const CATEGORY_FALLBACK_IMGS = {
+            fresh: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80',
+            food: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80',
+            drinks: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80',
+            daily: 'https://images.unsplash.com/photo-1584556812952-905ffd0c611a?w=400&q=80'
         };
 
         const DEFAULT_FALLBACK_IMG = 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80';
@@ -352,31 +391,101 @@
             else btn.classList.add('hidden');
         });
 
-        function initOpenRouterKey() {
+        // ==================== API Key 登入狀態管理 ====================
+        function toggleApiKeyModal() {
+            const modal = document.getElementById('api-key-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('openrouter-api-key-input').focus();
+            }
+        }
+
+        function updateApiKeyStatusUI() {
             const savedKey = localStorage.getItem('hk_price_openrouter_key');
+            const btn = document.getElementById('btn-api-login-status');
+            const icon = document.getElementById('api-status-icon');
+            const text = document.getElementById('api-status-text');
+            const logoutBtn = document.getElementById('btn-logout-api');
+
             if (savedKey) {
                 document.getElementById('openrouter-api-key-input').value = savedKey;
+                btn.className = 'bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center space-x-1.5 text-xs sm:text-sm';
+                icon.className = 'fa-solid fa-circle-check text-emerald-200';
+                text.innerText = 'API 已連線';
+                logoutBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('openrouter-api-key-input').value = '';
+                btn.className = 'bg-emerald-800/80 hover:bg-emerald-900 border border-emerald-500/50 text-white font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center space-x-1.5 text-xs sm:text-sm';
+                icon.className = 'fa-solid fa-key text-amber-300';
+                text.innerText = 'API 登入';
+                logoutBtn.classList.add('hidden');
             }
         }
 
         function saveOpenRouterKey() {
             const val = document.getElementById('openrouter-api-key-input').value.trim();
             if (!val) {
-                alert('請輸入有效的 OpenRouter API Key');
+                alert('請輸入有效的 API Key');
                 return;
             }
             localStorage.setItem('hk_price_openrouter_key', val);
-            alert('OpenRouter API Key 已安全儲存在你的瀏覽器中！');
+            updateApiKeyStatusUI();
+            toggleApiKeyModal();
+        }
+
+        function clearOpenRouterKey() {
+            localStorage.removeItem('hk_price_openrouter_key');
+            updateApiKeyStatusUI();
+            toggleApiKeyModal();
+        }
+
+        // ==================== 載入並合併商品庫 ====================
+        function loadAIImportedProductsFromStorage() {
+            try {
+                const raw = localStorage.getItem(AI_PRODUCTS_STORAGE_KEY);
+                aiImportedProducts = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                aiImportedProducts = [];
+            }
+        }
+
+        function saveAIImportedProductsToStorage() {
+            localStorage.setItem(AI_PRODUCTS_STORAGE_KEY, JSON.stringify(aiImportedProducts));
+            syncCombinedProducts();
+        }
+
+        function syncCombinedProducts() {
+            products = [...aiImportedProducts, ...baseProducts];
+            updateSummaryStats();
+            resetAndFilter();
+
+            const clearBtn = document.getElementById('btn-clear-ai-products');
+            const badge = document.getElementById('stat-ai-imported-badge');
+            if (aiImportedProducts.length > 0) {
+                clearBtn.classList.remove('hidden');
+                badge.classList.remove('hidden');
+                badge.innerText = `+${aiImportedProducts.length} 聯網收錄`;
+            } else {
+                clearBtn.classList.add('hidden');
+                badge.classList.add('hidden');
+            }
+        }
+
+        function clearAIImportedProducts() {
+            if (!confirm('確定要清除所有由聯網自動匯入的商品嗎？')) return;
+            aiImportedProducts = [];
+            saveAIImportedProductsToStorage();
         }
 
         async function loadLatestPrices() {
+            loadAIImportedProductsFromStorage();
             try {
                 const response = await fetch('./products.json?t=' + new Date().getTime());
                 if (!response.ok) throw new Error('HTTP error ' + response.status);
                 const data = await response.json();
                 
                 if (Array.isArray(data) && data.length > 0) {
-                    products = data;
+                    baseProducts = data;
                     const lastTime = data[0].last_updated || new Date().toLocaleDateString();
                     document.getElementById('last-updated-tag').innerHTML = `<i class="fa-regular fa-clock mr-1.5"></i> 更新於：${lastTime}`;
                     document.getElementById('mobile-updated-tag').innerText = `更新：${lastTime}`;
@@ -390,8 +499,7 @@
                 console.warn('讀取 products.json 失敗：', error);
             }
 
-            updateSummaryStats();
-            resetAndFilter();
+            syncCombinedProducts();
         }
 
         function analyzeProductPrices(prices) {
@@ -426,23 +534,210 @@
             document.getElementById('stat-cheapest-store').innerText = topStoreEntry ? `${STORE_NAMES[topStoreEntry[0]]} (${topStoreEntry[1]}項)` : '--';
         }
 
-        // ==================== OpenRouter AI 煮餸食譜與食材配對 ====================
-        function toggleRecipeModal() {
-            document.getElementById('recipe-modal').classList.toggle('hidden');
-        }
-
+        // ==================== AI 煮餸食譜拆解 + 消委會即時API + AI行情自動補齊 ====================
         function quickFillDish(dishName) {
             document.getElementById('dish-name-input').value = dishName;
             searchDishWithAI();
         }
 
+        async function callAIAPI(apiKey, prompt, temperature = 0.2) {
+            const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json',
+                    'HTTP-Referer': window.location.href,
+                    'X-Title': 'FYWdeliver'
+                },
+                body: JSON.stringify({
+                    model: 'openrouter/free',
+                    messages: [{ role: 'user', content: prompt }],
+                    temperature: temperature
+                })
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(errData.error?.message || `HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+            let rawText = data.choices?.[0]?.message?.content || '';
+            return rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+        }
+
+        function parseOPWPrice(storeObj) {
+            if (!storeObj || typeof storeObj !== 'object' || !storeObj.Price) return null;
+            const val = parseFloat(String(storeObj.Price).replace(/,/g, '').trim());
+            return !isNaN(val) && val > 0 ? val : null;
+        }
+
+        // 透過免費 CORS Proxy 直連香港消委會「網上價格一覽通」即時搜尋
+        async function fetchConsumerCouncilLive(keyword) {
+            const encodedKw = encodeURIComponent(keyword);
+            const targetUrl = `https://online-price-watch.consumer.org.hk/opw/getPriceList/keyword/${encodedKw}?start=0&length=10&order=asc&sortby=index`;
+            const proxies = [
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+            ];
+
+            for (const proxyUrl of proxies) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 7000);
+                    const res = await fetch(proxyUrl, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) continue;
+
+                    const json = await res.json();
+                    const items = json.data || [];
+                    const parsedList = [];
+
+                    for (const item of items) {
+                        const storesData = item.data || {};
+                        const prices = {
+                            wellcome: parseOPWPrice(storesData.WELLCOME),
+                            parknshop: parseOPWPrice(storesData.PARKNSHOP),
+                            marketplace: parseOPWPrice(storesData.MARKETPLACE),
+                            aeon: parseOPWPrice(storesData.AEON)
+                        };
+                        if (Object.values(prices).some(v => v !== null)) {
+                            const cover = (item.cover || '').trim();
+                            const imgUrl = cover
+                                ? (cover.startsWith('http') ? cover : `https://online-price-watch.consumer.org.hk/opw/img/product/${cover}`)
+                                : CATEGORY_FALLBACK_IMGS.food;
+                            parsedList.push({
+                                name: (item.name || keyword).trim(),
+                                brand: (item.brand || '消委會實時').trim(),
+                                category: 'food',
+                                image: imgUrl,
+                                prices: prices,
+                                source_tag: '消委會即時收錄'
+                            });
+                        }
+                    }
+                    if (parsedList.length > 0) return parsedList.slice(0, 3);
+                } catch (e) {
+                    // 嘗試下一個代理
+                }
+            }
+            return [];
+        }
+
+        // 針對商品庫沒有的缺漏食材：先查消委會即時API，若無則由AI根據香港超市行情生成四店報價，100%匯入系統
+        async function searchAndImportMissingIngredients(missingItems, apiKey) {
+            if (!missingItems || missingItems.length === 0) return;
+
+            const statusEl = document.getElementById('ai-loading-status');
+            const substatusEl = document.getElementById('ai-loading-substatus');
+            statusEl.innerText = `發現 ${missingItems.length} 項商品庫缺漏食材，正在即時檢索消委會及超市行情...`;
+
+            const nowStr = new Date().toLocaleString('zh-HK', { hour12: false }).slice(0, 16);
+            const stillUnmatchedForAI = [];
+
+            // 第一步：先向香港消委會「網上價格一覽通」即時搜尋
+            for (const item of missingItems) {
+                substatusEl.innerText = `正在檢索消委會資料庫：「${item.ingredient}」...`;
+                const keywordsToTry = [item.ingredient, ...(item.search_keywords || [])].filter(Boolean);
+                let liveHits = [];
+
+                for (const kw of keywordsToTry.slice(0, 2)) {
+                    liveHits = await fetchConsumerCouncilLive(kw);
+                    if (liveHits.length > 0) break;
+                }
+
+                if (liveHits.length > 0) {
+                    liveHits.forEach((hit, idx) => {
+                        const newProd = {
+                            id: Date.now() + idx + Math.floor(Math.random() * 10000),
+                            code: `OPW-LIVE-${Date.now()}-${idx}`,
+                            name: hit.name,
+                            category: hit.category,
+                            brand: hit.brand,
+                            image: hit.image,
+                            prices: hit.prices,
+                            is_ai_imported: true,
+                            import_label: '消委會即時收錄',
+                            last_updated: nowStr
+                        };
+                        if (!aiImportedProducts.some(p => p.name === newProd.name)) {
+                            aiImportedProducts.unshift(newProd);
+                        }
+                    });
+                } else {
+                    stillUnmatchedForAI.push(item);
+                }
+            }
+
+            // 第二步：若消委會資料庫也沒有（例如新鮮食材/特殊醬料），由 AI 根據香港四大超市最新市價生成標準化商品並匯入
+            if (stillUnmatchedForAI.length > 0) {
+                statusEl.innerText = '正在將生鮮及特色食材的香港四大超市行情匯入商品系統...';
+                substatusEl.innerText = `正在生成 ${stillUnmatchedForAI.map(i => i.ingredient).join('、')} 的四店比價條目`;
+
+                const aiQuotePrompt = `你是香港超市格價資料庫專員。以下食材在香港消委會資料庫暫無條碼，請根據香港四大超市（wellcome惠康、parknshop百佳、marketplace、aeon）的最新日常零售行情，為每一項建立一件常見包裝或份量規格的商品並填寫合理港幣價格（至少 3 間超市有價格）：
+${JSON.stringify(stillUnmatchedForAI.map(i => ({ ingredient: i.ingredient, amount: i.amount, type: i.type })), null, 2)}
+
+請嚴格只回傳純 JSON 陣列（不要 markdown 或多餘文字），格式如下：
+[
+  {
+    "ingredient": "對應的原始食材名稱",
+    "name": "香港超市常見商品名稱及規格（例如：急凍無骨豬扒 300g 或 蔥 1扎）",
+    "brand": "精選生鮮 或 常見品牌",
+    "category": "fresh 或 food 或 drinks 或 daily",
+    "prices": {
+      "wellcome": 24.9,
+      "parknshop": 23.5,
+      "marketplace": 26.0,
+      "aeon": 22.9
+    }
+  }
+]`;
+
+                try {
+                    const rawReply = await callAIAPI(apiKey, aiQuotePrompt, 0.2);
+                    const match = rawReply.match(/\[[\s\S]*\]/);
+                    if (match) {
+                        const aiEntries = JSON.parse(match[0]);
+                        aiEntries.forEach((entry, idx) => {
+                            if (!entry.name || !entry.prices) return;
+                            const validCat = ['fresh', 'food', 'drinks', 'daily'].includes(entry.category) ? entry.category : 'food';
+                            const newProd = {
+                                id: Date.now() + idx + Math.floor(Math.random() * 10000),
+                                code: `AI-MKT-${Date.now()}-${idx}`,
+                                name: entry.name.trim(),
+                                category: validCat,
+                                brand: (entry.brand || 'AI 行情收錄').trim(),
+                                image: CATEGORY_FALLBACK_IMGS[validCat] || DEFAULT_FALLBACK_IMG,
+                                prices: {
+                                    wellcome: typeof entry.prices.wellcome === 'number' ? entry.prices.wellcome : null,
+                                    parknshop: typeof entry.prices.parknshop === 'number' ? entry.prices.parknshop : null,
+                                    marketplace: typeof entry.prices.marketplace === 'number' ? entry.prices.marketplace : null,
+                                    aeon: typeof entry.prices.aeon === 'number' ? entry.prices.aeon : null
+                                },
+                                is_ai_imported: true,
+                                import_label: 'AI 行情收錄',
+                                last_updated: nowStr
+                            };
+                            if (!aiImportedProducts.some(p => p.name === newProd.name)) {
+                                aiImportedProducts.unshift(newProd);
+                            }
+                        });
+                    }
+                } catch (err) {
+                    console.error('AI 補齊行情失敗:', err);
+                }
+            }
+
+            saveAIImportedProductsToStorage();
+        }
+
         async function searchDishWithAI() {
-            const apiKey = document.getElementById('openrouter-api-key-input').value.trim() || localStorage.getItem('hk_price_openrouter_key');
+            const apiKey = localStorage.getItem('hk_price_openrouter_key') || document.getElementById('openrouter-api-key-input').value.trim();
             const dishName = document.getElementById('dish-name-input').value.trim();
 
             if (!apiKey) {
-                alert('請先在上方輸入你的 OpenRouter API Key！');
-                document.getElementById('openrouter-api-key-input').focus();
+                alert('請先登入你的 API Key！');
+                toggleApiKeyModal();
                 return;
             }
             if (!dishName) {
@@ -450,19 +745,21 @@
                 return;
             }
 
-            localStorage.setItem('hk_price_openrouter_key', apiKey);
-
             const loadingBox = document.getElementById('ai-loading-box');
             const resultBox = document.getElementById('ai-result-container');
             const btnSearch = document.getElementById('btn-ai-search');
+            const statusEl = document.getElementById('ai-loading-status');
+            const substatusEl = document.getElementById('ai-loading-substatus');
 
+            statusEl.innerText = 'AI 正在分析食譜並比對各大超市價格...';
+            substatusEl.innerText = '正在拆解所需主食材、調味料及匹配現有貨品庫';
             loadingBox.classList.remove('hidden');
             resultBox.classList.add('hidden');
             btnSearch.disabled = true;
 
             try {
                 const prompt = `你是一個香港家庭煮餸採購助手。使用者想煮「${dishName}」。
-請透過網上搜尋確認這道菜的正宗港式或家常做法，列出煮這道菜所需的所有「主要食材」與「調味料」。
+請確認這道菜的正宗港式或家常做法，列出煮這道菜所需的所有「主要食材」與「調味料」。
 請嚴格只回傳純 JSON 格式（絕對不要包含 \`\`\`json 或任何多餘解釋文字），格式如下：
 {
   "dish": "${dishName}",
@@ -478,39 +775,26 @@
   ]
 }`;
 
-                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${apiKey}`,
-                        'Content-Type': 'application/json',
-                        'HTTP-Referer': window.location.href,
-                        'X-Title': 'HK Supermarket Price Tracker'
-                    },
-                    body: JSON.stringify({
-                        model: 'openrouter/free',
-                        messages: [{ role: 'user', content: prompt }],
-                        temperature: 0.2
-                    })
-                });
-
-                if (!response.ok) {
-                    const errData = await response.json();
-                    throw new Error(errData.error?.message || `HTTP ${response.status}`);
-                }
-
-                const data = await response.json();
-                let rawText = data.choices?.[0]?.message?.content || '';
-                rawText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-                
+                const rawText = await callAIAPI(apiKey, prompt, 0.2);
                 const jsonMatch = rawText.match(/\{[\s\S]*\}/);
                 if (!jsonMatch) throw new Error('AI 回傳格式無法解析為 JSON');
                 
                 const parsed = JSON.parse(jsonMatch[0]);
+
+                // 檢查哪些食材在現有商品庫中找不到
+                const missingItems = (parsed.items || []).filter(item => findMatchingProductsInDB(item).length === 0);
+
+                // 如果有商品庫沒有的食材，自動執行三層補齊並匯入網站商品系統
+                if (missingItems.length > 0) {
+                    await searchAndImportMissingIngredients(missingItems, apiKey);
+                }
+
+                // 重新渲染（此時所有缺漏食材都已匯入 products 並能直接匹配下拉選單）
                 renderAIRecipeResults(parsed);
 
             } catch (err) {
                 console.error(err);
-                alert('OpenRouter AI 搜尋失敗：' + err.message + '\n請確認 API Key 是否有效或帳戶有餘額。');
+                alert('AI 搜尋失敗：' + err.message + '\n請點擊右上角檢查 API Key 是否有效。');
             } finally {
                 loadingBox.classList.add('hidden');
                 btnSearch.disabled = false;
@@ -548,21 +832,23 @@
 
                 let productSelectorHtml = '';
                 if (entry.matchedProducts.length > 0) {
+                    const isNewlyImported = entry.matchedProducts[0].is_ai_imported;
                     const optionsHtml = entry.matchedProducts.map(mp => {
                         const { minPrice, bestStores } = analyzeProductPrices(mp.prices);
                         const bestStoreLabel = bestStores.map(s => STORE_NAMES[s]).join('/');
-                        return `<option value="${mp.id}">${mp.name} (最抵 $${minPrice.toFixed(1)} @${bestStoreLabel})</option>`;
+                        const tagPrefix = mp.is_ai_imported ? `[${mp.import_label || '新收錄'}] ` : '';
+                        return `<option value="${mp.id}">${tagPrefix}${mp.name} (最抵 $${minPrice.toFixed(1)} @${bestStoreLabel})</option>`;
                     }).join('');
 
                     productSelectorHtml = `
-                        <select onchange="updateMatchedProductSelection(${idx}, this.value)" class="mt-1.5 w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        <select onchange="updateMatchedProductSelection(${idx}, this.value)" class="mt-1.5 w-full text-xs bg-white border ${isNewlyImported ? 'border-indigo-300 bg-indigo-50/40' : 'border-slate-300'} rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                             ${optionsHtml}
                         </select>
                     `;
                 } else {
                     productSelectorHtml = `
-                        <div class="mt-1 text-xs text-slate-400 flex items-center justify-between">
-                            <span><i class="fa-solid fa-robot mr-1"></i> 超市庫暫無精確條碼，AI 估算香港市價：約 <strong>HK$${(entry.estimated_hkd || 15).toFixed(1)}</strong></span>
+                        <div class="mt-1 text-xs text-slate-500 flex items-center justify-between">
+                            <span><i class="fa-solid fa-tag text-indigo-500 mr-1"></i> 參考市價：約 <strong>HK$${(entry.estimated_hkd || 15).toFixed(1)}</strong></span>
                         </div>
                     `;
                 }
@@ -613,14 +899,13 @@
                     const est = entry.estimated_hkd || 15.0;
                     cart.push({
                         id: Date.now() + idx,
-                        name: `[AI估算] ${entry.ingredient} (${entry.amount || '1份'})`,
+                        name: `${entry.ingredient} (${entry.amount || '1份'})`,
                         prices: { wellcome: est, parknshop: est, marketplace: est, aeon: est }
                     });
                 }
             });
 
             updateCartUI();
-            toggleRecipeModal();
             toggleCartModal();
         }
 
@@ -646,6 +931,8 @@
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.dataset.cat === cat) {
                     btn.className = 'cat-btn active px-3.5 py-1.5 rounded-full text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+                } else if (btn.dataset.cat === 'ai-added') {
+                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition';
                 } else {
                     btn.className = 'cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
                 }
@@ -689,7 +976,9 @@
             const comparableOnly = document.getElementById('filter-comparable-only').checked;
 
             filteredList = products.filter(p => {
-                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchCat = currentCategory === 'all' 
+                    || (currentCategory === 'ai-added' && p.is_ai_imported)
+                    || p.category === currentCategory;
                 const matchKw = !keyword || p.name.toLowerCase().includes(keyword) || (p.brand && p.brand.toLowerCase().includes(keyword));
                 if (!matchCat || !matchKw) return false;
 
@@ -742,13 +1031,11 @@
                 const priceRows = Object.entries(STORE_NAMES).map(([key, label]) => {
                     const price = p.prices[key];
                     const isBest = bestStores.includes(key) && price !== null;
-                    const isEstimated = p.estimated_stores && p.estimated_stores.includes(key);
                     return `
                         <div class="flex justify-between items-center py-1.5 px-2.5 rounded-lg ${isBest ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold' : 'text-slate-600'}">
                             <span class="text-xs flex items-center">
                                 ${label}
                                 ${isBest ? `<span class="ml-1.5 px-1.5 py-0.2 bg-emerald-600 text-white text-[10px] rounded">${availableCount > 1 ? '最抵' : '有售'}</span>` : ''}
-                                ${isEstimated ? `<span class="ml-1 px-1 py-0.2 bg-indigo-100 text-indigo-700 text-[9px] rounded" title="消委會無數據，由AI根據市場行情估算">AI估價</span>` : ''}
                             </span>
                             <span class="text-sm ${isBest ? 'text-emerald-700 font-black' : ''}">
                                 ${price !== null && price !== undefined ? `HK$${price.toFixed(1)}` : '<span class="text-slate-300 text-xs">無資料</span>'}
@@ -758,9 +1045,10 @@
                 }).join('');
 
                 return `
-                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-100 overflow-hidden flex flex-col">
+                    <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border ${p.is_ai_imported ? 'border-indigo-200 ring-1 ring-indigo-100' : 'border-slate-100'} overflow-hidden flex flex-col">
                         <div class="relative h-44 bg-slate-100 overflow-hidden">
                             <img src="${imgUrl}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_FALLBACK_IMG}';" class="w-full h-full object-cover">
+                            ${p.is_ai_imported ? `<span class="absolute top-3 left-3 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow"><i class="fa-solid fa-globe mr-1"></i>${p.import_label || '聯網新收錄'}</span>` : ''}
                             ${diff > 0 ? `<span class="best-price-badge absolute top-3 right-3 bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-1 rounded-full shadow">最多省 $${diff.toFixed(1)}</span>` : ''}
                             <span class="absolute bottom-2 left-2 bg-slate-900/75 text-white text-xs px-2 py-0.5 rounded max-w-[85%] truncate">${p.brand || '精選'}</span>
                         </div>
@@ -792,7 +1080,10 @@
                 return `
                     <tr class="hover:bg-slate-50 transition">
                         <td class="py-3 px-4 font-bold text-slate-800">
-                            <div>${p.name}</div>
+                            <div class="flex items-center gap-1.5">
+                                ${p.is_ai_imported ? `<span class="px-1.5 py-0.5 bg-indigo-100 text-indigo-700 text-[10px] rounded shrink-0">${p.import_label || '新收錄'}</span>` : ''}
+                                <span>${p.name}</span>
+                            </div>
                             <span class="text-xs font-normal text-slate-400">${p.brand || ''}</span>
                         </td>
                         <td class="py-3 px-4 text-center">${formatCell('wellcome')}</td>
@@ -886,7 +1177,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            initOpenRouterKey();
+            updateApiKeyStatusUI();
             loadLatestPrices();
         });
     </script>
