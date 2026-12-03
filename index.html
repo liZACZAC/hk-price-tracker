@@ -594,8 +594,9 @@
         async function callFastAIAPI(apiKey, prompt) {
             // 優先使用高吞吐、低延遲的免費模型，若額度滿或失敗則自動切換備用模型
             const fastModels = [
-                'google/gemma-3-27b-it:free',
-                'meta-llama/llama-3.3-70b-instruct:free',
+                'google/gemma-4-26b-a4b-it:free',
+                'nvidia/nemotron-3.5-lightning:free',
+                'baidu/ernie-5.5-flash-preview:free',
                 'openrouter/free'
             ];
 
